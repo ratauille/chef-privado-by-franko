@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* WhatsApp CTA Button */}
           <a
             id="navbar-whatsapp-btn"
-            href="https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+            href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.nav.whatsappCta}
@@ -189,7 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* WhatsApp mobile */}
             <a
               id="navbar-mobile-whatsapp-btn"
-              href="https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+              href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors"

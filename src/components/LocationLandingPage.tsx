@@ -18,7 +18,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
   const loc = t.locations[locationKey];
   const media = DESTINATION_IMAGES[locationKey];
   const heroImg = media.heroBeach;
-  const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(loc.whatsappText)}`;
+  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(loc.whatsappText)}`;
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();

@@ -4,7 +4,7 @@ import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 const WA_HREF =
-  'https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
+  'https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
 
 const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -34,7 +34,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const [menuOpen, setMenuOpen] = React.useState(false);
   const { lang, setLang, t } = useLanguage();
 
-  const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
+  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
   const prefix = '';
   const experiencesPath = '/experiencias';
   const puntaMitaPath = '/private-chef-punta-mita';
@@ -65,8 +65,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
       height: 1120,
     },
     {
-      src: '/assets/IMG_1937.webp',
-      srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937.webp 683w',
+      src: '/assets/IMG_1937-76b08c33.webp',
+      srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937-76b08c33.webp 683w',
       sizes: '(max-width: 1024px) 92vw, 31vw',
       width: 683,
       height: 911,
@@ -74,11 +74,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   ];
 
   const signatureExperiences = t.experiences.items.slice(0, 3);
-  const signatureImageAlts = [
-    'Luxury private banquet dish with edible flowers at a private dinner',
-    'Five-course private tasting dinner in Puerto Vallarta',
-    'Private dining experience prepared by Chef Franko with plated lamb and fish',
-  ];
+  const signatureImageAlts = t.home.experienceImageAlts;
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#102f33] selection:bg-[#0e7778] selection:text-white">
@@ -267,17 +263,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           <picture>
             <source
               media="(max-width: 640px)"
-              srcSet="/assets/chef_franko_team_mobile.webp 640w"
+              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w"
               sizes="100vw"
               type="image/webp"
               width={640}
               height={451}
             />
             <img
-              src="/assets/chef_franko_team.webp"
-              srcSet="/assets/chef_franko_team_mobile.webp 640w, /assets/chef_franko_team.webp 1024w"
+              src="/assets/chef_franko_team-18ee1a3e.webp"
+              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w, /assets/chef_franko_team-18ee1a3e.webp 1024w"
               sizes="100vw"
-              alt="Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta"
+              alt={t.hero.imageAlt}
               width={1024}
               height={722}
               loading="eager"
@@ -291,13 +287,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
           <div className="relative mx-auto w-full max-w-[1480px] px-6 pb-16 pt-40 sm:pt-44 lg:px-12 lg:pb-24">
             <h1 className="max-w-4xl font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight text-white">
-              Private Chef in Puerto Vallarta &amp; Punta Mita
+              {t.hero.badge}
             </h1>
             <p className="mt-6 max-w-2xl text-base font-light leading-7 sm:leading-8 text-white/90 sm:text-lg">
-              Personalized tasting menus and private villa dining with Chef Franko Salgado, serving Puerto Vallarta, Punta Mita and Nuevo Nayarit.
+              {t.hero.subtitle}
             </p>
             <p className="mt-3 font-serif text-base italic text-[#cfe8e4] sm:text-lg font-light tracking-wide">
-              The art of living, served at your table.
+              {`${t.hero.titleLine1} ${t.hero.titleLine2}`}
             </p>
             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
               <button
@@ -533,7 +529,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               <div className="lg:col-span-8">
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">{t.home.curatedTitle}</p>
                 <h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.05] text-[#153f42] sm:text-6xl">
-                  {t.home.curatedSubtitle}{' '}
+                  {t.home.curatedSubtitle + ' '}
                   <span className="italic text-[#0b6668]">
                     {lang === 'es' ? 'elijas reunirte.' : 'you choose to gather.'}
                   </span>

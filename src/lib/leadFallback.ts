@@ -9,7 +9,7 @@ export interface LeadDraft {
 }
 
 // Canonical commercial number documented by the main site and secondary source.
-export const CHEF_WHATSAPP_NUMBER = '5213221606843';
+export const CHEF_WHATSAPP_NUMBER = '523221606843';
 export const CHEF_WA_NUMBER = CHEF_WHATSAPP_NUMBER;
 
 export function chefWhatsAppUrl(customMessage?: string): string {
