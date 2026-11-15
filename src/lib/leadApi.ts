@@ -24,6 +24,12 @@ interface RecaptchaWindow extends Window {
 const RECAPTCHA_SITE_KEY =
   import.meta.env.VITE_RECAPTCHA_SITE_KEY || '6Leo8bYtAAAAAAUiuv6Fuyf2OePRM1KQodNFBvGC';
 
+// reCAPTCHA Enterprise site key is only registered for the production domain.
+// On any other host (preview channels, local dev) Google rejects the key
+// ("Invalid domain for site key"); skip loading entirely and let the lead
+// fall back to Formspree (see submitLead).
+const RECAPTCHA_PRODUCTION_HOST = 'chef4youbyfranko.com';
+
 export const FORMSPREE_DEFAULT_ENDPOINT = 'https://formspree.io/f/mwlprdwr';
 export const API_LEAD_DEFAULT_ENDPOINT = '/api/lead';
 
@@ -32,6 +38,9 @@ let inFlightLeadSubmission = false;
 
 export function preloadRecaptchaEnterprise(): Promise<void> {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve();
+  }
+  if (window.location.hostname !== RECAPTCHA_PRODUCTION_HOST) {
     return Promise.resolve();
   }
   if ((window as RecaptchaWindow).grecaptcha?.enterprise) {
