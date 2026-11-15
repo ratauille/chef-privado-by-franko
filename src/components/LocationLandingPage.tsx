@@ -115,10 +115,10 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       </section>
 
       {/* Highlights Section */}
-      <section className="py-20 bg-[#f7f8f5] text-[#102f33] border-b border-[#153f42]/10">
+      <section className="py-20 bg-[#0d0d0d] text-stone-100 border-b border-stone-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b1b30]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e04f63]">
               {locationKey === 'puntaMita'
                 ? lang === 'es'
                   ? 'Cenas en Villa y Celebraciones'
@@ -127,10 +127,10 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 ? 'Comidas Familiares y Grupos'
                 : 'Family & Group Dining'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#153f42]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white">
               {loc.highlightsTitle}
             </h2>
-            <p className="text-[#4a6466] text-base sm:text-lg font-light leading-relaxed">
+            <p className="text-stone-300 text-base sm:text-lg font-light leading-relaxed">
               {loc.highlightsSubtitle}
             </p>
           </div>
@@ -139,20 +139,20 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             {loc.highlights.map(item => (
               <article
                 key={item.title}
-                className="p-7 rounded-3xl bg-white border border-[#153f42]/10 shadow-[0_18px_50px_rgba(21,63,66,0.07)] flex flex-col justify-between space-y-4"
+                className="p-7 rounded-3xl bg-[#141312] border border-stone-800 shadow-[0_18px_50px_rgba(0,0,0,0.4)] flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#eef3ef] border border-[#0b6668]/20 flex items-center justify-center text-[#0b6668]">
+                  <div className="w-10 h-10 rounded-xl bg-[#1c1b18] border border-stone-700 flex items-center justify-center text-[#d8b96d]">
                     <Utensils className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif text-2xl font-light text-[#153f42]">{item.title}</h3>
-                  <p className="text-[#4a6466] text-sm leading-relaxed font-light">{item.desc}</p>
+                  <h3 className="font-serif text-2xl font-light text-white">{item.title}</h3>
+                  <p className="text-stone-300 text-sm leading-relaxed font-light">{item.desc}</p>
                 </div>
                 <div className="pt-2">
                   <a
                     href={experiencesHref}
                     onClick={e => go(e, experiencesHref)}
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b6668] hover:text-[#9b1b30] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d8b96d] hover:text-white transition-colors"
                   >
                     <span>{lang === 'es' ? 'Ver formatos de experiencia' : 'Explore experience formats'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

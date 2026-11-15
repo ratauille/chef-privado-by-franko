@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const signatureImageAlts = t.home.experienceImageAlts;
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#102f33] selection:bg-[#0e7778] selection:text-white">
+    <div className="min-h-screen overflow-hidden bg-[#0d4145] text-[#eef3ef] selection:bg-[#0e7778] selection:text-white">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0e6f71] focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-white"
@@ -369,10 +369,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* Location Sub-banner */}
-        <section className="border-b border-[#153f42]/10 bg-[#eef3ef] px-6 py-6 lg:px-12">
-          <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#315d60] sm:flex-row sm:items-center">
+        <section className="border-b border-white/10 bg-[#082f33] px-6 py-6 lg:px-12">
+          <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#cfe8e4] sm:flex-row sm:items-center">
             <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#0b6668]" />
+              <MapPin className="h-4 w-4 text-[#9ed3cf]" />
               {t.hero.locationBar}
             </span>
             <span>{t.hero.serviceTag}</span>
@@ -383,7 +383,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         <section
           id="coastal-destinations"
           aria-labelledby="coastal-destinations-heading"
-          className="border-b border-[#153f42]/10 bg-[#0d4145] px-6 py-16 text-white lg:px-12 lg:py-24"
+          className="border-b border-white/10 bg-[#0d4145] px-6 py-16 text-white lg:px-12 lg:py-24"
         >
           <div className="mx-auto max-w-[1480px]">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -413,7 +413,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               <a
                 href={puntaMitaPath}
                 onClick={event => go(event, puntaMitaPath)}
-                className="group flex flex-col overflow-hidden rounded-[2rem] bg-white text-[#102f33] shadow-[0_24px_60px_rgba(6,34,37,0.35)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="group flex flex-col overflow-hidden rounded-[2rem] bg-[#123f43] text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-[#123f43]">
                   <img
@@ -438,26 +438,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9b1b30]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
                       {lang === 'es'
                         ? 'Cenas en Villa · Celebraciones Íntimas'
                         : 'Private Villa Dinners · Intimate Celebrations'}
                     </p>
-                    <h3 className="mt-2 font-serif text-3xl text-[#153f42] group-hover:text-[#0b6668] transition-colors">
+                    <h3 className="mt-2 font-serif text-3xl text-white group-hover:text-[#9ed3cf] transition-colors">
                       {lang === 'es' ? 'Chef Privado en Punta Mita' : 'Private Chef in Punta Mita'}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#375255]">
+                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#cfe8e4]">
                       {lang === 'es'
                         ? 'Menús degustación personalizados, cenas románticas y celebraciones privadas en tu villa con compra de ingredientes, servicio en mesa y limpieza completa.'
                         : 'Custom tasting menus, romantic evenings and intimate villa celebrations with ingredient sourcing, plated table service and full kitchen cleanup.'}
                     </p>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#153f42]/10 pt-4">
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#9b1b30] transition-colors">
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] group-hover:text-white transition-colors">
                       <span>{lang === 'es' ? 'Explorar Punta Mita' : 'Explore Punta Mita'}</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#4a6466]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                       Kupuri · Litibú · Península
                     </span>
                   </div>
@@ -468,7 +468,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               <a
                 href={nuevoNayaritPath}
                 onClick={event => go(event, nuevoNayaritPath)}
-                className="group flex flex-col overflow-hidden rounded-[2rem] bg-white text-[#102f33] shadow-[0_24px_60px_rgba(6,34,37,0.35)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="group flex flex-col overflow-hidden rounded-[2rem] bg-[#123f43] text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-[#123f43]">
                   <img
@@ -493,26 +493,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9b1b30]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
                       {lang === 'es'
                         ? 'Comidas Familiares · Reuniones de Grupo'
                         : 'Family Meals · Group & Vacation Dinners'}
                     </p>
-                    <h3 className="mt-2 font-serif text-3xl text-[#153f42] group-hover:text-[#0b6668] transition-colors">
+                    <h3 className="mt-2 font-serif text-3xl text-white group-hover:text-[#9ed3cf] transition-colors">
                       {lang === 'es' ? 'Chef Privado en Nuevo Nayarit' : 'Private Chef in Nuevo Nayarit'}
                     </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#375255]">
+                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#cfe8e4]">
                       {lang === 'es'
                         ? 'Comidas familiares, reuniones de amigos y cenas durante tus vacaciones preparadas en tu residencia o condominio, con compras del día, servicio y limpieza.'
                         : 'Relaxed family meals, group gatherings and vacation dinners prepared at your residence or condo, complete with same-day shopping, table service and cleanup.'}
                     </p>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#153f42]/10 pt-4">
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#9b1b30] transition-colors">
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] group-hover:text-white transition-colors">
                       <span>{lang === 'es' ? 'Explorar Nuevo Nayarit' : 'Explore Nuevo Nayarit'}</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#4a6466]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                       Nuevo Vallarta · Flamingos · Bucerías
                     </span>
                   </div>
@@ -523,28 +523,28 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* Curated Experiences Showcase */}
-        <section className="px-6 py-20 lg:px-12 lg:py-32">
+        <section className="bg-[#0a2e33] px-6 py-20 lg:px-12 lg:py-32">
           <div className="mx-auto max-w-[1480px]">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">{t.home.curatedTitle}</p>
-                <h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.05] text-[#153f42] sm:text-6xl">
+                <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">{t.home.curatedTitle}</p>
+                <h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.05] text-white sm:text-6xl">
                   {t.home.curatedSubtitle + ' '}
-                  <span className="italic text-[#0b6668]">
+                  <span className="italic text-[#9ed3cf]">
                     {lang === 'es' ? 'elijas reunirte.' : 'you choose to gather.'}
                   </span>
                 </h2>
               </div>
-              <p className="max-w-md leading-7 text-[#4a6466] lg:col-span-4">{t.home.curatedCopy}</p>
+              <p className="max-w-md leading-7 text-[#cfe8e4] lg:col-span-4">{t.home.curatedCopy}</p>
             </div>
 
             <div className="mt-14 grid gap-7 lg:grid-cols-3">
               {signatureExperiences.map((experience, index) => (
                 <article
                   key={experience.title}
-                  className="group overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_70px_rgba(25,67,69,.10)] flex flex-col transition-transform duration-300 hover:-translate-y-1"
+                  className="group overflow-hidden rounded-[2rem] bg-[#123f43] shadow-[0_24px_70px_rgba(0,0,0,0.35)] flex flex-col transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="h-72 sm:h-80 overflow-hidden bg-[#dce5e2]">
+                  <div className="h-72 sm:h-80 overflow-hidden bg-[#0d4145]">
                     <img
                       src={(experienceImages[index] || experienceImages[0]).src}
                       srcSet={(experienceImages[index] || experienceImages[0]).srcSet}
@@ -558,15 +558,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                     />
                   </div>
                   <div className="p-7 sm:p-8 flex flex-col flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#0b6668]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">
                       0{index + 1} · {t.home.signatureTag}
                     </p>
-                    <h3 className="mt-4 font-serif text-3xl text-[#153f42]">{experience.title}</h3>
-                    <p className="mt-4 min-h-20 leading-7 text-[#4a6466] flex-1">{experience.desc}</p>
+                    <h3 className="mt-4 font-serif text-3xl text-white">{experience.title}</h3>
+                    <p className="mt-4 min-h-20 leading-7 text-[#cfe8e4] flex-1">{experience.desc}</p>
                     <button
                       type="button"
                       onClick={onOpenQuote}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#084c4e] transition-colors"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] group-hover:text-white transition-colors"
                     >
                       {experience.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </button>
@@ -578,25 +578,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* How It Works / Full-Service Inclusion */}
-        <section className="bg-[#eef3ef] px-6 py-20 lg:px-12 lg:py-28 border-y border-[#153f42]/10">
+        <section className="bg-[#0d4145] px-6 py-20 lg:px-12 lg:py-28 border-y border-white/10">
           <div className="mx-auto max-w-[1480px]">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">
               {t.home.processBadge}
             </p>
-            <h2 className="mt-4 max-w-3xl font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
+            <h2 className="mt-4 max-w-3xl font-serif text-3xl font-light text-white sm:text-5xl">
               {t.home.processTitle}
             </h2>
             <div className="mt-12 grid gap-8 lg:grid-cols-3">
               {t.home.processSteps.map(item => (
                 <div
                   key={item.step}
-                  className="rounded-3xl bg-white p-8 shadow-[0_14px_40px_rgba(21,63,66,0.06)] border border-[#153f42]/10"
+                  className="rounded-3xl bg-[#123f43] p-8 shadow-[0_14px_40px_rgba(0,0,0,0.35)] border border-white/10"
                 >
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0b6668]">
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#9ed3cf]">
                     {item.step}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl text-[#153f42]">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-[#4a6466] text-sm sm:text-base">{item.desc}</p>
+                  <h3 className="mt-3 font-serif text-2xl text-white">{item.title}</h3>
+                  <p className="mt-3 leading-7 text-[#cfe8e4] text-sm sm:text-base">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -604,36 +604,36 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* Destinations Served (Puerto Vallarta, Punta Mita, Nuevo Nayarit) */}
-        <section className="px-6 py-20 lg:px-12 lg:py-28 bg-[#f7f8f5]">
+        <section className="bg-[#0a2e33] px-6 py-20 lg:px-12 lg:py-28">
           <div className="mx-auto max-w-[1480px]">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">
                 {t.home.destinationsBadge}
               </p>
-              <h2 className="mt-4 font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
+              <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-5xl">
                 {t.home.destinationsTitle}
               </h2>
-              <p className="mt-4 leading-7 text-[#4a6466]">{t.home.destinationsCopy}</p>
+              <p className="mt-4 leading-7 text-[#cfe8e4]">{t.home.destinationsCopy}</p>
             </div>
 
             <div className="mt-12 grid gap-7 lg:grid-cols-3">
               {t.home.destinations.map(dest => (
                 <article
                   key={dest.name}
-                  className="rounded-3xl bg-white p-8 shadow-[0_18px_50px_rgba(21,63,66,0.08)] border border-[#153f42]/10 flex flex-col justify-between"
+                  className="rounded-3xl bg-[#123f43] p-8 shadow-[0_18px_50px_rgba(0,0,0,0.35)] border border-white/10 flex flex-col justify-between"
                 >
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b6668]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9ed3cf]">
                       {dest.tag}
                     </p>
-                    <h3 className="mt-3 font-serif text-3xl text-[#153f42]">{dest.name}</h3>
-                    <p className="mt-3 leading-7 text-[#4a6466] text-sm sm:text-base">{dest.desc}</p>
+                    <h3 className="mt-3 font-serif text-3xl text-white">{dest.name}</h3>
+                    <p className="mt-3 leading-7 text-[#cfe8e4] text-sm sm:text-base">{dest.desc}</p>
                   </div>
                   <div className="pt-6">
                     <a
                       href={dest.href}
                       onClick={event => go(event, dest.href)}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] hover:text-[#084c4e]"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] hover:text-white"
                     >
                       <span>{dest.cta}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -668,30 +668,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* Testimonial Quote */}
-        <section className="bg-white px-6 py-20 text-center lg:px-12 lg:py-28 border-b border-[#153f42]/10">
+        <section className="bg-[#0a2e33] px-6 py-20 text-center lg:px-12 lg:py-28 border-b border-white/10">
           <div className="mx-auto max-w-4xl">
-            <div className="flex justify-center gap-1 text-[#0b6668]">
+            <div className="flex justify-center gap-1 text-[#d8b96d]">
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star key={index} className="h-4 w-4 fill-current" />
               ))}
             </div>
-            <p className="mt-8 font-serif text-3xl font-light leading-snug text-[#153f42] sm:text-5xl">
+            <p className="mt-8 font-serif text-3xl font-light leading-snug text-white sm:text-5xl">
               {t.home.testimonialQuote}
             </p>
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#4a6466]">
+            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
               {t.home.testimonialAuthor}
             </p>
           </div>
         </section>
 
         {/* Frequently Asked Questions */}
-        <section className="bg-[#f7f8f5] px-6 py-20 lg:px-12 lg:py-28">
+        <section className="bg-[#123f43] px-6 py-20 lg:px-12 lg:py-28">
           <div className="mx-auto max-w-5xl">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">
                 {t.home.faqBadge}
               </p>
-              <h2 className="mt-4 font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
+              <h2 className="mt-4 font-serif text-3xl font-light text-white sm:text-5xl">
                 {t.home.faqTitle}
               </h2>
             </div>
@@ -699,10 +699,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               {t.home.faqs.map(faq => (
                 <div
                   key={faq.q}
-                  className="rounded-3xl bg-white p-7 shadow-[0_12px_35px_rgba(21,63,66,0.06)] border border-[#153f42]/10"
+                  className="rounded-3xl bg-[#0d4145] p-7 shadow-[0_12px_35px_rgba(0,0,0,0.35)] border border-white/10"
                 >
-                  <h3 className="font-serif text-xl font-medium text-[#153f42]">{faq.q}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#4a6466]">{faq.a}</p>
+                  <h3 className="font-serif text-xl font-medium text-white">{faq.q}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#cfe8e4]">{faq.a}</p>
                 </div>
               ))}
             </div>
@@ -710,13 +710,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         {/* Final CTA Bar */}
-        <section className="relative overflow-hidden bg-[#e5efeb] px-6 py-20 text-center lg:px-12 lg:py-32">
+        <section className="relative overflow-hidden bg-[#0d4145] px-6 py-20 text-center lg:px-12 lg:py-32">
           <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#5eb3ad]/15 blur-3xl" />
           <div className="relative mx-auto max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">
               {lang === 'es' ? 'Tu mesa te espera' : 'Your table awaits'}
             </p>
-            <h2 className="mt-5 font-serif text-4xl font-light text-[#153f42] sm:text-6xl">
+            <h2 className="mt-5 font-serif text-4xl font-light text-white sm:text-6xl">
               {lang === 'es'
                 ? 'Permítenos crear una velada que pertenezca solo a ti.'
                 : 'Let us create an evening that belongs only to you.'}
