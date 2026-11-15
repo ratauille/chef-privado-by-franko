@@ -10,6 +10,7 @@ type Menu = {
   cuisines: string[];
   cuisineLabels: string[];
   image: string;
+  imageSrcSet?: string;
   imageAlt: string;
 };
 
@@ -21,8 +22,9 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['chefs-special', 'local', 'seafood'],
     cuisineLabels: ['Especial del Chef', 'Local'],
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Molcajete tradicional de mariscos y salsas regionales',
+    image: '/assets/menu-molcajetes-bc5a03d4.webp',
+    imageSrcSet: '/assets/menu-molcajetes-mobile-866be9f3.webp 480w, /assets/menu-molcajetes-bc5a03d4.webp 720w',
+    imageAlt: 'Molcajete de mariscos con camarón, mejillón y pulpo',
   },
   {
     id: 'menu-temporada',
@@ -31,8 +33,9 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['mediterranean', 'local', 'seafood'],
     cuisineLabels: ['Mediterránea', 'Local', 'Mariscos'],
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Platillo fresco de temporada con ingredientes regionales',
+    image: '/assets/menu-temporada-d184e4e0.webp',
+    imageSrcSet: '/assets/menu-temporada-mobile-4eabc97e.webp 480w, /assets/menu-temporada-d184e4e0.webp 840w',
+    imageAlt: 'Camarón con mole negro, nopales y ensalada de betabel',
   },
   {
     id: 'vegano-gourmet',
@@ -41,8 +44,9 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['chefs-special'],
     cuisineLabels: ['Especial del Chef'],
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Ensalada y vegetales frescos de alta cocina vegana',
+    image: '/assets/menu-vegano-gourmet-7b2d60ab.webp',
+    imageSrcSet: '/assets/menu-vegano-gourmet-mobile-e4774c63.webp 480w, /assets/menu-vegano-gourmet-7b2d60ab.webp 840w',
+    imageAlt: 'Plato vegano gourmet con aguacate, pepino enrollado y cebolla morada',
   },
   {
     id: 'birthday-chef',
@@ -51,8 +55,9 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['italian', 'chefs-special', 'mediterranean'],
     cuisineLabels: ['Italiana', 'Especial del Chef', 'Mediterránea'],
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Mesa festiva de cumpleaños con pasta y copas de vino',
+    image: '/assets/menu-birthday-chef-2a5d720d.webp',
+    imageSrcSet: '/assets/menu-birthday-chef-mobile-07790283.webp 480w, /assets/menu-birthday-chef-2a5d720d.webp 840w',
+    imageAlt: 'Mesa festiva con lomo relleno, ensalada de manzana y copas de vino',
   },
   {
     id: 'menu-adelaida',
@@ -61,8 +66,9 @@ const menus: Menu[] = [
     price: 999,
     cuisines: ['chefs-special', 'local', 'fusion'],
     cuisineLabels: ['Especial del Chef', 'Local', 'Fusión'],
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Emplatado elegante de cocina de autor local y fusión',
+    image: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
+    imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    imageAlt: 'Res con puré de cebolla tatemada, mousse de aguacate y pico de gallo',
   },
   {
     id: 'chef-casual',
@@ -71,8 +77,9 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['chefs-special', 'mediterranean'],
     cuisineLabels: ['Especial del Chef', 'Mediterránea'],
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Platillo estilo chef relajado con corte o ingrediente mediterráneo',
+    image: '/assets/creme_brulee_cangrejo_real-desktop.webp',
+    imageSrcSet: '/assets/creme_brulee_cangrejo_real-mobile.webp 480w, /assets/creme_brulee_cangrejo_real-desktop.webp 800w',
+    imageAlt: 'Crème brûlée de cangrejo real con anís estrellado, muselina de hinojo y hinojo ahumado',
   },
   {
     id: 'signature-tasting',
@@ -81,8 +88,9 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['french', 'chefs-special', 'seafood'],
     cuisineLabels: ['Francesa', 'Especial del Chef', 'Mariscos'],
-    image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Degustación gourmet estilo francés',
+    image: '/assets/menu-signature-tasting-2de9da85.webp',
+    imageSrcSet: '/assets/menu-signature-tasting-mobile-6a792c37.webp 480w, /assets/menu-signature-tasting-2de9da85.webp 840w',
+    imageAlt: 'Crema emplatada con espuma durante un servicio de degustación',
   },
   {
     id: 'mar-y-mar',
@@ -91,8 +99,9 @@ const menus: Menu[] = [
     price: 1200,
     cuisines: ['seafood'],
     cuisineLabels: ['Mariscos/Pescados'],
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Pescados y mariscos exclusivos preparados a la parrilla',
+    image: '/assets/menu-mar-y-mar-5e581dc2.webp',
+    imageSrcSet: '/assets/menu-mar-y-mar-mobile-7b363502.webp 480w, /assets/menu-mar-y-mar-5e581dc2.webp 840w',
+    imageAlt: 'Cola de langosta a la parrilla con flores comestibles y limón',
   },
   {
     id: 'menu-fusion',
@@ -101,8 +110,9 @@ const menus: Menu[] = [
     price: 1200,
     cuisines: ['fusion'],
     cuisineLabels: ['Fusión'],
-    image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Presentación gastronómica de cocina fusión',
+    image: '/assets/menu-fusion-f5891922.webp',
+    imageSrcSet: '/assets/menu-fusion-mobile-333341be.webp 480w, /assets/menu-fusion-f5891922.webp 840w',
+    imageAlt: 'Rollo vegetal en caldo con chícharos, elote y palmito',
   },
   {
     id: 'el-patasalada',
@@ -111,8 +121,9 @@ const menus: Menu[] = [
     price: 1350,
     cuisines: ['japanese', 'seafood', 'fusion'],
     cuisineLabels: ['Japonesa', 'Mariscos', 'Fusión'],
-    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Experiencia japonesa con pesca fresca del día y toques fusión',
+    image: '/assets/menu-patasalada-7a9b535d.webp',
+    imageSrcSet: '/assets/menu-patasalada-mobile-5decfd68.webp 480w, /assets/menu-patasalada-7a9b535d.webp 766w',
+    imageAlt: 'Tataki de atún con costra de ajonjolí, salsa de betabel y microgreens',
   },
 ];
 
@@ -239,7 +250,7 @@ export const MenuPage: React.FC = () => {
                 <div className="relative h-52 overflow-hidden bg-stone-900">
                   <img
                     src={menu.image}
-                    srcSet={getUnsplashSrcSet(menu.image)}
+                    srcSet={menu.imageSrcSet ?? getUnsplashSrcSet(menu.image)}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
                     alt={menu.imageAlt}
                     width={800}
