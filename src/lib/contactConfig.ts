@@ -12,6 +12,10 @@ export const contactConfig = {
   // Enlace oficial de PayPal (destinado a las instrucciones de anticipo tras confirmar disponibilidad)
   paypalMeUrl: 'https://paypal.me/frankosalgado?locale.x=es_XC&country.x=MX',
 
+  // Marketplace de provisiones para villas (app propia en GitHub Pages).
+  // El cliente pide, Franko lleva y el pago es en persona (tarjeta o efectivo).
+  marketplaceUrl: 'https://ratauille.github.io/at-marketplace/',
+
   // Teléfono y WhatsApp oficiales
   phoneDisplay: '+52 322 160 6843',
   phoneClean: '+523221606843',

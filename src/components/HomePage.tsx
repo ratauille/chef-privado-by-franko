@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Calendar, MapPin, Menu, Star, X, Sparkles } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
+import { contactConfig } from '../lib/contactConfig';
 
 const WA_HREF =
   'https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
@@ -87,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
       {/* Header */}
       <header className="absolute inset-x-0 top-0 z-40 border-b border-white/20 text-white">
         <div className="mx-auto flex h-24 max-w-[1480px] items-center justify-between px-6 lg:px-12">
-          <a href={prefix ? `${prefix}/` : '/'} onClick={event => go(event, prefix ? `${prefix}/` : '/')} className="font-serif text-2xl tracking-wide group">
+          <a href={prefix ? `${prefix}/` : '/'} onClick={event => go(event, prefix ? `${prefix}/` : '/')} className="font-serif text-2xl tracking-wide group shrink-0 whitespace-nowrap">
             Chef 4 You{' '}
             <span className="ml-1 font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#bfe0dc] transition-colors group-hover:text-white">
               by Franko
@@ -95,7 +96,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em] lg:flex">
+          <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-[0.12em] lg:flex">
             <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.experiences}
             </a>
@@ -110,6 +111,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             </a>
             <a href={galleryPath} onClick={event => go(event, galleryPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.gallery}
+            </a>
+            <a
+              href={contactConfig.marketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#bfe0dc]"
+            >
+              {t.nav.provisions}
             </a>
             <a href={reservarPath} onClick={event => go(event, reservarPath)} className="transition-colors hover:text-[#bfe0dc]">
               {lang === 'es' ? 'Reservar' : 'Book'}
@@ -176,8 +185,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               className="hidden rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] transition active:scale-95 sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950"
             >
               <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">{t.nav.whatsappCta}</span>
-              <span className="xl:hidden">WhatsApp</span>
+              <span className="hidden 2xl:inline">{t.nav.whatsappCta}</span>
+              <span className="2xl:hidden">WhatsApp</span>
             </a>
 
             <button
@@ -211,6 +220,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               </a>
               <a href={galleryPath} onClick={event => go(event, galleryPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.gallery}
+              </a>
+              <a
+                href={contactConfig.marketplaceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-1 hover:text-[#bfe0dc]"
+              >
+                {t.nav.provisions}
               </a>
               <a href={reservarPath} onClick={event => go(event, reservarPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {lang === 'es' ? 'Reservar' : 'Book'}
@@ -770,6 +787,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             </a>
             <a href={galleryPath} onClick={event => go(event, galleryPath)} className="hover:text-[#bfe0dc]">
               {t.nav.gallery}
+            </a>
+            <a
+              href={contactConfig.marketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#bfe0dc]"
+            >
+              Villa Provisions
             </a>
             <a href={reservarPath} onClick={event => go(event, reservarPath)} className="hover:text-[#bfe0dc]">
               {lang === 'es' ? 'Reservar' : 'Book'}

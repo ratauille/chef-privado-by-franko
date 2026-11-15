@@ -43,6 +43,7 @@ export interface TranslationDictionary {
     nuevoNayarit: string;
     chefFranko: string;
     gallery: string;
+    provisions: string;
     requestExperience: string;
     whatsappCta: string;
     whatsappMessage: string;
@@ -62,12 +63,14 @@ export interface TranslationDictionary {
     ctaSecondary: string;
     locationBar: string;
     serviceTag: string;
+    imageAlt: string;
   };
   home: {
     curatedTitle: string;
     curatedSubtitle: string;
     curatedCopy: string;
     signatureTag: string;
+    experienceImageAlts: string[];
     planCta: string;
     processBadge: string;
     processTitle: string;
@@ -168,6 +171,12 @@ export interface TranslationDictionary {
     directContactNote: string;
     calendarBookingBtn: string;
     paypalDepositNote: string;
+    formErrors: {
+      required: string;
+      emailInvalid: string;
+      datePast: string;
+      guestsRange: string;
+    };
   };
   chat: {
     title: string;
@@ -199,6 +208,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
       gallery: 'Gallery',
+      provisions: 'Provisions',
       requestExperience: 'Request an Experience',
       whatsappCta: 'WhatsApp · Check Availability',
       whatsappMessage:
@@ -220,6 +230,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Explore the experiences',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Private villas · Tasting menus · Full table service',
+      imageAlt: 'Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta',
     },
     home: {
       curatedTitle: 'Private Dining & Tasting Menus in Puerto Vallarta',
@@ -227,6 +238,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       curatedCopy:
         'Every menu begins with a conversation. Fresh local seafood, seasonal Mexican produce, pacing and table service are composed meticulously around the guests at your villa.',
       signatureTag: 'Signature experience',
+      experienceImageAlts: [
+        'Luxury private banquet dish with edible flowers at a private dinner',
+        'Five-course private tasting dinner in Puerto Vallarta',
+        'Private dining experience prepared by Chef Franko with plated lamb and fish',
+      ],
       planCta: 'Plan this experience',
       processBadge: 'Effortless Villa Hospitality',
       processTitle: 'What Is Included in Every Private Chef Experience',
@@ -410,6 +426,13 @@ export const translations: Record<Language, TranslationDictionary> = {
       directContactNote: 'Need immediate confirmation? Contact Chef Franko directly:',
       calendarBookingBtn: 'Schedule an intro call on Calendar',
       paypalDepositNote: 'Once availability is confirmed, you will receive instructions to coordinate your reservation deposit via bank transfer or direct arrangement.',
+      // New strings (a11y form validation): standard validation copy, no repo source.
+      formErrors: {
+        required: 'This field is required.',
+        emailInvalid: 'Enter a valid email address, e.g. name@example.com.',
+        datePast: 'Choose a date from today onward.',
+        guestsRange: 'Enter between 1 and 100 guests.',
+      },
     },
     chat: {
       title: 'Franko AI',
@@ -588,6 +611,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
       gallery: 'Galería',
+      provisions: 'Provisiones',
       requestExperience: 'Cotizar Experiencia',
       whatsappCta: 'WhatsApp · Consultar disponibilidad',
       whatsappMessage:
@@ -609,6 +633,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Ver experiencias',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Villas privadas · Menús degustación · Servicio completo',
+      // TODO(a11y-es): traducción nueva del alt del hero, sin fuente en el repo — revisar con Franko.
+      imageAlt: 'El chef Franko Salgado y su equipo culinario preparando una experiencia gastronómica privada en Puerto Vallarta',
     },
     home: {
       curatedTitle: 'Cenas Privadas y Menús Degustación en Puerto Vallarta',
@@ -616,6 +642,12 @@ export const translations: Record<Language, TranslationDictionary> = {
       curatedCopy:
         'Cada menú comienza con una conversación. Los ingredientes frescos del Pacífico, el ritmo del servicio y el montaje en mesa se diseñan minuciosamente para tus invitados.',
       signatureTag: 'Experiencia insignia',
+      // TODO(a11y-es): traducciones nuevas de los alts de experiencias, sin fuente en el repo — revisar con Franko.
+      experienceImageAlts: [
+        'Plato de banquete privado de lujo con flores comestibles en una cena privada',
+        'Cena degustación privada de cinco tiempos en Puerto Vallarta',
+        'Experiencia gastronómica privada preparada por el Chef Franko con cordero y pescado emplatados',
+      ],
       planCta: 'Planear esta experiencia',
       processBadge: 'Hospitalidad Integral en tu Villa',
       processTitle: 'Qué Incluye Cada Experiencia de Chef Privado',
@@ -799,6 +831,13 @@ export const translations: Record<Language, TranslationDictionary> = {
       directContactNote: '¿Deseas atención inmediata? Escríbenos directamente:',
       calendarBookingBtn: 'Agendar llamada exploratoria en Calendario',
       paypalDepositNote: 'Una vez confirmada la disponibilidad, recibirás las instrucciones para coordinar tu anticipo mediante transferencia bancaria directa o acuerdo previo.',
+      // New strings (a11y form validation): standard validation copy, no repo source.
+      formErrors: {
+        required: 'Este campo es obligatorio.',
+        emailInvalid: 'Escribe un correo válido, por ejemplo nombre@correo.com.',
+        datePast: 'Elige una fecha a partir de hoy.',
+        guestsRange: 'Escribe entre 1 y 100 comensales.',
+      },
     },
     chat: {
       title: 'Franko AI',
