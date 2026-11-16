@@ -288,12 +288,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               height={451}
             />
             <img
-              src="/assets/chef_franko_team-18ee1a3e.webp"
-              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w, /assets/chef_franko_team-18ee1a3e.webp 1024w"
+              src="/assets/chef_franko_team-ab7bbda0.webp"
+              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w, /assets/chef_franko_team-ab7bbda0.webp 1920w"
               sizes="100vw"
               alt={t.hero.imageAlt}
-              width={1024}
-              height={722}
+              width={1920}
+              height={1354}
               loading="eager"
               fetchPriority="high"
               decoding="async"
