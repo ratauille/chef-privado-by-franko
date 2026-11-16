@@ -281,7 +281,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           <picture>
             <source
               media="(max-width: 640px)"
-              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w"
+              srcSet="/assets/chef_franko_team_mobile-c25861aa.webp 640w"
               sizes="100vw"
               type="image/webp"
               width={640}
@@ -289,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             />
             <img
               src="/assets/chef_franko_team-ab7bbda0.webp"
-              srcSet="/assets/chef_franko_team_mobile-6b160e8c.webp 640w, /assets/chef_franko_team-ab7bbda0.webp 1920w"
+              srcSet="/assets/chef_franko_team_mobile-c25861aa.webp 640w, /assets/chef_franko_team-ab7bbda0.webp 1920w"
               sizes="100vw"
               alt={t.hero.imageAlt}
               width={1920}
