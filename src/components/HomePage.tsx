@@ -456,7 +456,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f08090]">
                       {lang === 'es'
                         ? 'Cenas en Villa · Celebraciones Íntimas'
                         : 'Private Villa Dinners · Intimate Celebrations'}
@@ -511,7 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f08090]">
                       {lang === 'es'
                         ? 'Cenas en Villa · Celebraciones Íntimas'
                         : 'Private Villa Dinners · Intimate Celebrations'}
@@ -566,7 +566,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f08090]">
                       {lang === 'es'
                         ? 'Comidas Familiares · Reuniones de Grupo'
                         : 'Family Meals · Group & Vacation Dinners'}
@@ -755,7 +755,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
                 {t.home.testimonialAuthor}
               </p>
-              <p className="mt-2 text-xs text-stone-500">
+              <p className="mt-2 text-xs text-stone-400">
                 {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
               </p>
             </div>
@@ -771,7 +771,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
                 {t.home.testimonialAuthor2}
               </p>
-              <p className="mt-2 text-xs text-stone-500">
+              <p className="mt-2 text-xs text-stone-400">
                 {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
               </p>
             </div>
