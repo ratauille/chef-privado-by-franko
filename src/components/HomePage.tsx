@@ -40,6 +40,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const experiencesPath = '/experiencias';
   const puntaMitaPath = '/private-chef-punta-mita';
   const nuevoNayaritPath = '/private-chef-nuevo-nayarit';
+  const puertoVallartaPath = '/private-chef-puerto-vallarta';
   const chefFrankoPath = '/chef-franko';
   const galleryPath = '/galeria';
   const reservarPath = '/reservar';
@@ -425,7 +426,62 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3">
+              {/* Card 0: Puerto Vallarta */}
+              <a
+                href={puertoVallartaPath}
+                onClick={event => go(event, puertoVallartaPath)}
+                className="group flex flex-col overflow-hidden rounded-[2rem] bg-[#123f43] text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#123f43]">
+                  <img
+                    src={DESTINATION_IMAGES.puertoVallarta.heroBeach.src}
+                    srcSet={DESTINATION_IMAGES.puertoVallarta.heroBeach.srcSet}
+                    sizes="(max-width: 1024px) 92vw, 46vw"
+                    alt={
+                      lang === 'es'
+                        ? DESTINATION_IMAGES.puertoVallarta.heroBeach.altEs
+                        : DESTINATION_IMAGES.puertoVallarta.heroBeach.altEn
+                    }
+                    width={DESTINATION_IMAGES.puertoVallarta.heroBeach.width}
+                    height={DESTINATION_IMAGES.puertoVallarta.heroBeach.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#102f33]/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                    <MapPin className="h-3.5 w-3.5 text-[#e04f63]" />
+                    <span>Puerto Vallarta</span>
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e04f63]">
+                      {lang === 'es'
+                        ? 'Cenas en Villa · Celebraciones Íntimas'
+                        : 'Private Villa Dinners · Intimate Celebrations'}
+                    </p>
+                    <h3 className="mt-2 font-serif text-3xl text-white group-hover:text-[#9ed3cf] transition-colors">
+                      {lang === 'es' ? 'Chef Privado en Puerto Vallarta' : 'Private Chef in Puerto Vallarta'}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#cfe8e4]">
+                      {lang === 'es'
+                        ? 'Menús degustación personalizados, cenas románticas y celebraciones privadas en tu villa con compra de ingredientes, servicio en mesa y limpieza completa.'
+                        : 'Custom tasting menus, romantic evenings and intimate villa celebrations with ingredient sourcing, plated table service and full kitchen cleanup.'}
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] group-hover:text-white transition-colors">
+                      <span>{lang === 'es' ? 'Explorar Puerto Vallarta' : 'Explore Puerto Vallarta'}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+                      Zona Romántica · Malecón · Bahía
+                    </span>
+                  </div>
+                </div>
+              </a>
+
               {/* Card 1: Punta Mita */}
               <a
                 href={puntaMitaPath}
