@@ -4,7 +4,7 @@ import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
 
 interface LocationLandingPageProps {
-  locationKey: 'puntaMita' | 'nuevoNayarit';
+  locationKey: 'puntaMita' | 'nuevoNayarit' | 'puertoVallarta';
   onOpenQuote: () => void;
   onNavigate: (path: string) => void;
 }
@@ -31,7 +31,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
   const galleryHref = '/galeria';
   const reservarHref = '/reservar';
   const otherLocationHref =
-    locationKey === 'puntaMita' ? '/private-chef-nuevo-nayarit' : '/private-chef-punta-mita';
+    locationKey === 'puntaMita'
+      ? '/private-chef-nuevo-nayarit'
+      : locationKey === 'nuevoNayarit'
+      ? '/private-chef-punta-mita'
+      : '/private-chef-punta-mita';
 
   return (
     <div className="bg-[#0a0a0a] text-stone-100">
@@ -101,7 +105,9 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                   <MapPin className="w-4 h-4 text-[#e04f63] shrink-0" />
                   {locationKey === 'puntaMita'
                     ? 'Punta Mita · Litibú · Kupuri · Riviera Nayarit'
-                    : 'Nuevo Nayarit · Nuevo Vallarta · Flamingos · Bucerías'}
+                    : locationKey === 'nuevoNayarit'
+                    ? 'Nuevo Nayarit · Nuevo Vallarta · Flamingos · Bucerías'
+                    : 'Puerto Vallarta · Zona Romántica · Malecón · Bahía de Banderas'}
                 </span>
                 {(heroImg.captionEn || heroImg.captionEs) && (
                   <span className="text-[11px] text-stone-400">
@@ -119,13 +125,13 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e04f63]">
-              {locationKey === 'puntaMita'
+              {locationKey === 'nuevoNayarit'
                 ? lang === 'es'
-                  ? 'Cenas en Villa y Celebraciones'
-                  : 'Villa Dinners & Celebrations'
+                  ? 'Comidas Familiares y Grupos'
+                  : 'Family & Group Dining'
                 : lang === 'es'
-                ? 'Comidas Familiares y Grupos'
-                : 'Family & Group Dining'}
+                ? 'Cenas en Villa y Celebraciones'
+                : 'Villa Dinners & Celebrations'}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white">
               {loc.highlightsTitle}
@@ -176,13 +182,13 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 </span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-light text-white">
-                {locationKey === 'puntaMita'
+                {locationKey === 'nuevoNayarit'
                   ? lang === 'es'
-                    ? 'Emplatado de Autor y Servicio en tu Villa'
-                    : 'Author Plating & In-Villa Table Service'
+                    ? 'Platos de Temporada para Compartir en Familia o Grupo'
+                    : 'Seasonal Courses for Family & Group Gatherings'
                   : lang === 'es'
-                  ? 'Platos de Temporada para Compartir en Familia o Grupo'
-                  : 'Seasonal Courses for Family & Group Gatherings'}
+                  ? 'Emplatado de Autor y Servicio en tu Villa'
+                  : 'Author Plating & In-Villa Table Service'}
               </h2>
             </div>
             <a
@@ -342,7 +348,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       <section className="py-20 bg-[#082528] text-center border-t border-white/10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#cfe8e4]">
-            {locationKey === 'puntaMita' ? 'Punta Mita · Riviera Nayarit' : 'Nuevo Nayarit · Riviera Nayarit'}
+            {locationKey === 'puntaMita'
+              ? 'Punta Mita · Riviera Nayarit'
+              : locationKey === 'nuevoNayarit'
+              ? 'Nuevo Nayarit · Riviera Nayarit'
+              : 'Puerto Vallarta · Jalisco'}
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl font-light text-white">
             {loc.finalTitle}

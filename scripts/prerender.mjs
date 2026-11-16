@@ -24,6 +24,11 @@ const routes = {
     description:
       'Private chef in Nuevo Nayarit for family meals, group gatherings and vacation dinners at your residence, including ingredient sourcing, table service and cleanup.',
   },
+  '/private-chef-puerto-vallarta': {
+    title: 'Private Chef in Puerto Vallarta | Chef 4 You by Franko',
+    description:
+      'Private chef in Puerto Vallarta for villa dinners, romantic evenings and celebrations for 2 to 20 guests, with personalized tasting menus, fresh Pacific seafood and full table service.',
+  },
   '/menu': {
     title: 'Menús y precios | Chef4You by Franko',
     description:
@@ -70,6 +75,12 @@ const routes = {
     title: 'Chef privado en Nuevo Nayarit y Nuevo Vallarta | Chef Franko',
     description:
       'Cenas con chef privado para villas, departamentos y estancias familiares en Nuevo Nayarit o Nuevo Vallarta. Consulta menús y disponibilidad con Chef Franko.',
+    lang: 'es',
+  },
+  '/es/chef-privado-puerto-vallarta': {
+    title: 'Chef privado en Puerto Vallarta | Cenas en villa con Chef Franko',
+    description:
+      'Cenas privadas en villa, veladas románticas y celebraciones en Puerto Vallarta con Chef Franko. Menús personalizados, mariscos frescos del Pacífico y servicio completo en tu residencia.',
     lang: 'es',
   },
   '/es/menu': {
@@ -123,6 +134,7 @@ function replaceMeta(html, route, meta) {
     '/': '/es',
     '/private-chef-punta-mita': '/es/chef-privado-punta-mita',
     '/private-chef-nuevo-nayarit': '/es/chef-privado-nuevo-nayarit',
+    '/private-chef-puerto-vallarta': '/es/chef-privado-puerto-vallarta',
     '/menu': '/es/menu',
     '/galeria': '/es/galeria',
     '/experiencias': '/es/experiencias',

@@ -199,6 +199,7 @@ export interface TranslationDictionary {
   locations: {
     puntaMita: LocationPageContent;
     nuevoNayarit: LocationPageContent;
+    puertoVallarta: LocationPageContent;
   };
 }
 
@@ -609,6 +610,80 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         finalTitle: 'Plan Your Group or Family Dinner in Nuevo Nayarit',
         finalSub: 'Tell us your date, guest count and residence area to receive a personalized menu proposal.',
+      },
+      puertoVallarta: {
+        badge: 'Private Chef Puerto Vallarta · Bahía de Banderas',
+        h1Eyebrow: 'Private Villa Dining, Romantic Dinners & Celebrations',
+        h1Title: 'Private Chef in Puerto Vallarta',
+        h1Accent: '',
+        subtitle:
+          'Bespoke private chef experiences in Puerto Vallarta, prepared in your villa, condo or residence by Chef Franko Salgado. Personalized tasting menus, fresh Pacific seafood, romantic dinners for two and celebrations for up to 20 guests, with ingredient sourcing, table service and full kitchen cleanup.',
+        ctaPrimary: 'Request a Booking',
+        ctaWhatsapp: 'WhatsApp · Puerto Vallarta Availability',
+        whatsappText:
+          'Hello Chef Franko, I would like to inquire about availability and menus for a private chef experience in Puerto Vallarta.',
+        highlightsTitle: 'Private Villa Dinners & Romantic Evenings in Puerto Vallarta',
+        highlightsSubtitle:
+          'From a romantic dinner for two in Zona Romántica to a multi-course tasting menu for friends and family, every dish is prepared fresh in your residence.',
+        highlights: [
+          {
+            title: 'Private Villa & Residence Dinners',
+            desc: 'Relaxed, course-by-course plated dinners prepared in your villa, condo or home kitchen, with ingredient shopping and complete cleanup included.',
+          },
+          {
+            title: 'Romantic Dinners & Intimate Celebrations',
+            desc: 'Five-course tasting menus crafted for anniversaries, birthdays, proposals and special evenings around your private table.',
+          },
+          {
+            title: 'Fresh Pacific Seafood & Contemporary Mexican Cuisine',
+            desc: 'Seasonal regional produce and the fresh catch of the day, prepared with contemporary Mexican culinary technique.',
+          },
+        ],
+        logisticsBadge: 'Full-Service Villa Hospitality',
+        logisticsTitle: 'What Is Included in Every Puerto Vallarta Private Dinner',
+        logisticsIntro:
+          'Each service is planned around your guest count, menu preferences and dining space so you can focus entirely on your evening.',
+        logisticsItems: [
+          {
+            title: 'Ingredient Sourcing & Market Selection',
+            desc: 'All proteins, fresh Pacific seafood, produce and herbs are selected and brought to your residence by our culinary team.',
+          },
+          {
+            title: 'Custom Menus & Dietary Care',
+            desc: 'Menus adapted to food allergies, gluten-free, dairy-free, vegetarian and vegan guests, as well as children.',
+          },
+          {
+            title: 'Plated Table Service & Kitchen Cleanup',
+            desc: 'Thoughtful course pacing at your dining table or terrace, leaving your kitchen spotless at the end of the evening.',
+          },
+        ],
+        areasTitle: 'Neighborhoods & Residences Served Across Puerto Vallarta',
+        areasCopy:
+          'We provide private chef and in-residence dining services across Puerto Vallarta and the Bay of Banderas:',
+        areasList: [
+          'Zona Romántica, Amapas & Conchas Chinas',
+          'Marina Vallarta & Fluvial Vallarta',
+          'Mismaloya & South Shore Villas',
+          'Centro, Versalles & Alta Vista Residences',
+          'Nuevo Nayarit & Punta Mita Villas',
+        ],
+        faqTitle: 'Frequently Asked Questions — Private Chef in Puerto Vallarta',
+        faqs: [
+          {
+            q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
+            a: 'No. Every experience includes complete ingredient shopping and market sourcing, brought directly to your residence.',
+          },
+          {
+            q: 'What group sizes do you serve for villa dinners and celebrations?',
+            a: 'Our private menus are designed for romantic dinners for 2 guests up to celebrations of 20 guests, with custom proposals available upon request.',
+          },
+          {
+            q: 'Can you adapt the tasting menu for food allergies or vegetarian guests?',
+            a: 'Yes. We tailor courses to accommodate food allergies, gluten-free, dairy-free, vegetarian and vegan preferences.',
+          },
+        ],
+        finalTitle: 'Plan Your Private Dinner in Puerto Vallarta',
+        finalSub: 'Share your date, guest count and residence location to receive a custom menu proposal from Chef Franko Salgado.',
       },
     },
   },
@@ -1022,6 +1097,80 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         finalTitle: 'Planea tu Cena Familiar o Grupal en Nuevo Nayarit',
         finalSub: 'Indícanos tu fecha, número de personas y zona residencial para enviarte una propuesta a medida.',
+      },
+      puertoVallarta: {
+        badge: 'Chef Privado en Puerto Vallarta · Bahía de Banderas',
+        h1Eyebrow: 'Cenas Privadas en Villa, Veladas Románticas y Celebraciones',
+        h1Title: 'Chef Privado en Puerto Vallarta',
+        h1Accent: '',
+        subtitle:
+          'Experiencias de chef privado a medida en Puerto Vallarta, preparadas en tu villa, departamento o residencia por el Chef Franko Salgado. Menús degustación personalizados, mariscos frescos del Pacífico, cenas románticas para dos y celebraciones hasta para 20 personas, con compra de ingredientes, servicio en mesa y limpieza total de la cocina.',
+        ctaPrimary: 'Solicitar reserva',
+        ctaWhatsapp: 'WhatsApp · Disponibilidad Puerto Vallarta',
+        whatsappText:
+          'Hola Chef Franko, me gustaría consultar disponibilidad y menús para una experiencia de chef privado en Puerto Vallarta.',
+        highlightsTitle: 'Cenas Privadas en Villa y Veladas Románticas en Puerto Vallarta',
+        highlightsSubtitle:
+          'Desde una cena romántica para dos en la Zona Romántica hasta un menú degustación de varios tiempos para amigos y familia, cada platillo se prepara fresco en tu residencia.',
+        highlights: [
+          {
+            title: 'Cenas Privadas en Villa y Residencia',
+            desc: 'Veladas relajadas servidas tiempo por tiempo en la cocina de tu villa, departamento o casa, con compra de insumos y limpieza completa incluidas.',
+          },
+          {
+            title: 'Cenas Románticas y Celebraciones Íntimas',
+            desc: 'Menús degustación de 5 tiempos diseñados para aniversarios, cumpleaños, pedidas de mano y veladas especiales alrededor de tu mesa privada.',
+          },
+          {
+            title: 'Mariscos Frescos del Pacífico y Cocina Mexicana Contemporánea',
+            desc: 'Productos regionales de temporada y la pesca fresca del día, preparados con técnica de cocina mexicana contemporánea.',
+          },
+        ],
+        logisticsBadge: 'Hospitalidad Integral en tu Villa',
+        logisticsTitle: 'Qué Incluye Nuestro Servicio en Puerto Vallarta',
+        logisticsIntro:
+          'Cada servicio se planea alrededor de tus invitados, preferencias de menú y espacio para que disfrutes tu velada sin preocupaciones.',
+        logisticsItems: [
+          {
+            title: 'Compra y Selección de Ingredientes',
+            desc: 'Seleccionamos y llevamos todos los insumos frescos, proteínas, mariscos y guarniciones directamente a tu residencia.',
+          },
+          {
+            title: 'Menús Personalizados y Atención a Alergias',
+            desc: 'Adaptamos los tiempos para alergias alimentarias, opciones sin gluten, sin lácteos, vegetarianas, veganas y menús para niños.',
+          },
+          {
+            title: 'Servicio en Mesa y Limpieza Total',
+            desc: 'Presentación cuidada en cada tiempo y entrega de la cocina completamente limpia al finalizar la velada.',
+          },
+        ],
+        areasTitle: 'Colonias y Residencias que Atendemos en Puerto Vallarta',
+        areasCopy:
+          'Brindamos servicio de chef privado a domicilio en Puerto Vallarta y la Bahía de Banderas:',
+        areasList: [
+          'Zona Romántica, Amapas y Conchas Chinas',
+          'Marina Vallarta y Fluvial Vallarta',
+          'Mismaloya y Villas del Sur',
+          'Centro, Versalles y Residencias de Alta Vista',
+          'Villas de Nuevo Nayarit y Punta Mita',
+        ],
+        faqTitle: 'Preguntas Frecuentes — Chef Privado en Puerto Vallarta',
+        faqs: [
+          {
+            q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',
+            a: 'No. Nuestro servicio incluye el 100% de las compras de ingredientes frescos, proteínas y mariscos llevados directamente a tu residencia.',
+          },
+          {
+            q: '¿Para cuántas personas cocinan en cenas en villa y celebraciones?',
+            a: 'Nuestros menús privados están diseñados para cenas románticas desde 2 personas hasta celebraciones de 20 personas, con propuestas personalizadas según tu grupo.',
+          },
+          {
+            q: '¿Pueden adaptar el menú a alergias o dietas vegetarianas y sin gluten?',
+            a: 'Sí. Diseñamos y adaptamos los tiempos para alergias alimentarias, comensales sin gluten, sin lácteos, vegetarianos o veganos.',
+          },
+        ],
+        finalTitle: 'Planea tu Cena Privada en Puerto Vallarta',
+        finalSub: 'Compártenos tu fecha, número de comensales y ubicación en Puerto Vallarta para recibir una propuesta personalizada.',
       },
     },
   },
