@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Redirect legacy Firebase Hosting domains to the canonical domain.
-         Only fires on *.web.app / *.firebaseapp.com; the canonical domain
-         (chef4youbyfranko.com, www included) is never redirected. -->
+         Only fires on chef-privado.web.app / chef-privado.firebaseapp.com;
+         preview channels (chef-privado--*.web.app) and the canonical domain
+         (chef4youbyfranko.com, www included) are never redirected. -->
     <script>
       (function () {
         var host = window.location.hostname;
-        if (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com')) {
+        if (host === 'chef-privado.web.app' || host === 'chef-privado.firebaseapp.com') {
           window.location.replace('https://chef4youbyfranko.com' + window.location.pathname + window.location.search + window.location.hash);
         }
       })();
@@ -28,7 +29,7 @@
     <meta property="og:title" content="Private Chef Puerto Vallarta &amp; Punta Mita | Chef Franko" />
     <meta property="og:description" content="Luxury private chef experiences, personalized tasting menus and villa dining in Puerto Vallarta, Punta Mita and Riviera Nayarit. Book Chef Franko." />
     <meta property="og:url" content="https://chef4youbyfranko.com/" />
-    <meta property="og:image" content="https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar.jpg" />
+    <meta property="og:image" content="https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar-2832ebfe.jpg" />
     <meta property="og:image:alt" content="Private luxury dining and catering in Puerto Vallarta and Punta Mita" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="es_MX" />
@@ -37,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Private Chef Puerto Vallarta &amp; Punta Mita | Chef Franko" />
     <meta name="twitter:description" content="Luxury private chef experiences, personalized tasting menus and villa dining in Puerto Vallarta, Punta Mita and Riviera Nayarit." />
-    <meta name="twitter:image" content="https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar.jpg" />
+    <meta name="twitter:image" content="https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar-2832ebfe.jpg" />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -49,7 +50,7 @@
         "description": "Luxury private chef experiences, author tasting menus and bespoke villa catering in Puerto Vallarta, Punta Mita and Riviera Nayarit.",
         "telephone": "+52 322 160 6843",
         "email": "frankocheff99@gmail.com",
-        "image": "https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar.jpg",
+        "image": "https://chef4youbyfranko.com/assets/banquete_gala_frente_al_mar-2832ebfe.jpg",
         "areaServed": [
           { "@type": "City", "name": "Puerto Vallarta" },
           { "@type": "Place", "name": "Punta Mita" },
@@ -66,8 +67,8 @@
     <meta name="google-site-verification" content="ybASeiaEEgpYLS_fAArM0LgZF1kcVBSB-_zTgQLtljY" />
 
     <!-- Preload Hero LCP image for mobile & desktop -->
-    <link rel="preload" as="image" href="/assets/chef_franko_team_mobile.webp" media="(max-width: 640px)" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/chef_franko_team.webp" media="(min-width: 641px)" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/chef_franko_team_mobile-6b160e8c.webp" media="(max-width: 640px)" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/chef_franko_team-ab7bbda0.webp" media="(min-width: 641px)" type="image/webp" fetchpriority="high" />
 
     <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans (single non-blocking stylesheet + noscript fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
