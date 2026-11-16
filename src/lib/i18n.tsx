@@ -96,6 +96,8 @@ export interface TranslationDictionary {
     bioCta: string;
     testimonialQuote: string;
     testimonialAuthor: string;
+    testimonialQuote2: string;
+    testimonialAuthor2: string;
     faqBadge: string;
     faqTitle: string;
     faqs: {
@@ -297,8 +299,14 @@ export const translations: Record<Language, TranslationDictionary> = {
         'Cooking inside a private villa asks for more than refined technique. It asks for discretion, intuition and the ability to make every guest feel genuinely pampered and cared for.',
       bioCta: "Discover Chef Franko's story",
       testimonialQuote:
-        '“It was truly an unforgettable culinary experience. Every single detail made our celebration feel deeply personal and extraordinary.”',
-      testimonialAuthor: 'Eva M. · Private villa celebration in Punta Mita',
+        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience!”',
+      testimonialAuthor: 'Eva · September 2026',
+      // Cita textual de Byron (reseña real de Airbnb, nov. 2026): se mantiene
+      // en español en los dos idiomas, tal como él la escribió. Es la parte
+      // visible de la reseña; el texto continúa tras "al día..." (Mostrar más).
+      testimonialQuote2:
+        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada.”',
+      testimonialAuthor2: 'Byron · November 2026',
       faqBadge: 'Guest & Concierge FAQ',
       faqTitle: 'Frequently Asked Questions About Hiring a Private Chef',
       faqs: [
@@ -701,9 +709,17 @@ export const translations: Record<Language, TranslationDictionary> = {
       bioText:
         'Cocinar en una villa privada exige más que técnica depurada. Requiere discreción absoluta, intuición y la calidez para hacer sentir a cada comensal profundamente atendido.',
       bioCta: 'Conoce la historia del Chef Franko',
+      // Cita textual de Eva (reseña real de Airbnb, sept. 2026): se mantiene
+      // en inglés en los dos idiomas, tal como ella la escribió ("Franco").
       testimonialQuote:
-        '“Fue una experiencia gastronómica inolvidable. Cada tiempo y detalle hicieron que nuestra celebración fuera completamente personal y memorable.”',
-      testimonialAuthor: 'Eva M. · Cena privada en villa en Punta Mita',
+        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience!”',
+      testimonialAuthor: 'Eva · septiembre de 2026',
+      // Cita textual de Byron (reseña real de Airbnb, nov. 2026): se mantiene
+      // en español en los dos idiomas, tal como él la escribió. Es la parte
+      // visible de la reseña; el texto continúa tras "al día..." (Mostrar más).
+      testimonialQuote2:
+        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada.”',
+      testimonialAuthor2: 'Byron · noviembre de 2026',
       faqBadge: 'Preguntas Frecuentes',
       faqTitle: 'Preguntas Frecuentes sobre Contratar un Chef Privado',
       faqs: [

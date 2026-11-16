@@ -684,20 +684,41 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           </div>
         </section>
 
-        {/* Testimonial Quote */}
+        {/* Testimonials */}
         <section className="bg-[#0a2e33] px-6 py-20 text-center lg:px-12 lg:py-28 border-b border-white/10">
-          <div className="mx-auto max-w-4xl">
-            <div className="flex justify-center gap-1 text-[#d8b96d]">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="h-4 w-4 fill-current" />
-              ))}
+          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:gap-10">
+            <div>
+              <div className="flex justify-center gap-1 text-[#d8b96d]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <p className="mt-8 font-serif text-2xl font-light leading-snug text-white sm:text-3xl">
+                {t.home.testimonialQuote}
+              </p>
+              <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
+                {t.home.testimonialAuthor}
+              </p>
+              <p className="mt-2 text-xs text-stone-500">
+                {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
+              </p>
             </div>
-            <p className="mt-8 font-serif text-3xl font-light leading-snug text-white sm:text-5xl">
-              {t.home.testimonialQuote}
-            </p>
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
-              {t.home.testimonialAuthor}
-            </p>
+            <div>
+              <div className="flex justify-center gap-1 text-[#d8b96d]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <p className="mt-8 font-serif text-2xl font-light leading-snug text-white sm:text-3xl">
+                {t.home.testimonialQuote2}
+              </p>
+              <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
+                {t.home.testimonialAuthor2}
+              </p>
+              <p className="mt-2 text-xs text-stone-500">
+                {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
+              </p>
+            </div>
           </div>
         </section>
 
