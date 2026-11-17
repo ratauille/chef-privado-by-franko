@@ -63,7 +63,7 @@ export const pageMetadata: Record<string, { title: string; description: string; 
     lang: 'es',
   },
   '/es/chef-privado-puerto-vallarta': {
-    title: 'Chef privado en Puerto Vallarta | Cenas en villa con Chef Franko',
+    title: 'Chef privado en Puerto Vallarta | Chef 4 You by Franko',
     description: 'Cenas privadas en villa, veladas románticas y celebraciones en Puerto Vallarta con Chef Franko. Menús personalizados, mariscos frescos del Pacífico y servicio completo en tu residencia.',
     lang: 'es',
   },

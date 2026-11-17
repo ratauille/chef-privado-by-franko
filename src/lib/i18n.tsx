@@ -614,10 +614,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       puertoVallarta: {
         badge: 'Private Chef Puerto Vallarta · Bahía de Banderas',
         h1Eyebrow: 'Private Villa Dining, Romantic Dinners & Celebrations',
-        h1Title: 'Private Chef in Puerto Vallarta',
+        h1Title: 'Private Chef in Puerto Vallarta for Villa Dinners',
         h1Accent: '',
         subtitle:
-          'Bespoke private chef experiences in Puerto Vallarta, prepared in your villa, condo or residence by Chef Franko Salgado. Personalized tasting menus, fresh Pacific seafood, romantic dinners for two and celebrations for up to 20 guests, with ingredient sourcing, table service and full kitchen cleanup.',
+          'Book Chef Franko Salgado for a private dinner at your villa or vacation rental in Puerto Vallarta. Choose a multi-course tasting menu or a family-style dinner featuring contemporary Mexican cuisine and fresh seafood. Share your date, guest count, and dietary needs to receive a personalized menu.',
         ctaPrimary: 'Request a Booking',
         ctaWhatsapp: 'WhatsApp · Puerto Vallarta Availability',
         whatsappText:
@@ -669,6 +669,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         faqTitle: 'Frequently Asked Questions — Private Chef in Puerto Vallarta',
         faqs: [
+          {
+            q: 'Can I hire a private chef for dinner at my villa in Puerto Vallarta?',
+            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Prices include all ingredients and range from $970 to $1,350 MXN per person. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
+          },
           {
             q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
             a: 'No. Every experience includes complete ingredient shopping and market sourcing, brought directly to your residence.',
@@ -1101,10 +1105,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       puertoVallarta: {
         badge: 'Chef Privado en Puerto Vallarta · Bahía de Banderas',
         h1Eyebrow: 'Cenas Privadas en Villa, Veladas Románticas y Celebraciones',
-        h1Title: 'Chef Privado en Puerto Vallarta',
+        h1Title: 'Chef Privado en Puerto Vallarta para Cenas en Villa',
         h1Accent: '',
         subtitle:
-          'Experiencias de chef privado a medida en Puerto Vallarta, preparadas en tu villa, departamento o residencia por el Chef Franko Salgado. Menús degustación personalizados, mariscos frescos del Pacífico, cenas románticas para dos y celebraciones hasta para 20 personas, con compra de ingredientes, servicio en mesa y limpieza total de la cocina.',
+          'Reserva al Chef Franko Salgado para una cena privada en tu villa o casa vacacional en Puerto Vallarta. Elige un menú degustación de varios tiempos o una cena familiar con cocina mexicana contemporánea y mariscos frescos. Comparte tu fecha, número de invitados y necesidades alimentarias para recibir un menú personalizado.',
         ctaPrimary: 'Solicitar reserva',
         ctaWhatsapp: 'WhatsApp · Disponibilidad Puerto Vallarta',
         whatsappText:
@@ -1156,6 +1160,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         faqTitle: 'Preguntas Frecuentes — Chef Privado en Puerto Vallarta',
         faqs: [
+          {
+            q: '¿Puedo contratar un chef privado para cenar en mi villa en Puerto Vallarta?',
+            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. El precio incluye todos los ingredientes y va de $970 a $1,350 MXN por persona. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
+          },
           {
             q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',
             a: 'No. Nuestro servicio incluye el 100% de las compras de ingredientes frescos, proteínas y mariscos llevados directamente a tu residencia.',
