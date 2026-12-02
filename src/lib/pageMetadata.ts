@@ -45,7 +45,7 @@ export const pageMetadata: Record<string, { title: string; description: string; 
   },
   '/menu': {
     title: 'Private Chef Menus & Prices | Chef Franko Salgado',
-    description: 'Private chef menus from US$95 per person, Romantic Dinner for Two at US$320 and a salt block rib-eye. US$500 minimum per service.',
+    description: 'Twelve private chef menus from US$95 per person, Romantic Dinner for Two at US$320 and a salt block rib-eye. US$500 minimum per service.',
     lang: 'en',
     ogImageAlt: 'Plated tasting menu course by Chef Franko in a private villa',
   },
@@ -128,7 +128,7 @@ export const pageMetadata: Record<string, { title: string; description: string; 
   },
   '/es/menu': {
     title: 'Menús de chef privado | Chef Franko Salgado',
-    description: 'Menús de chef privado desde US$95 por persona, cena romántica para dos por US$320 y rib-eye en piedra de sal. Mínimo de US$500 por servicio.',
+    description: 'Doce menús de chef privado desde US$95 por persona, cena romántica para dos por US$320 y rib-eye en piedra de sal. Mínimo de US$500 por servicio.',
     lang: 'es',
     ogImageAlt: 'Tiempo de menú degustación emplatado por el Chef Franko en una villa privada',
   },

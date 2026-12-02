@@ -724,7 +724,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: 'Can I hire a private chef for dinner at my villa in Puerto Vallarta?',
-            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Essential starts at US$95, Signature at US$120 and Chef’s Table at US$145 per person. Romantic Dinner for Two is US$320 per couple and is exempt from the US$500 minimum per service. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
+            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Essential starts at US$95, Signature at US$120 (including Oaxacan Short Rib and Seafood Bouillabaisse) and Chef’s Table at US$145 per person. Romantic Dinner for Two is US$320 per couple and is exempt from the US$500 minimum per service. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
           },
           {
             q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
@@ -1248,7 +1248,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: '¿Puedo contratar un chef privado para cenar en mi villa en Puerto Vallarta?',
-            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. Essential comienza en US$95, Signature en US$120 y Chef’s Table en US$145 por persona. La Cena Romántica para Dos cuesta US$320 por pareja y está exenta del mínimo de US$500 por servicio. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
+            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. Essential comienza en US$95, Signature en US$120 (incluye Costilla Oaxaqueña y Bouillabaisse de Mariscos) y Chef’s Table en US$145 por persona. La Cena Romántica para Dos cuesta US$320 por pareja y está exenta del mínimo de US$500 por servicio. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
           },
           {
             q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',

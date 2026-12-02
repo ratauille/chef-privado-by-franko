@@ -40,10 +40,10 @@ type Menu = {
   descriptionEn: string;
   cuisines: string[];
   cuisineLabels: string[];
-  image: string;
+  image?: string;
   imageSrcSet?: string;
   imageAltEn?: string;
-  imageAlt: string;
+  imageAlt?: string;
 };
 
 const menus: Menu[] = [
@@ -110,10 +110,10 @@ const menus: Menu[] = [
     descriptionEn: 'Shrimp, mussels and octopus served in a hot molcajete.',
     cuisines: ['chefs-special', 'local', 'seafood'],
     cuisineLabels: ['Especial del Chef', 'Local'],
-    image: '/assets/menu-molcajetes-video-535846de.webp',
-    imageSrcSet: '/assets/menu-molcajetes-video-mobile-3f6c3b8e.webp 480w, /assets/menu-molcajetes-video-535846de.webp 720w',
-    imageAlt: 'Caldo de mariscos con mejillones, camarón y hierbas frescas, emplatado por el Chef Franko',
-    imageAltEn: 'Seafood broth with mussels, shrimp and fresh herbs, plated by Chef Franko',
+    image: '/assets/menu-molcajetes-real-9afaed27.webp',
+    imageSrcSet: '/assets/menu-molcajetes-real-mobile-31cd8109.webp 480w, /assets/menu-molcajetes-real-9afaed27.webp 840w',
+    imageAlt: 'Caldo cremoso de mariscos con elote, cilantro y flores comestibles',
+    imageAltEn: 'Creamy seafood broth with corn, cilantro and edible flowers',
   },
   {
     id: 'signature-tasting',
@@ -140,6 +140,34 @@ const menus: Menu[] = [
     image: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
     imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
     imageAlt: 'Res con puré de cebolla tatemada, mousse de aguacate y pico de gallo',
+  },
+  {
+    id: 'costilla-oaxaquena',
+    title: 'Costilla Oaxaqueña',
+    titleEn: 'Oaxacan Short Rib',
+    tier: 'signature',
+    description: 'Costilla de res braseada con mole negro oaxaqueño y plátano macho machacado.',
+    descriptionEn: 'Slow-braised short rib with Oaxacan black mole and mashed ripe plantains.',
+    cuisines: ['chefs-special', 'local'],
+    cuisineLabels: ['Especial del Chef', 'Local'],
+    image: '/assets/menu-costilla-oaxaquena-617fa4c7.webp',
+    imageSrcSet: undefined,
+    imageAlt: 'Costilla de res braseada con mole negro sobre puré de plátano macho, emplatada por el Chef Franko',
+    imageAltEn: 'Braised short rib with black mole over mashed plantain, plated by Chef Franko',
+  },
+  {
+    id: 'bouillabaisse-mariscos',
+    title: 'Bouillabaisse de Mariscos',
+    titleEn: 'Seafood Bouillabaisse',
+    tier: 'signature',
+    description: 'Caldo de mariscos con mejillones y hierbas frescas, servido en tazón.',
+    descriptionEn: 'Seafood broth with mussels and fresh herbs, served in a bowl.',
+    cuisines: ['seafood'],
+    cuisineLabels: ['Mariscos'],
+    image: '/assets/menu-molcajetes-video-535846de.webp',
+    imageSrcSet: '/assets/menu-molcajetes-video-mobile-3f6c3b8e.webp 480w, /assets/menu-molcajetes-video-535846de.webp 720w',
+    imageAlt: 'Caldo de mariscos con mejillones y hierbas frescas servido en tazón',
+    imageAltEn: 'Seafood broth with mussels and fresh herbs served in a bowl',
   },
   {
     id: 'mar-y-mar',
@@ -298,8 +326,8 @@ export const MenuPage: React.FC = () => {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-[#c9d8d5] sm:text-lg">
             {isEn
-              ? 'Ten menus in three tiers, plus a romantic dinner for two. Service for groups of 2 to 20 guests.'
-              : 'Diez menús en tres niveles, más una cena romántica para dos. Servicio para grupos de 2 a 20 personas.'}
+              ? 'Twelve menus in three tiers, plus a romantic dinner for two. Service for groups of 2 to 20 guests.'
+              : 'Doce menús en tres niveles, más una cena romántica para dos. Servicio para grupos de 2 a 20 personas.'}
           </p>
           <p className="mt-3 text-sm text-[#a9bfbc]">
             {isEn
@@ -385,20 +413,22 @@ export const MenuPage: React.FC = () => {
                 <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {tierMenus.map((menu, index) => (
                     <article key={menu.id} className="flex flex-col overflow-hidden rounded-2xl border border-[#1d4e50] bg-[#0f3537]">
-                      <div className="relative h-52 overflow-hidden bg-[#0f3537]">
-                        <img
-                          src={menu.image}
-                          srcSet={menu.imageSrcSet}
-                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                          alt={isEn ? menu.imageAltEn ?? menu.descriptionEn : menu.imageAlt}
-                          width={800}
-                          height={600}
-                          loading={index === 0 ? 'eager' : 'lazy'}
-                          fetchPriority={index === 0 ? 'high' : undefined}
-                          decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                        />
-                      </div>
+                      {menu.image && (
+                        <div className="relative h-52 overflow-hidden bg-[#0f3537]">
+                          <img
+                            src={menu.image}
+                            srcSet={menu.imageSrcSet}
+                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                            alt={isEn ? menu.imageAltEn ?? menu.descriptionEn : menu.imageAlt ?? menu.description}
+                            width={800}
+                            height={600}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={index === 0 ? 'high' : undefined}
+                            decoding="async"
+                            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                          />
+                        </div>
+                      )}
                       <div className="flex flex-1 flex-col p-5">
                         <div className="mb-3 flex flex-wrap gap-2">
                           <span className="rounded-full border border-[#e2c48f]/30 bg-[#e2c48f]/10 px-2.5 py-1 text-xs text-[#e2c987]">
