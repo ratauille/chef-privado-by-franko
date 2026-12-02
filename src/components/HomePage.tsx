@@ -1,28 +1,134 @@
 import React from 'react';
-import { ArrowRight, Calendar, MapPin, Menu, Star, X, Sparkles } from 'lucide-react';
+import { ArrowRight, Menu, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
-import { DESTINATION_IMAGES } from '../lib/destinationImages';
-
-const WA_HREF =
-  'https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
+import '../styles/home.css';
 
 const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
   </svg>
 );
 
-const FacebookIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.883v2.27h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
-  </svg>
-);
+const copy = {
+  en: {
+    skip: 'Skip to main content',
+    tagline: 'Private Chef',
+    h1Eyebrow: 'Private Chef in Punta Mita & Puerto Vallarta',
+    h1Before: 'The Pacific, your villa',
+    h1Line2: 'and a',
+    h1Accent: 'signature table.',
+    lead: 'Chef Franko Salgado and his brigade cook and serve in your residence in Punta Mita, Puerto Vallarta or Nuevo Nayarit.',
+    cta: 'Request a private dinner',
+    ctaShort: 'Book',
+    badgeLabel: 'Private experiences',
+    badgeSub: 'per event, 2 to 20 guests',
+    badgeFoot: 'Menu, market shopping, service and cleanup included.',
+    introEyebrow: 'The experience',
+    introTitle: 'Holidays are remembered',
+    introAccent: 'at the table.',
+    introP1: 'An evening at your villa with a menu designed only for your guests: Pacific seafood, fine-dining technique and service you feel without noticing.',
+    introP2: 'You choose the date and the occasion. We take care of everything else.',
+    exp: [
+      { tag: '01 · Signature dinner', title: 'Private Mexican Tasting Dinner', desc: 'Five courses of contemporary Mexican cuisine, plated and served course by course.', go: 'Request this dinner' },
+      { tag: '02 · From the Pacific', title: 'Pacific Seafood Tasting', desc: 'The catch of the day from Banderas Bay, turned into a tasting menu.', go: 'Request this dinner' },
+      { tag: '03 · Mornings by the sea', title: 'Villa Brunch by Franko', desc: 'A signature brunch served on your terrace, unhurried.', go: 'Request this brunch' },
+    ],
+    incEyebrow: 'What is included',
+    incTitle: 'You simply arrive at the table.',
+    inc: [
+      ['Bespoke menu', 'Built around each guest’s tastes, allergies and diets.'],
+      ['Market of the day', 'Local catch, prime cuts and regional produce.'],
+      ['Plated service', 'Cooked in your villa and served course by course.'],
+      ['Full cleanup', 'Your kitchen spotless at the end of the night.'],
+    ],
+    areasEyebrow: 'Destinations',
+    areasTitle: 'We cook where you stay.',
+    chefEyebrow: 'The Chef',
+    chefTitle: 'Fine dining with the warmth of someone welcoming you home.',
+    chefP1: 'With classical training at Le Cordon Bleu and years leading luxury hospitality kitchens, Chef Franko Salgado brings fine-dining standards into private residences.',
+    chefP2: 'Every event is carried out with discretion: we arrive, cook, serve and leave without you having to think about a thing.',
+    chefLink: 'Meet Chef Franko',
+    faqEyebrow: 'Questions',
+    ctaEyebrow: 'Reservations',
+    ctaTitle: 'Book the evening',
+    ctaAccent: 'they will remember.',
+    ctaCopy: 'Share your date, guest count and villa location. You will receive a personalized menu proposal by WhatsApp or email.',
+    reservar: 'Book',
+    footerNote: 'Private dining in Punta Mita & Riviera Nayarit',
+    privacy: 'Privacy notice',
+    alts: {
+      hero: 'Chef Franko Salgado with his culinary brigade',
+      exp: ['Signature plate with charred onion purée', 'Pacific shrimp plated in citrus sauce', 'Signature dessert with chocolate cone'],
+      chef: 'Chef Franko Salgado cooking',
+    },
+  },
+  es: {
+    skip: 'Saltar al contenido',
+    tagline: 'Chef Privado',
+    h1Eyebrow: 'Chef privado en Punta Mita y Puerto Vallarta',
+    h1Before: 'El mar, tu villa',
+    h1Line2: 'y una mesa',
+    h1Accent: 'de autor.',
+    lead: 'El Chef Franko Salgado y su brigada cocinan y sirven en tu residencia de Punta Mita, Puerto Vallarta o Nuevo Nayarit.',
+    cta: 'Solicitar una cena privada',
+    ctaShort: 'Reservar',
+    badgeLabel: 'Experiencias privadas',
+    badgeSub: 'por evento, de 2 a 20 invitados',
+    badgeFoot: 'Menú, compras, servicio y limpieza incluidos.',
+    introEyebrow: 'La experiencia',
+    introTitle: 'Las vacaciones se recuerdan',
+    introAccent: 'en la mesa.',
+    introP1: 'Una noche en tu villa con un menú pensado solo para tus invitados: producto del Pacífico, técnica de alta cocina y un servicio que se nota sin hacerse notar.',
+    introP2: 'Tú eliges la fecha y la ocasión. Nosotros nos ocupamos de todo lo demás.',
+    exp: [
+      { tag: '01 · Cena de autor', title: 'Private Mexican Tasting Dinner', desc: 'Cinco tiempos de cocina mexicana contemporánea, emplatados y servidos tiempo por tiempo.', go: 'Solicitar esta cena' },
+      { tag: '02 · Del Pacífico', title: 'Pacific Seafood Tasting', desc: 'La pesca del día de la bahía de Banderas en un menú degustación.', go: 'Solicitar esta cena' },
+      { tag: '03 · Mañanas frente al mar', title: 'Villa Brunch by Franko', desc: 'Brunch de autor servido en tu terraza, sin prisas.', go: 'Solicitar este brunch' },
+    ],
+    incEyebrow: 'Qué incluye',
+    incTitle: 'Tú solo llegas a la mesa.',
+    inc: [
+      ['Menú a medida', 'Según gustos, alergias y dietas de cada invitado.'],
+      ['Mercado del día', 'Pesca local, cortes selectos y producto regional.'],
+      ['Servicio emplatado', 'Cocina en tu villa y servicio tiempo por tiempo.'],
+      ['Limpieza completa', 'Tu cocina impecable al terminar la noche.'],
+    ],
+    areasEyebrow: 'Destinos',
+    areasTitle: 'Cocinamos donde te hospedas.',
+    chefEyebrow: 'El Chef',
+    chefTitle: 'Alta cocina con la calidez de quien te recibe en casa.',
+    chefP1: 'Con formación clásica en Le Cordon Bleu y años al frente de cocinas de hospitalidad de lujo, el Chef Franko Salgado lleva estándares de alta cocina a residencias privadas.',
+    chefP2: 'Cada evento se ejecuta con discreción: llegamos, cocinamos, servimos y nos retiramos sin que tengas que pensar en nada.',
+    chefLink: 'Conocer al Chef Franko',
+    faqEyebrow: 'Preguntas',
+    ctaEyebrow: 'Reservaciones',
+    ctaTitle: 'Reserva la noche',
+    ctaAccent: 'que van a recordar.',
+    ctaCopy: 'Comparte la fecha, el número de invitados y la zona de tu villa. Recibirás una propuesta de menú personalizada por WhatsApp o correo.',
+    reservar: 'Reservar',
+    footerNote: 'Cenas privadas en Punta Mita y Riviera Nayarit',
+    privacy: 'Aviso de privacidad',
+    alts: {
+      hero: 'El Chef Franko Salgado con su brigada culinaria',
+      exp: ['Plato de autor con puré de cebolla tatemada', 'Camarón del Pacífico en salsa de cítricos', 'Postre de autor con cono de chocolate'],
+      chef: 'El Chef Franko Salgado cocinando',
+    },
+  },
+} as const;
 
-const InstagramIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-  </svg>
-);
+const EXP_IMAGES = [
+  {
+    src: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
+    srcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    sizes: '(max-width: 900px) 92vw, 52vw',
+  },
+  { src: '/assets/img_0849.webp', srcSet: undefined, sizes: undefined },
+  {
+    src: '/assets/dessert_chocolate_cone-desktop.webp',
+    srcSet: '/assets/dessert_chocolate_cone-mobile.webp 480w, /assets/dessert_chocolate_cone-desktop.webp 840w',
+    sizes: '(max-width: 900px) 92vw, 40vw',
+  },
+];
 
 interface HomePageProps {
   onOpenQuote: () => void;
@@ -31,17 +137,16 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNavigate }) => {
-  const [menuOpen, setMenuOpen] = React.useState(false);
   const { lang, setLang, t } = useLanguage();
+  const c = copy[lang];
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [floatVisible, setFloatVisible] = React.useState(false);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const heroRef = React.useRef<HTMLElement>(null);
+  const ctaRef = React.useRef<HTMLElement>(null);
+  const ctaImgRef = React.useRef<HTMLImageElement>(null);
 
   const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
-  const prefix = '';
-  const experiencesPath = '/experiencias';
-  const puntaMitaPath = '/private-chef-punta-mita';
-  const nuevoNayaritPath = '/private-chef-nuevo-nayarit';
-  const chefFrankoPath = '/chef-franko';
-  const galleryPath = '/galeria';
-  const reservarPath = '/reservar';
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     event.preventDefault();
@@ -49,748 +154,377 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
     onNavigate(path);
   };
 
-  const experienceImages = [
-    {
-      src: '/assets/banquete_gala_frente_al_mar-desktop.webp',
-      srcSet: '/assets/banquete_gala_frente_al_mar-mobile.webp 480w, /assets/banquete_gala_frente_al_mar-desktop.webp 840w',
-      sizes: '(max-width: 1024px) 92vw, 31vw',
-      width: 840,
-      height: 1120,
-    },
-    {
-      src: '/assets/cena_degustacion_5_tiempos-desktop.webp',
-      srcSet: '/assets/cena_degustacion_5_tiempos-mobile.webp 480w, /assets/cena_degustacion_5_tiempos-desktop.webp 840w',
-      sizes: '(max-width: 1024px) 92vw, 31vw',
-      width: 840,
-      height: 1120,
-    },
-    {
-      src: '/assets/IMG_1937.webp',
-      srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937.webp 683w',
-      sizes: '(max-width: 1024px) 92vw, 31vw',
-      width: 683,
-      height: 911,
-    },
+  // Scroll reveals + floating booking bar + CTA depth.
+  React.useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    root.classList.add('cfs-ready');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+    let revealObserver: IntersectionObserver | null = null;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('in'));
+    } else {
+      revealObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              revealObserver?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      );
+      items.forEach(el => revealObserver?.observe(el));
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const hero = heroRef.current;
+      if (hero) setFloatVisible(hero.getBoundingClientRect().bottom < 80);
+      const cta = ctaRef.current;
+      const img = ctaImgRef.current;
+      if (!reduce && cta && img) {
+        const r = cta.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        img.style.transform = `translateY(${(p * 60).toFixed(1)}px)`;
+      }
+    };
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    };
+    window.addEventListener('scroll', requestTick, { passive: true });
+    onScroll();
+
+    return () => {
+      revealObserver?.disconnect();
+      window.removeEventListener('scroll', requestTick);
+    };
+  }, []);
+
+  const navLinks: [string, string][] = [
+    ['/experiencias', t.nav.experiences],
+    ['/private-chef-punta-mita', t.nav.puntaMita],
+    ['/private-chef-nuevo-nayarit', t.nav.nuevoNayarit],
+    ['/chef-franko', t.nav.chefFranko],
+    ['/galeria', t.nav.gallery],
   ];
 
-  const signatureExperiences = t.experiences.items.slice(0, 3);
-  const signatureImageAlts = [
-    'Luxury private banquet dish with edible flowers at a private dinner',
-    'Five-course private tasting dinner in Puerto Vallarta',
-    'Private dining experience prepared by Chef Franko with plated lamb and fish',
-  ];
+  const Logo = () => (
+    <span className="cfs-logo">
+      <b>Franko Salgado</b>
+      <small>{c.tagline}</small>
+    </span>
+  );
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#102f33] selection:bg-[#0e7778] selection:text-white">
+    <div className="cfs" ref={rootRef}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0e6f71] focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0f4446] focus:text-white focus:rounded-xl"
       >
-        {lang === 'es' ? 'Saltar al contenido' : 'Skip to main content'}
+        {c.skip}
       </a>
-      {/* Header */}
-      <header className="absolute inset-x-0 top-0 z-40 border-b border-white/20 text-white">
-        <div className="mx-auto flex h-24 max-w-[1480px] items-center justify-between px-6 lg:px-12">
-          <a href={prefix ? `${prefix}/` : '/'} onClick={event => go(event, prefix ? `${prefix}/` : '/')} className="font-serif text-2xl tracking-wide group">
-            Chef 4 You{' '}
-            <span className="ml-1 font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#bfe0dc] transition-colors group-hover:text-white">
-              by Franko
-            </span>
-          </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em] lg:flex">
-            <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {t.nav.experiences}
-            </a>
-            <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {t.nav.puntaMita}
-            </a>
-            <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {t.nav.nuevoNayarit}
-            </a>
-            <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {t.nav.chefFranko}
-            </a>
-            <a href={galleryPath} onClick={event => go(event, galleryPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {t.nav.gallery}
-            </a>
-            <a href={reservarPath} onClick={event => go(event, reservarPath)} className="transition-colors hover:text-[#bfe0dc]">
-              {lang === 'es' ? 'Reservar' : 'Book'}
-            </a>
-          </nav>
+      {/* Floating booking bar */}
+      <div className={`cfs-float${floatVisible ? ' show' : ''}`} aria-hidden={!floatVisible}>
+        <a href="/" onClick={event => go(event, '/')} tabIndex={floatVisible ? 0 : -1} aria-label="Chef Franko Salgado">
+          <Logo />
+        </a>
+        <nav aria-label={lang === 'es' ? 'Atajos' : 'Shortcuts'}>
+          <a href="#experiences" tabIndex={floatVisible ? 0 : -1}>{t.nav.experiences}</a>
+          <a href="#destinations" tabIndex={floatVisible ? 0 : -1}>{c.areasEyebrow}</a>
+          <a href="#chef" tabIndex={floatVisible ? 0 : -1}>{c.chefEyebrow}</a>
+        </nav>
+        <button type="button" className="cfs-btn cfs-btn-primary" onClick={onOpenQuote} tabIndex={floatVisible ? 0 : -1}>
+          {c.ctaShort}
+        </button>
+      </div>
 
-          {/* Actions & Language Switcher */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            {/* Language Switcher Pill */}
-            <div className="flex items-center p-1 rounded-full bg-black/40 border border-white/20 text-[11px] font-mono backdrop-blur-md">
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                aria-label="EN - English"
-                className={`px-2 py-0.5 rounded-full transition-all ${
-                  lang === 'en'
-                    ? 'bg-white text-[#124e52] font-bold shadow-sm'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('es')}
-                aria-label="ES - Español"
-                className={`px-2 py-0.5 rounded-full transition-all ${
-                  lang === 'es'
-                    ? 'bg-white text-[#124e52] font-bold shadow-sm'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                ES
-              </button>
-            </div>
-
-            {onOpenAI && (
-              <button
-                type="button"
-                onClick={onOpenAI}
-                aria-label="Franko AI"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#d8b96d]/60 bg-black/35 px-4 py-2.5 text-xs font-bold text-[#f3dca2] backdrop-blur-sm transition hover:bg-black/55 active:scale-95"
-              >
-                <Sparkles className="h-3.5 w-3.5 text-[#d8b96d]" />
-                <span>Franko AI</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="hidden rounded-full border border-white/55 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] transition hover:bg-white hover:text-[#124e52] sm:inline-flex active:scale-95"
-            >
-              {t.nav.requestExperience}
-            </button>
-
-            {/* WhatsApp desktop header */}
-            <a
-              id="homepage-header-whatsapp-btn"
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.nav.whatsappCta}
-              className="hidden rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] transition active:scale-95 sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">{t.nav.whatsappCta}</span>
-              <span className="xl:hidden">WhatsApp</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(value => !value)}
-              className="rounded-full border border-white/40 p-2.5 lg:hidden"
-              aria-label={menuOpen ? t.nav.close : t.nav.menu}
-              aria-expanded={menuOpen}
-              aria-controls="homepage-mobile-nav"
-            >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Nav */}
-        {menuOpen && (
-          <div id="homepage-mobile-nav" className="mx-4 rounded-2xl bg-[#0d4145]/95 p-6 shadow-2xl backdrop-blur-xl lg:hidden animate-in slide-in-from-top-4 duration-200">
-            <div className="space-y-4 text-sm uppercase tracking-[0.14em]">
-              <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {t.nav.experiences}
-              </a>
-              <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {t.nav.puntaMita}
-              </a>
-              <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {t.nav.nuevoNayarit}
-              </a>
-              <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {t.nav.chefFranko}
-              </a>
-              <a href={galleryPath} onClick={event => go(event, galleryPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {t.nav.gallery}
-              </a>
-              <a href={reservarPath} onClick={event => go(event, reservarPath)} className="block py-1 hover:text-[#bfe0dc]">
-                {lang === 'es' ? 'Reservar' : 'Book'}
-              </a>
-
-              {onOpenAI && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    onOpenAI();
-                  }}
-                  className="w-full flex items-center justify-center gap-2 rounded-full border border-[#d8b96d]/60 bg-black/35 px-5 py-3 text-xs font-bold text-[#f3dca2]"
-                >
-                  <Sparkles className="w-4 h-4 text-[#d8b96d]" />
-                  <span>Franko AI Assistant</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenQuote();
-                }}
-                className="w-full rounded-full bg-white px-5 py-3 font-bold text-[#124e52] mt-2"
-              >
-                {t.nav.requestExperience}
-              </button>
-
-              {/* WhatsApp mobile menu */}
-              <a
-                id="homepage-mobile-whatsapp-btn"
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 w-full flex items-center justify-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-3 font-bold text-stone-950 text-xs uppercase tracking-[0.12em] transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                {t.nav.whatsappCta}
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
-
-      <main id="main-content" tabIndex={-1} className="outline-none">
-        {/* Hero Section — Instant paint without JS opacity delay for fast mobile LCP */}
-        <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-[#0d4145] text-white">
+      <div className="cfs-top">
+        <section className="cfs-hero" ref={heroRef}>
           <picture>
-            <source
-              media="(max-width: 640px)"
-              srcSet="/assets/chef_franko_team_mobile.webp 640w"
-              sizes="100vw"
-              type="image/webp"
-              width={640}
-              height={451}
-            />
+            <source media="(max-width: 640px)" srcSet="/assets/chef_franko_team_mobile.webp 640w" sizes="100vw" type="image/webp" />
             <img
               src="/assets/chef_franko_team.webp"
               srcSet="/assets/chef_franko_team_mobile.webp 640w, /assets/chef_franko_team.webp 1024w"
               sizes="100vw"
-              alt="Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta"
+              alt={c.alts.hero}
               width={1024}
               height={722}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-center"
             />
           </picture>
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,42,45,.92)_0%,rgba(7,42,45,.62)_48%,rgba(7,42,45,.18)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,34,37,.65)_0%,transparent_48%)]" />
 
-          <div className="relative mx-auto w-full max-w-[1480px] px-6 pb-16 pt-40 sm:pt-44 lg:px-12 lg:pb-24">
-            <h1 className="max-w-4xl font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight text-white">
-              {lang === 'es' ? 'Chef Privado en Puerto Vallarta y Punta Mita' : 'Private Chef in Puerto Vallarta & Punta Mita'}
-            </h1>
-            <p className="mt-6 max-w-2xl text-base font-light leading-7 sm:leading-8 text-white/90 sm:text-lg">
-              {lang === 'es'
-                ? 'Menús degustación a medida y cenas privadas en tu villa con el Chef Franko Salgado, en Puerto Vallarta, Punta Mita y Nuevo Nayarit.'
-                : 'Personalized tasting menus and private villa dining with Chef Franko Salgado, serving Puerto Vallarta, Punta Mita and Nuevo Nayarit.'}
-            </p>
-            <p className="mt-3 font-serif text-base italic text-[#cfe8e4] sm:text-lg font-light tracking-wide">
-              {t.hero.titleLine1} {t.hero.titleLine2}
-            </p>
-            <p className="mt-4 inline-flex items-center rounded-full border border-[#d8b96d]/60 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1dfae] backdrop-blur-sm">
-              {t.hero.priceFrom}
-            </p>
-            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+          <header className="cfs-nav">
+            <a href="/" onClick={event => go(event, '/')} aria-label="Chef Franko Salgado">
+              <Logo />
+            </a>
+            <nav className="cfs-links" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+              {navLinks.map(([path, label]) => (
+                <a key={path} href={path} onClick={event => go(event, path)}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div className="cfs-actions">
+              <div className="cfs-lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
+                <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+                <button type="button" aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</button>
+              </div>
+              {onOpenAI && (
+                <button type="button" className="cfs-ai cfs-hide-sm" onClick={onOpenAI} aria-label="Franko AI">
+                  <Sparkles className="h-3.5 w-3.5" /> Franko AI
+                </button>
+              )}
+              <button type="button" className="cfs-btn cfs-btn-soft cfs-hide-sm" onClick={onOpenQuote}>
+                {c.cta}
+              </button>
               <button
                 type="button"
-                onClick={onOpenQuote}
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#f6f5ef] px-7 py-4 text-sm font-bold text-[#124e52] shadow-[0_18px_45px_rgba(0,0,0,.18)] transition hover:-translate-y-0.5 hover:shadow-xl active:scale-95"
+                className="cfs-menu-btn"
+                onClick={() => setMenuOpen(value => !value)}
+                aria-label={menuOpen ? t.nav.close : t.nav.menu}
+                aria-expanded={menuOpen}
+                aria-controls="cfs-mobile-nav"
               >
-                <Calendar className="h-4 w-4" /> {t.hero.ctaPrimary} <ArrowRight className="h-4 w-4" />
+                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
-              {/* WhatsApp Hero CTA */}
-              <a
-                id="hero-whatsapp-btn"
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-7 py-4 text-sm font-bold text-stone-950 shadow-[0_18px_45px_rgba(37,211,102,.22)] transition hover:-translate-y-0.5 hover:shadow-xl active:scale-95"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                {t.nav.whatsappCta}
-              </a>
-              <a
-                href={experiencesPath}
-                onClick={event => go(event, experiencesPath)}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-4 text-sm font-semibold transition hover:bg-white/10"
-              >
-                {t.hero.ctaSecondary}
-              </a>
             </div>
+          </header>
 
-            {/* Social Links Row */}
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80">
-                {t.nav.socialLabel}
-              </span>
-              {/* WhatsApp */}
-              <a
-                id="hero-social-whatsapp-btn"
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.nav.followWhatsApp}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-[#25D366] hover:text-stone-950 hover:border-[#25D366] hover:-translate-y-0.5 active:scale-95"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>{t.nav.followWhatsApp}</span>
-              </a>
-              {/* Facebook */}
-              <a
-                id="hero-social-facebook-btn"
-                href="https://www.facebook.com/1847927896"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.nav.followFacebook}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-[#1877F2] hover:border-[#1877F2] hover:-translate-y-0.5 active:scale-95"
-              >
-                <FacebookIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>{t.nav.followFacebook}</span>
-              </a>
-              {/* Instagram */}
-              <a
-                id="hero-social-instagram-btn"
-                href="https://www.instagram.com/franko_s83"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.nav.followInstagram}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-gradient-to-r hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#bc1888] hover:border-transparent hover:-translate-y-0.5 active:scale-95"
-              >
-                <InstagramIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>{t.nav.followInstagram}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Location Sub-banner */}
-        <section className="border-b border-[#153f42]/10 bg-[#eef3ef] px-6 py-6 lg:px-12">
-          <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#315d60] sm:flex-row sm:items-center">
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#0b6668]" />
-              {t.hero.locationBar}
-            </span>
-            <span>{t.hero.serviceTag}</span>
-          </div>
-        </section>
-
-        {/* Coastal Destinations Banner (Punta Mita & Nuevo Nayarit) */}
-        <section
-          id="coastal-destinations"
-          aria-labelledby="coastal-destinations-heading"
-          className="border-b border-[#153f42]/10 bg-[#0d4145] px-6 py-16 text-white lg:px-12 lg:py-24"
-        >
-          <div className="mx-auto max-w-[1480px]">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#9b1b30]/70 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white">
-                  <span className="h-2 w-2 rounded-full bg-[#c8233c]" aria-hidden="true" />
-                  <span>{lang === 'es' ? 'Destinos en Riviera Nayarit' : 'Riviera Nayarit Destinations'}</span>
-                </div>
-                <h2
-                  id="coastal-destinations-heading"
-                  className="mt-4 font-serif text-3xl font-light leading-[1.08] text-white sm:text-5xl"
-                >
-                  {lang === 'es'
-                    ? 'Experiencias de chef privado junto al mar'
-                    : 'Private Chef Experiences by the Coast'}
-                </h2>
-              </div>
-              <p className="max-w-md text-sm sm:text-base leading-7 text-[#d8ece9]">
-                {lang === 'es'
-                  ? 'Elige tu destino para conocer nuestros servicios de cenas privadas en villa, celebraciones íntimas y comidas familiares en la costa.'
-                  : 'Select your coastal destination to explore private villa dinners, intimate celebrations and family dining prepared at your residence.'}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-2">
-              {/* Card 1: Punta Mita */}
-              <a
-                href={puntaMitaPath}
-                onClick={event => go(event, puntaMitaPath)}
-                className="group flex flex-col overflow-hidden rounded-[2rem] bg-white text-[#102f33] shadow-[0_24px_60px_rgba(6,34,37,0.35)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#123f43]">
-                  <img
-                    src={DESTINATION_IMAGES.puntaMita.heroBeach.src}
-                    srcSet={DESTINATION_IMAGES.puntaMita.heroBeach.srcSet}
-                    sizes="(max-width: 1024px) 92vw, 46vw"
-                    alt={
-                      lang === 'es'
-                        ? DESTINATION_IMAGES.puntaMita.heroBeach.altEs
-                        : DESTINATION_IMAGES.puntaMita.heroBeach.altEn
-                    }
-                    width={DESTINATION_IMAGES.puntaMita.heroBeach.width}
-                    height={DESTINATION_IMAGES.puntaMita.heroBeach.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#102f33]/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                    <MapPin className="h-3.5 w-3.5 text-[#e04f63]" />
-                    <span>Punta Mita</span>
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9b1b30]">
-                      {lang === 'es'
-                        ? 'Cenas en Villa · Celebraciones Íntimas'
-                        : 'Private Villa Dinners · Intimate Celebrations'}
-                    </p>
-                    <h3 className="mt-2 font-serif text-3xl text-[#153f42] group-hover:text-[#0b6668] transition-colors">
-                      {lang === 'es' ? 'Chef Privado en Punta Mita' : 'Private Chef in Punta Mita'}
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#375255]">
-                      {lang === 'es'
-                        ? 'Menús degustación personalizados, cenas románticas y celebraciones privadas en tu villa con compra de ingredientes, servicio en mesa y limpieza completa.'
-                        : 'Custom tasting menus, romantic evenings and intimate villa celebrations with ingredient sourcing, plated table service and full kitchen cleanup.'}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#153f42]/10 pt-4">
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#9b1b30] transition-colors">
-                      <span>{lang === 'es' ? 'Explorar Punta Mita' : 'Explore Punta Mita'}</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#4a6466]">
-                      Kupuri · Litibú · Península
-                    </span>
-                  </div>
-                </div>
-              </a>
-
-              {/* Card 2: Nuevo Nayarit */}
-              <a
-                href={nuevoNayaritPath}
-                onClick={event => go(event, nuevoNayaritPath)}
-                className="group flex flex-col overflow-hidden rounded-[2rem] bg-white text-[#102f33] shadow-[0_24px_60px_rgba(6,34,37,0.35)] ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#123f43]">
-                  <img
-                    src={DESTINATION_IMAGES.nuevoNayarit.heroBeach.src}
-                    srcSet={DESTINATION_IMAGES.nuevoNayarit.heroBeach.srcSet}
-                    sizes="(max-width: 1024px) 92vw, 46vw"
-                    alt={
-                      lang === 'es'
-                        ? DESTINATION_IMAGES.nuevoNayarit.heroBeach.altEs
-                        : DESTINATION_IMAGES.nuevoNayarit.heroBeach.altEn
-                    }
-                    width={DESTINATION_IMAGES.nuevoNayarit.heroBeach.width}
-                    height={DESTINATION_IMAGES.nuevoNayarit.heroBeach.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#102f33]/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                    <MapPin className="h-3.5 w-3.5 text-[#e04f63]" />
-                    <span>Nuevo Nayarit</span>
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9b1b30]">
-                      {lang === 'es'
-                        ? 'Comidas Familiares · Reuniones de Grupo'
-                        : 'Family Meals · Group & Vacation Dinners'}
-                    </p>
-                    <h3 className="mt-2 font-serif text-3xl text-[#153f42] group-hover:text-[#0b6668] transition-colors">
-                      {lang === 'es' ? 'Chef Privado en Nuevo Nayarit' : 'Private Chef in Nuevo Nayarit'}
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-7 text-[#375255]">
-                      {lang === 'es'
-                        ? 'Comidas familiares, reuniones de amigos y cenas durante tus vacaciones preparadas en tu residencia o condominio, con compras del día, servicio y limpieza.'
-                        : 'Relaxed family meals, group gatherings and vacation dinners prepared at your residence or condo, complete with same-day shopping, table service and cleanup.'}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#153f42]/10 pt-4">
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#9b1b30] transition-colors">
-                      <span>{lang === 'es' ? 'Explorar Nuevo Nayarit' : 'Explore Nuevo Nayarit'}</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#4a6466]">
-                      Nuevo Vallarta · Flamingos · Bucerías
-                    </span>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Curated Experiences Showcase */}
-        <section className="px-6 py-20 lg:px-12 lg:py-32">
-          <div className="mx-auto max-w-[1480px]">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-8">
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">{t.home.curatedTitle}</p>
-                <h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.05] text-[#153f42] sm:text-6xl">
-                  {t.home.curatedSubtitle}{' '}
-                  <span className="italic text-[#0b6668]">
-                    {lang === 'es' ? 'elijas reunirte.' : 'you choose to gather.'}
-                  </span>
-                </h2>
-              </div>
-              <p className="max-w-md leading-7 text-[#4a6466] lg:col-span-4">{t.home.curatedCopy}</p>
-            </div>
-
-            <div className="mt-14 grid gap-7 lg:grid-cols-3">
-              {signatureExperiences.map((experience, index) => (
-                <article
-                  key={experience.title}
-                  className="group overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_70px_rgba(25,67,69,.10)] flex flex-col transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <div className="h-72 sm:h-80 overflow-hidden bg-[#dce5e2]">
-                    <img
-                      src={(experienceImages[index] || experienceImages[0]).src}
-                      srcSet={(experienceImages[index] || experienceImages[0]).srcSet}
-                      sizes={(experienceImages[index] || experienceImages[0]).sizes}
-                      alt={signatureImageAlts[index] || signatureImageAlts[0]}
-                      width={(experienceImages[index] || experienceImages[0]).width}
-                      height={(experienceImages[index] || experienceImages[0]).height}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-7 sm:p-8 flex flex-col flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#0b6668]">
-                      0{index + 1} · {t.home.signatureTag}
-                    </p>
-                    <h3 className="mt-4 font-serif text-3xl text-[#153f42]">{experience.title}</h3>
-                    <p className="mt-4 min-h-20 leading-7 text-[#4a6466] flex-1">{experience.desc}</p>
-                    <button
-                      type="button"
-                      onClick={onOpenQuote}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] group-hover:text-[#084c4e] transition-colors"
-                    >
-                      {experience.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                    </button>
-                  </div>
-                </article>
+          {menuOpen && (
+            <div id="cfs-mobile-nav" className="cfs-mobile">
+              {navLinks.map(([path, label]) => (
+                <a key={path} href={path} onClick={event => go(event, path)}>
+                  {label}
+                </a>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works / Full-Service Inclusion */}
-        <section className="bg-[#eef3ef] px-6 py-20 lg:px-12 lg:py-28 border-y border-[#153f42]/10">
-          <div className="mx-auto max-w-[1480px]">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
-              {t.home.processBadge}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
-              {t.home.processTitle}
-            </h2>
-            <div className="mt-12 grid gap-8 lg:grid-cols-3">
-              {t.home.processSteps.map(item => (
-                <div
-                  key={item.step}
-                  className="rounded-3xl bg-white p-8 shadow-[0_14px_40px_rgba(21,63,66,0.06)] border border-[#153f42]/10"
+              <a href="/reservar" onClick={event => go(event, '/reservar')}>{c.reservar}</a>
+              {onOpenAI && (
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenAI();
+                  }}
                 >
-                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0b6668]">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-3 font-serif text-2xl text-[#153f42]">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-[#4a6466] text-sm sm:text-base">{item.desc}</p>
-                </div>
-              ))}
+                  Franko AI
+                </button>
+              )}
+              <button
+                type="button"
+                className="cfs-btn cfs-btn-primary"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenQuote();
+                }}
+              >
+                {c.cta}
+              </button>
+              <a className="cfs-btn cfs-btn-wa" href={waHref} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+              </a>
             </div>
-          </div>
-        </section>
+          )}
 
-        {/* Destinations Served (Puerto Vallarta, Punta Mita, Nuevo Nayarit) */}
-        <section className="px-6 py-20 lg:px-12 lg:py-28 bg-[#f7f8f5]">
-          <div className="mx-auto max-w-[1480px]">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
-                {t.home.destinationsBadge}
-              </p>
-              <h2 className="mt-4 font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
-                {t.home.destinationsTitle}
-              </h2>
-              <p className="mt-4 leading-7 text-[#4a6466]">{t.home.destinationsCopy}</p>
-            </div>
-
-            <div className="mt-12 grid gap-7 lg:grid-cols-3">
-              {t.home.destinations.map(dest => (
-                <article
-                  key={dest.name}
-                  className="rounded-3xl bg-white p-8 shadow-[0_18px_50px_rgba(21,63,66,0.08)] border border-[#153f42]/10 flex flex-col justify-between"
-                >
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0b6668]">
-                      {dest.tag}
-                    </p>
-                    <h3 className="mt-3 font-serif text-3xl text-[#153f42]">{dest.name}</h3>
-                    <p className="mt-3 leading-7 text-[#4a6466] text-sm sm:text-base">{dest.desc}</p>
-                  </div>
-                  <div className="pt-6">
-                    <a
-                      href={dest.href}
-                      onClick={event => go(event, dest.href)}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#0b6668] hover:text-[#084c4e]"
-                    >
-                      <span>{dest.cta}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Chef Bio Editorial Showcase */}
-        <section className="bg-[#123f43] px-6 py-20 text-white lg:px-12 lg:py-32">
-          <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-12">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#9ed3cf]">{t.home.bioBadge}</p>
-              <h2 className="mt-6 font-serif text-4xl font-light leading-[1.08] sm:text-6xl">
-                {t.home.bioTitle1}
+          <div className="cfs-hero-copy">
+            <h1>
+              <span className="cfs-eyebrow">{c.h1Eyebrow}</span>
+              <span className="cfs-display">
+                {c.h1Before}
                 <br />
-                <span className="italic text-[#bfe0dc]">{t.home.bioTitle2}</span>
-              </h2>
-              <p className="mt-7 max-w-2xl text-lg font-light leading-8 text-white/85">{t.home.bioText}</p>
-              <a
-                href={chefFrankoPath}
-                onClick={event => go(event, chefFrankoPath)}
-                className="mt-9 inline-flex items-center gap-3 border-b border-[#9ed3cf]/70 pb-2 text-sm font-bold text-[#cfe8e4] hover:text-white transition-colors"
-              >
-                {t.home.bioCta} <ArrowRight className="h-4 w-4" />
+                {c.h1Line2} <em>{c.h1Accent}</em>
+              </span>
+            </h1>
+            <p className="cfs-lead">{c.lead}</p>
+            <div className="cfs-hero-actions">
+              <button type="button" className="cfs-btn cfs-btn-primary" onClick={onOpenQuote}>
+                {c.cta} <ArrowRight className="h-4 w-4" />
+              </button>
+              <a id="hero-whatsapp-btn" className="cfs-btn cfs-btn-soft" href={waHref} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
               </a>
             </div>
           </div>
-        </section>
 
-        {/* Testimonial Quote */}
-        <section className="bg-white px-6 py-20 text-center lg:px-12 lg:py-28 border-b border-[#153f42]/10">
-          <div className="mx-auto max-w-4xl">
-            <div className="flex justify-center gap-1 text-[#0b6668]">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <p className="mt-8 font-serif text-3xl font-light leading-snug text-[#153f42] sm:text-5xl">
-              {t.home.testimonialQuote}
-            </p>
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#4a6466]">
-              {t.home.testimonialAuthor}
-            </p>
-          </div>
+          <aside className="cfs-badge" aria-label={lang === 'es' ? 'Precio' : 'Pricing'}>
+            <span>{c.badgeLabel}</span>
+            <strong>{lang === 'es' ? 'Desde US$500' : 'From US$500'}</strong>
+            <span>{c.badgeSub}</span>
+            <hr />
+            <span>{c.badgeFoot}</span>
+          </aside>
         </section>
+      </div>
 
-        {/* Frequently Asked Questions */}
-        <section className="bg-[#f7f8f5] px-6 py-20 lg:px-12 lg:py-28">
-          <div className="mx-auto max-w-5xl">
-            <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
-                {t.home.faqBadge}
-              </p>
-              <h2 className="mt-4 font-serif text-3xl font-light text-[#153f42] sm:text-5xl">
-                {t.home.faqTitle}
-              </h2>
-            </div>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {t.home.faqs.map(faq => (
-                <div
-                  key={faq.q}
-                  className="rounded-3xl bg-white p-7 shadow-[0_12px_35px_rgba(21,63,66,0.06)] border border-[#153f42]/10"
-                >
-                  <h3 className="font-serif text-xl font-medium text-[#153f42]">{faq.q}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#4a6466]">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA Bar */}
-        <section className="relative overflow-hidden bg-[#e5efeb] px-6 py-20 text-center lg:px-12 lg:py-32">
-          <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#5eb3ad]/15 blur-3xl" />
-          <div className="relative mx-auto max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">
-              {lang === 'es' ? 'Tu mesa te espera' : 'Your table awaits'}
-            </p>
-            <h2 className="mt-5 font-serif text-4xl font-light text-[#153f42] sm:text-6xl">
-              {lang === 'es'
-                ? 'Permítenos crear una velada que pertenezca solo a ti.'
-                : 'Let us create an evening that belongs only to you.'}
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <div className="cfs-wrap cfs-section cfs-intro">
+          <div data-reveal>
+            <span className="cfs-eyebrow">{c.introEyebrow}</span>
+            <h2 className="cfs-h2">
+              {c.introTitle} <em>{c.introAccent}</em>
             </h2>
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="inline-flex items-center gap-3 rounded-full bg-[#0e6f71] px-8 py-4 text-sm font-bold text-white shadow-[0_18px_40px_rgba(14,111,113,.22)] transition hover:-translate-y-0.5 active:scale-95 hover:bg-[#0b5052]"
+          </div>
+          <div data-reveal style={{ '--d': '.15s' } as React.CSSProperties}>
+            <p>{c.introP1}</p>
+            <p>{c.introP2}</p>
+          </div>
+        </div>
+
+        <div className="cfs-wrap cfs-exp" id="experiences">
+          {c.exp.map((item, index) => {
+            const img = EXP_IMAGES[index];
+            return (
+              <article
+                key={item.title}
+                className={`cfs-card${index === 0 ? ' big' : ''}`}
+                data-reveal
+                style={{ '--d': `${index * 0.12}s` } as React.CSSProperties}
               >
-                {t.hero.ctaPrimary} <ArrowRight className="h-4 w-4" />
+                <img src={img.src} srcSet={img.srcSet} sizes={img.sizes} alt={c.alts.exp[index]} loading="lazy" decoding="async" />
+                <div className="txt">
+                  <span className="tag">{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <button type="button" className="go" onClick={onOpenQuote}>
+                    {item.go} →
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <section className="cfs-inc" aria-labelledby="cfs-inc-title">
+          <div className="cfs-wrap grid">
+            <div data-reveal>
+              <span className="cfs-eyebrow">{c.incEyebrow}</span>
+              <h2 id="cfs-inc-title" className="cfs-h2">{c.incTitle}</h2>
+            </div>
+            <ul>
+              {c.inc.map(([title, desc], index) => (
+                <li key={title} data-reveal style={{ '--d': `${index * 0.1}s` } as React.CSSProperties}>
+                  <b>{title}</b>
+                  <span>{desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="cfs-wrap cfs-section" id="destinations" aria-labelledby="cfs-areas-title">
+          <div data-reveal>
+            <span className="cfs-eyebrow">{c.areasEyebrow}</span>
+            <h2 id="cfs-areas-title" className="cfs-h2">{c.areasTitle}</h2>
+          </div>
+          <div className="cfs-areas">
+            {t.home.destinations.map((dest, index) => (
+              <div key={dest.name} className="cfs-area" data-reveal style={{ '--d': `${index * 0.12}s` } as React.CSSProperties}>
+                <span className="tag">{dest.tag}</span>
+                <h3>{dest.name}</h3>
+                <p>{dest.desc}</p>
+                <a href={dest.href} onClick={event => go(event, dest.href)}>
+                  {dest.cta} →
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="cfs-wrap cfs-chef" id="chef" aria-labelledby="cfs-chef-title">
+          <img
+            data-reveal
+            src="/assets/chef_franko_portrait-desktop.webp"
+            srcSet="/assets/chef_franko_portrait-mobile.webp 480w, /assets/chef_franko_portrait-desktop.webp 840w"
+            sizes="(max-width: 900px) 92vw, 46vw"
+            alt={c.alts.chef}
+            loading="lazy"
+            decoding="async"
+          />
+          <div data-reveal style={{ '--d': '.15s' } as React.CSSProperties}>
+            <span className="cfs-eyebrow">{c.chefEyebrow}</span>
+            <h2 id="cfs-chef-title" className="cfs-h2">{c.chefTitle}</h2>
+            <p>{c.chefP1}</p>
+            <p>{c.chefP2}</p>
+            <blockquote className="cfs-quote">
+              {t.home.testimonialQuote}
+              <cite>{t.home.testimonialAuthor}</cite>
+            </blockquote>
+            <a className="cfs-link" href="/chef-franko" onClick={event => go(event, '/chef-franko')}>
+              {c.chefLink}
+            </a>
+          </div>
+        </section>
+
+        <section className="cfs-wrap cfs-faq" aria-labelledby="cfs-faq-title">
+          <div data-reveal>
+            <span className="cfs-eyebrow">{c.faqEyebrow}</span>
+            <h2 id="cfs-faq-title" className="cfs-h2">{t.home.faqTitle}</h2>
+          </div>
+          <div data-reveal style={{ '--d': '.12s' } as React.CSSProperties}>
+            {t.home.faqs.map(faq => (
+              <details key={faq.q}>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="cfs-cta" ref={ctaRef} aria-labelledby="cfs-cta-title">
+          <img ref={ctaImgRef} src="/assets/IMG_1823.webp" alt="" loading="lazy" decoding="async" />
+          <div className="cfs-wrap" data-reveal>
+            <span className="cfs-eyebrow">{c.ctaEyebrow}</span>
+            <h2 id="cfs-cta-title" className="cfs-h2">
+              {c.ctaTitle}
+              <br />
+              <em>{c.ctaAccent}</em>
+            </h2>
+            <p>{c.ctaCopy}</p>
+            <div className="cfs-cta-actions">
+              <button type="button" className="cfs-btn cfs-btn-primary" onClick={onOpenQuote}>
+                {c.cta} <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-7 py-4 text-sm font-bold text-stone-950 shadow-lg transition hover:-translate-y-0.5 active:scale-95"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                <span>{t.nav.whatsappCta}</span>
+              <a className="cfs-btn cfs-btn-wa" href={waHref} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-[#082f33] px-6 py-14 text-white/80 lg:px-12">
-        <div className="mx-auto flex max-w-[1480px] flex-col justify-between gap-8 border-b border-white/10 pb-10 md:flex-row md:items-end">
+      <footer className="cfs-footer">
+        <div className="cfs-wrap">
           <div>
-            <p className="font-serif text-3xl text-white">
-              Chef 4 You{' '}
-              <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#9ed3cf]">
-                by Franko
-              </span>
-            </p>
-            <p className="mt-3 max-w-md text-sm leading-6">{t.footer.description}</p>
+            <Logo />
+            <p style={{ margin: '10px 0 0' }}>{c.footerNote}</p>
           </div>
-          <div className="flex flex-wrap gap-6 text-xs font-semibold uppercase tracking-[0.14em]">
-            <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="hover:text-[#bfe0dc]">
-              {t.nav.experiences}
-            </a>
-            <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="hover:text-[#bfe0dc]">
-              {t.nav.puntaMita}
-            </a>
-            <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="hover:text-[#bfe0dc]">
-              {t.nav.nuevoNayarit}
-            </a>
-            <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="hover:text-[#bfe0dc]">
-              {t.nav.chefFranko}
-            </a>
-            <a href={galleryPath} onClick={event => go(event, galleryPath)} className="hover:text-[#bfe0dc]">
-              {t.nav.gallery}
-            </a>
-            <a href={reservarPath} onClick={event => go(event, reservarPath)} className="hover:text-[#bfe0dc]">
-              {lang === 'es' ? 'Reservar' : 'Book'}
-            </a>
+          <nav aria-label="Footer">
+            {navLinks.map(([path, label]) => (
+              <a key={path} href={path} onClick={event => go(event, path)}>
+                {label}
+              </a>
+            ))}
+            <a href="/privacy" onClick={event => go(event, '/privacy')}>{c.privacy}</a>
+          </nav>
+          <div>
+            <a href={waHref} target="_blank" rel="noopener noreferrer">+52 322 160 6843</a>
+            <p style={{ margin: '6px 0 0' }}>© {new Date().getFullYear()} Chef Franko Salgado</p>
           </div>
-        </div>
-        <div className="mx-auto mt-8 flex max-w-[1480px] flex-col justify-between gap-3 text-xs md:flex-row">
-          <span>© {new Date().getFullYear()} Chef 4 You by Franko.</span>
-          <span>{t.footer.rights}</span>
         </div>
       </footer>
     </div>
   );
 };
 
+export default HomePage;

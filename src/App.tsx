@@ -32,7 +32,7 @@ const FrankoAIChatModal = lazy(() => import('./components/FrankoAIChatModal').th
 const LoadingSpinner = () => (
   <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#0a0a0a] text-stone-400 space-y-4">
     <div className="w-10 h-10 border-2 border-stone-800 border-t-[#c5a059] rounded-full animate-spin" />
-    <p className="text-xs font-mono uppercase tracking-widest text-stone-500">Chef 4 You by Franko...</p>
+    <p className="text-xs font-mono uppercase tracking-widest text-stone-500">Chef Franko Salgado...</p>
   </div>
 );
 
@@ -99,8 +99,8 @@ function AppContent({ initialPath }: AppProps) {
     // Spanish pages carry their own prerendered <head>; don't overwrite it with the English metadata.
     if (!pageMetadata[pathname] && isSpanishPath(pathname)) return;
     const page = pageMetadata[pathname] ?? (pathname === '/' ? pageMetadata['/'] : {
-      title: 'Página no disponible | Chef4You by Franko',
-      description: 'La página solicitada no está disponible en Chef4You by Franko.',
+      title: 'Página no disponible | Chef Franko Salgado',
+      description: 'La página solicitada no está disponible en Chef Franko Salgado.',
       noIndex: true,
     });
     if (!page) return;
@@ -148,7 +148,7 @@ function AppContent({ initialPath }: AppProps) {
 
   const globalOverlays = (
     <>
-      <FloatingFrankoAIButton hidden={aiChatOpen} onClick={() => setAiChatOpen(true)} />
+      <FloatingFrankoAIButton hidden={aiChatOpen || route === '/'} onClick={() => setAiChatOpen(true)} />
       <Suspense fallback={null}>
         {quoteOpen && <QuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />}
         {aiChatOpen && (

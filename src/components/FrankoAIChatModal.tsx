@@ -48,7 +48,7 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
       return 'Our signature experiences include:\n• 5 & 6-Course Author Tasting Menus (e.g., King Crab Crème Brûlée, Beef Tenderloin with Smoked Onion Purée)\n• The Contemporary Mexican Table\n• Romantic Sunset Dinner for Two\n• Family & Group Villa Celebrations\n• Interactive Chef’s Table & Cooking Masterclasses.\nAll services include ingredient procurement, preparation, table presentation, and full kitchen cleanup.';
     }
     if (/(who|franko|chef|background|cordon bleu|four seasons|story|experience)/.test(q)) {
-      return 'Chef Franko Salgado was trained in classical French technique at Le Cordon Bleu Paris and led luxury resort kitchens including Four Seasons. He founded Chef 4 You to bring five-star gastronomy and warm, discreet hospitality directly into private residences.';
+      return 'Chef Franko Salgado was trained in classical French technique at Le Cordon Bleu Paris and led luxury resort kitchens including Four Seasons. He brings five-star gastronomy and warm, discreet hospitality directly into private residences.';
     }
     return 'Thank you for your question! Chef Franko Salgado designs bespoke private dining experiences in Puerto Vallarta, Punta Mita, Nuevo Nayarit, and Sayulita—including 5-course tasting menus, contemporary Mexican cuisine, romantic evenings, and villa celebrations (including ingredient sourcing, table service, and full cleanup). Would you like to request a custom quote for your date or continue directly on WhatsApp?';
   }
@@ -67,10 +67,10 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
     return 'Nuestras experiencias insignia incluyen:\n• Cena Degustación de Autor (5 o 6 tiempos, como Crème Brûlée de Cangrejo Real y Belli con Puré de Cebolla Tatemada)\n• Mesa Mexicana Contemporánea\n• Velada Romántica para Dos\n• Celebraciones Familiares y Grupales en Villa\n• Chef’s Table interactivo y Clases Magistrales.\nEl servicio incluye selección de ingredientes frescos del Pacífico, preparación en tu villa, servicio en mesa y limpieza total de la cocina al finalizar.';
   }
   if (/(quien|quién|franko|chef|trayectoria|cordon bleu|four seasons|historia|biografia)/.test(q)) {
-    return 'El Chef Franko Salgado cuenta con formación clásica en Le Cordon Bleu París y trayectoria liderando cocinas de resorts de cinco estrellas como Four Seasons. Con Chef 4 You traslada los estándares de un restaurante de alta cocina y hospitalidad discreta a la intimidad de tu residencia o villa.';
+    return 'El Chef Franko Salgado cuenta con formación clásica en Le Cordon Bleu París y trayectoria liderando cocinas de resorts de cinco estrellas como Four Seasons. Hoy traslada los estándares de un restaurante de alta cocina y hospitalidad discreta a la intimidad de tu residencia o villa.';
   }
 
-  return '¡Con gusto te oriento! En Chef 4 You by Franko Salgado creamos experiencias gastronómicas privadas en Puerto Vallarta, Punta Mita, Nuevo Nayarit y Sayulita: cenas degustación de 5 y 6 tiempos, mesa mexicana contemporánea, veladas románticas y celebraciones en villa (incluyendo compras, preparación en vivo, montaje y limpieza completa). ¿Te gustaría cotizar tu fecha en el formulario o continuar directamente por WhatsApp con el Chef Franko?';
+  return '¡Con gusto te oriento! En Chef Franko Salgado creamos experiencias gastronómicas privadas en Puerto Vallarta, Punta Mita, Nuevo Nayarit y Sayulita: cenas degustación de 5 y 6 tiempos, mesa mexicana contemporánea, veladas románticas y celebraciones en villa (incluyendo compras, preparación en vivo, montaje y limpieza completa). ¿Te gustaría cotizar tu fecha en el formulario o continuar directamente por WhatsApp con el Chef Franko?';
 }
 
 export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({

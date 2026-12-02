@@ -1,8 +1,8 @@
-# Chef 4 You by Franko
+# Chef Franko Salgado
 
 > Private chef and bespoke villa dining experiences led by Chef Franko Salgado in Puerto Vallarta, Nuevo Nayarit, and Punta Mita, Mexico.
 
-Chef 4 You by Franko offers personalized private dining services for villas, private residences, and vacation properties in the Banderas Bay region (Puerto Vallarta, Nuevo Nayarit, Bucerías, Punta Mita, and Sayulita). Each service includes menu planning, ingredient sourcing, on-site preparation, plated table service, and kitchen cleanup. Menus are adapted to dietary preferences and food allergies, including gluten-free, dairy-free, vegetarian, and vegan requests.
+Chef Franko Salgado offers personalized private dining services for villas, private residences, and vacation properties in the Banderas Bay region (Puerto Vallarta, Nuevo Nayarit, Bucerías, Punta Mita, and Sayulita). Each service includes menu planning, ingredient sourcing, on-site preparation, plated table service, and kitchen cleanup. Menus are adapted to dietary preferences and food allergies, including gluten-free, dairy-free, vegetarian, and vegan requests.
 
 ## Pricing
 
@@ -19,7 +19,7 @@ Chef 4 You by Franko offers personalized private dining services for villas, pri
 
 ## Main Pages
 
-- [Home — Chef 4 You by Franko](https://chef4youbyfranko.com/): Overview of private chef services, service coverage in Puerto Vallarta and Riviera Nayarit, and sample menus.
+- [Home — Chef Franko Salgado](https://chef4youbyfranko.com/): Overview of private chef services, service coverage in Puerto Vallarta and Riviera Nayarit, and sample menus.
 - [Culinary Experiences](https://chef4youbyfranko.com/experiencias/): Detailed descriptions of private villa dinners, contemporary Mexican tables, romantic evenings, and group celebrations.
 - [About Chef Franko Salgado](https://chef4youbyfranko.com/chef-franko/): Culinary background, philosophy, and hospitality standards of Chef Franko Salgado.
 - [Culinary Gallery](https://chef4youbyfranko.com/galeria/): Visual portfolio of signature dishes, plating techniques, table settings, and private dining events.

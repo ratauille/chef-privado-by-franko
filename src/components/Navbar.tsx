@@ -42,9 +42,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
         <a href="/" onClick={e => go(e, '/')} className="font-serif text-lg sm:text-2xl font-bold tracking-wide text-white group">
-          Chef 4 You{' '}
-          <span className="text-[#c5a059] text-xs font-sans uppercase tracking-[0.2em] ml-1 transition-colors group-hover:text-[#d8b96d]">
-            by Franko
+          Franko Salgado{' '}
+          <span className="text-[#c5a059] text-[10px] font-sans uppercase tracking-[0.3em] ml-1 transition-colors group-hover:text-[#d8b96d]">
+            Private Chef
           </span>
         </a>
 

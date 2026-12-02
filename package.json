@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@clerk/react": "^6.15.2",
+    "@fontsource/instrument-sans": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "@tailwindcss/postcss": "^4.3.3",
     "firebase": "^12.19.0",
     "lucide-react": "^0.469.0",

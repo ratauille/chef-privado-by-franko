@@ -1,6 +1,12 @@
 import React, { Component, ReactNode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
 import './index.css';
 
 interface ErrorBoundaryProps {
@@ -30,7 +36,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             <div className="w-12 h-12 rounded-full bg-[#1c1b18] border border-[#c5a059]/40 text-[#d8b96d] mx-auto flex items-center justify-center font-serif text-xl font-bold">
               C4Y
             </div>
-            <h1 className="font-serif text-2xl font-light text-white">Chef4You by Franko Salgado</h1>
+            <h1 className="font-serif text-2xl font-light text-white">Chef Franko Salgado</h1>
             <p className="text-stone-400 text-xs leading-relaxed font-light">
               Estamos actualizando la experiencia gastronómica. Por favor recarga la página o inténtalo nuevamente.
             </p>

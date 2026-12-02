@@ -167,7 +167,7 @@ export const AdminDashboard: React.FC = () => {
             </div>
             <div>
               <h1 className="font-serif text-xl font-bold tracking-wide text-stone-900">
-                Chef4You <span className="text-[#8c6a24] text-xs font-sans uppercase tracking-widest ml-1">Admin Panel</span>
+                Franko Salgado <span className="text-[#8c6a24] text-xs font-sans uppercase tracking-widest ml-1">Admin Panel</span>
               </h1>
               <p className="text-[11px] text-stone-500 uppercase tracking-widest">Gestión de Reservas & Catering de Lujo</p>
             </div>

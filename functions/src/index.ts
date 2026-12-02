@@ -279,7 +279,7 @@ async function processReservationWithGemini(reservation: any, reservationId: str
   try {
     const ai = new GoogleGenAI({ apiKey });
     const prompt = `
-Eres la Inteligencia Artificial de "Chef4You by Franko Salgado" (Chef Privado & Catering de Lujo en Puerto Vallarta / Riviera Nayarit).
+Eres la Inteligencia Artificial de "Chef Franko Salgado" (Chef Privado & Catering de Lujo en Puerto Vallarta / Riviera Nayarit).
 Analiza la siguiente reserva recibida y genera una recomendación de menú ejecutivo y una propuesta personalizada rápida.
 
 Datos de la reserva:
@@ -369,7 +369,7 @@ export const onReservationCreated = functions.runWith({ secrets: ['GEMINI_API_KE
       await db.collection('mail').add({
         to: recipients,
         message: {
-          subject: `✨ Confirmación de Reserva Chef4You - ${clientNameSafe}`,
+          subject: `✨ Confirmación de Reserva Chef Franko Salgado - ${clientNameSafe}`,
           html: `
             <h2>¡Hola, ${clientNameSafe}!</h2>
             <p>Hemos recibido tu solicitud de experiencia gastronómica para el día <strong>${dateSafe}</strong>.</p>
@@ -382,7 +382,7 @@ export const onReservationCreated = functions.runWith({ secrets: ['GEMINI_API_KE
             ${aiBlockHtml}
             <p>Franko Salgado se pondrá en contacto contigo a la brevedad para afinar los detalles de tu menú privado.</p>
             <hr />
-            <p><small><a href="${siteUrl}">Chef4You by Franko Salgado</a> — Chef Privado & Catering de Lujo</small></p>
+            <p><small><a href="${siteUrl}">Chef Franko Salgado</a> — Chef Privado & Catering de Lujo</small></p>
           `,
         },
       });
@@ -602,7 +602,7 @@ export const apiAssistantChat = functions.runWith({ secrets: ['GEMINI_API_KEY'],
     const ai = new GoogleGenAI({ apiKey });
     const responseLanguage = language === 'en' ? 'English' : 'Spanish';
     const prompt = `
-Eres Franko AI, el asistente virtual gastronómico de "Chef4You by Franko Salgado" en Puerto Vallarta y Riviera Nayarit.
+Eres Franko AI, el asistente virtual gastronómico de "Chef Franko Salgado" en Puerto Vallarta y Riviera Nayarit.
 Responde en ${responseLanguage}, de forma concisa, educada, elegante y atenta a la siguiente consulta del cliente:
 "${escapeHtml(message)}"
 

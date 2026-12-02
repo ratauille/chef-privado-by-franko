@@ -72,7 +72,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
           </h2>
           <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
             <p>
-              <strong>{lang === 'es' ? 'Marca Comercial / Proyecto:' : 'Trade Name / Project:'}</strong> Chef4You by Franko Salgado / Chef 4 You.
+              <strong>{lang === 'es' ? 'Marca Comercial / Proyecto:' : 'Trade Name / Project:'}</strong> Chef Franko Salgado.
             </p>
             <p>
               <strong>{lang === 'es' ? 'Responsable Legal:' : 'Legal Controller:'}</strong>{' '}
@@ -241,7 +241,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
             {lang === 'es' ? 'Volver a la página principal' : 'Return to main page'}
           </button>
           <a
-            href="mailto:frankocheff99@gmail.com?subject=Consulta%20de%20Privacidad%20-%20Chef4You"
+            href="mailto:frankocheff99@gmail.com?subject=Consulta%20de%20Privacidad%20-%20Chef%20Franko%20Salgado"
             className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#9e7c33] text-stone-950 font-bold text-sm shadow-md hover:brightness-110 transition-all text-center"
           >
             {lang === 'es' ? 'Contactar por Privacidad' : 'Privacy Inquiries'}

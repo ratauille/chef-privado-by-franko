@@ -62,7 +62,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Plato de autor con cordero, pescado y emulsiones delicadas preparado por el Chef Franko',
         captionEn: 'Author plating for private villa dinners',
         captionEs: 'Emplatado de autor para cenas privadas en villa',
-        sourceNote: 'Repository asset (`public/assets/IMG_1937.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_1937.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_1823.webp',
@@ -74,7 +74,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Chef sirviendo una salsa cremosa sobre una fila de platos blancos durante el servicio privado',
         captionEn: 'Course-by-course table service',
         captionEs: 'Servicio en mesa tiempo por tiempo',
-        sourceNote: 'Repository asset (`public/assets/IMG_1823.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_1823.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_8021.webp',
@@ -86,7 +86,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Postre de autor presentado dentro de una esfera de azúcar soplado para una celebración íntima',
         captionEn: 'Bespoke pastry for intimate celebrations',
         captionEs: 'Pastelería de autor para celebraciones íntimas',
-        sourceNote: 'Repository asset (`public/assets/IMG_8021.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_8021.webp` — Chef Franko Salgado).',
       },
     ],
   },
@@ -117,7 +117,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Tiempo de temporada emplatado con guisantes frescos, flores comestibles y espuma delicada',
         captionEn: 'Fresh seasonal ingredients for vacation stays',
         captionEs: 'Ingredientes frescos de temporada para tus vacaciones',
-        sourceNote: 'Repository asset (`public/assets/IMG_1767.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_1767.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_1389.webp',
@@ -129,7 +129,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Corte de carne glaseado servido con purés vegetales de colores y brotes en plato blanco',
         captionEn: 'Custom menus for family and group tables',
         captionEs: 'Menús personalizados para mesas familiares y grupales',
-        sourceNote: 'Repository asset (`public/assets/IMG_1389.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_1389.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_0493.webp',
@@ -141,7 +141,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Chef montando salsas y guarniciones en platos dentro de una cocina residencial antes de servir',
         captionEn: 'In-residence preparation and full kitchen cleanup',
         captionEs: 'Preparación en tu residencia y limpieza total de cocina',
-        sourceNote: 'Repository asset (`public/assets/IMG_0493.webp` — Chef 4 You by Franko).',
+        sourceNote: 'Repository asset (`public/assets/IMG_0493.webp` — Chef Franko Salgado).',
       },
     ],
   },

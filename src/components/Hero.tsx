@@ -10,7 +10,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => (
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <motion.div className="lg:col-span-7 space-y-8" initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.8}}>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#181715] border border-[#c5a059]/40 text-[#d8b96d] text-xs font-semibold tracking-[0.2em] uppercase">
-          <Sparkles className="w-3.5 h-3.5" /><span>Chef 4 You by Franko · The Art of Living</span>
+          <Sparkles className="w-3.5 h-3.5" /><span>Chef Franko Salgado · The Art of Living</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white leading-[1.08]">
           The Art of Living, <span className="italic text-[#d8b96d]">Private Dining by Chef Franko.</span>
@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => (
           Private dining experiences for villas, residences and destination stays in Puerto Vallarta, Punta Mita and Nuevo Nayarit.
         </p>
         <p className="text-stone-400 max-w-2xl leading-relaxed">
-          Chef 4 You by Franko brings personal hospitality to your table, with every experience shaped around your occasion, your guests and your setting.
+          Chef Franko Salgado brings personal hospitality to your table, with every experience shaped around your occasion, your guests and your setting.
         </p>
         <button onClick={onOpenQuote} className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] hover:brightness-110 text-stone-950 font-bold shadow-xl inline-flex items-center justify-center gap-3 transition-all">
           <Calendar className="w-5 h-5" /><span>Request Your Experience</span><ArrowRight className="w-5 h-5" />

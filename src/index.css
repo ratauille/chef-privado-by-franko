@@ -12,8 +12,8 @@
   --color-gold-800: #432e10;
   --color-gold-900: #2a1b0a;
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -22,6 +22,7 @@
   }
   h1, h2, h3, h4, .font-serif {
     font-family: var(--font-serif);
+    font-synthesis: none;
   }
   *:focus-visible {
     outline: 2px solid #c5a059;

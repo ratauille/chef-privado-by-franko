@@ -356,7 +356,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       title1: 'Private dining shaped by',
       title2: 'the people around the table.',
       sectionHeading: 'Contemporary Mexican Author Cuisine & Private Villa Hospitality',
-      p1: 'Chef 4 You by Franko was born from the conviction that an extraordinary meal can become the most enduring memory of a journey or celebration. With classical training at Le Cordon Bleu and years leading luxury hospitality kitchens, Chef Franko brings fine-dining culinary standards straight into private residences.',
+      p1: 'Chef Franko Salgado was born from the conviction that an extraordinary meal can become the most enduring memory of a journey or celebration. With classical training at Le Cordon Bleu and years leading luxury hospitality kitchens, Chef Franko brings fine-dining culinary standards straight into private residences.',
       p2: 'Whether you are hosting an intimate sunset dinner in Punta Mita or celebrating with family in a Puerto Vallarta or Nuevo Nayarit villa, every detail—from daily Pacific seafood procurement to customized pairings and discreet table service—is executed with seamless elegance.',
       cta: 'Plan Your Experience with Chef Franko',
     },
@@ -409,7 +409,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       submitBtn: 'Send Reservation Request',
       submittingBtn: 'Sending your request securely...',
       successTitle: 'Request Received Successfully!',
-      successMsg: 'Thank you for reaching out to Chef 4 You by Franko Salgado.',
+      successMsg: 'Thank you for reaching out to Chef Franko Salgado.',
       successSubmsg:
         'We have received your event details. Chef Franko will contact you shortly via WhatsApp or email with your bespoke menu proposal.',
       closeBtn: 'Close',
@@ -432,11 +432,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer: {
       tagline: 'Private dining, thoughtfully hosted.',
       description:
-        'Chef 4 You by Franko creates bespoke private dining experiences for luxury villas, residences and destination stays in Puerto Vallarta, Punta Mita and Nuevo Nayarit.',
+        'Chef Franko Salgado creates bespoke private dining experiences for luxury villas, residences and destination stays in Puerto Vallarta, Punta Mita and Nuevo Nayarit.',
       explore: 'Explore',
       destinations: 'Destinations',
       contact: 'Direct Contact',
-      rights: 'Chef 4 You by Franko. The Art of Living.',
+      rights: 'Chef Franko Salgado. The Art of Living.',
     },
     locations: {
       puntaMita: {
@@ -759,7 +759,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       title1: 'Alta cocina guiada por',
       title2: 'las personas en la mesa.',
       sectionHeading: 'Cocina Mexicana Contemporánea de Autor y Hospitalidad en Villas',
-      p1: 'Chef 4 You by Franko nace de la certeza de que una gran comida se convierte en el recuerdo más entrañable de un viaje o celebración. Con formación en Le Cordon Bleu y trayectoria en resorts de gran lujo, el Chef Franko traslada los estándares de un restaurante de autor directamente a tu residencia.',
+      p1: 'Chef Franko Salgado nace de la certeza de que una gran comida se convierte en el recuerdo más entrañable de un viaje o celebración. Con formación en Le Cordon Bleu y trayectoria en resorts de gran lujo, el Chef Franko traslada los estándares de un restaurante de autor directamente a tu residencia.',
       p2: 'Ya sea una cena íntima al atardecer en Punta Mita o una celebración familiar en Puerto Vallarta o Nuevo Nayarit, cada detalle—desde la selección diaria de mariscos del Pacífico hasta el servicio en mesa—se ejecuta con discreción y excelencia.',
       cta: 'Planear Experiencia con el Chef Franko',
     },
@@ -812,7 +812,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       submitBtn: 'Enviar Solicitud de Reserva',
       submittingBtn: 'Enviando solicitud de forma segura...',
       successTitle: '¡Solicitud Recibida con Éxito!',
-      successMsg: 'Gracias por ponerte en contacto con Chef 4 You by Franko Salgado.',
+      successMsg: 'Gracias por ponerte en contacto con Chef Franko Salgado.',
       successSubmsg:
         'Hemos recibido los detalles de tu evento. Franko se comunicará contigo vía WhatsApp o correo electrónico para coordinar tu propuesta gastronómica.',
       closeBtn: 'Cerrar',
@@ -835,11 +835,11 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer: {
       tagline: 'Alta cocina privada, servida con calidez.',
       description:
-        'Chef 4 You by Franko crea experiencias gastronómicas privadas para villas, residencias y estancias de lujo en Puerto Vallarta, Punta Mita y Nuevo Nayarit.',
+        'Chef Franko Salgado crea experiencias gastronómicas privadas para villas, residencias y estancias de lujo en Puerto Vallarta, Punta Mita y Nuevo Nayarit.',
       explore: 'Explorar',
       destinations: 'Destinos',
       contact: 'Contacto Directo',
-      rights: 'Chef 4 You by Franko. El Arte de Vivir.',
+      rights: 'Chef Franko Salgado. El Arte de Vivir.',
     },
     locations: {
       puntaMita: {

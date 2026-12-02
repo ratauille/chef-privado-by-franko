@@ -1,5 +1,5 @@
 /**
- * Configuración centralizada de datos de contacto de Chef4You by Franko.
+ * Configuración centralizada de datos de contacto de Chef Franko Salgado.
  *
  * Datos confirmados por el propietario:
  * - Correo oficial: frankocheff99@gmail.com
