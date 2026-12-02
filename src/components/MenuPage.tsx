@@ -248,6 +248,16 @@ function getRomanticWhatsAppLink(lang: string) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+function getSteakWhatsAppLink(lang: string) {
+  const message =
+    lang === 'en'
+      ? "Hi Chef Franko, I'm interested in the Himalayan salt block rib-eye. Which cuts (Choice, Black Angus or Wagyu) are available for my date?"
+      : 'Hola Chef Franko, me interesa el rib-eye en piedra de sal del Himalaya. ¿Qué cortes (Choice, Black Angus o Wagyu) tienen disponibles para mi fecha?';
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+const STEAK_CUTS = ['Choice', 'Black Angus', 'Wagyu'];
+
 export const MenuPage: React.FC = () => {
   const { lang } = useLanguage();
   const isEn = lang === 'en';
@@ -483,6 +493,58 @@ export const MenuPage: React.FC = () => {
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">{isEn ? 'on WhatsApp about the Romantic Dinner for Two' : 'por WhatsApp sobre la cena romántica para dos'}</span>
           </a>
+          </div>
+        </section>
+
+        <section id="salt-block-steak" className="mt-8 grid overflow-hidden rounded-2xl border border-[#e2c48f]/40 bg-[#0f3537] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="order-2 p-6 sm:p-8 md:order-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e2c48f]">
+              {isEn ? 'Signature upgrade' : 'Mejora de autor'}
+            </p>
+            <h2 className="mt-2 font-serif text-3xl text-white">
+              {isEn ? 'Himalayan Salt Block Rib-Eye' : 'Rib-Eye en Piedra de Sal del Himalaya'}
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#c9d8d5]">
+              {isEn
+                ? 'Bone-in rib-eye with roasted marrow and chimichurri, carved to order and finished on a hot Himalayan salt block. Available as the main course of any menu.'
+                : 'Rib-eye con hueso, tuétano rostizado y chimichurri, cortado al momento y terminado sobre piedra de sal del Himalaya caliente. Disponible como plato fuerte de cualquier menú.'}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label={isEn ? 'Available cuts' : 'Cortes disponibles'}>
+              {STEAK_CUTS.map(cut => (
+                <li key={cut} className="rounded-full border border-[#e2c48f]/50 px-3 py-1 text-xs font-semibold text-[#ebd6ac]">
+                  {cut}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-[#c9d8d5]">
+              <span className="font-semibold text-white">
+                {isEn ? 'Priced by weight and grade of the cut' : 'Precio según peso y grado del corte'}
+              </span>
+              <span className="mt-1 block text-xs text-[#a9bfbc]">
+                {isEn ? 'Subject to availability · quoted with your proposal' : 'Sujeto a disponibilidad · se cotiza con tu propuesta'}
+              </span>
+            </p>
+            <a
+              href={getSteakWhatsAppLink(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#e2c48f] px-4 py-2.5 text-sm font-bold text-[#11100e] transition-colors hover:bg-[#ebd6ac] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {isEn ? 'Enquire' : 'Consultar'}
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />
+              <span className="sr-only">{isEn ? 'on WhatsApp about the salt block rib-eye' : 'por WhatsApp sobre el rib-eye en piedra de sal'}</span>
+            </a>
+          </div>
+          <div className="relative order-1 h-64 md:order-2 md:h-auto">
+            <img
+              src="/assets/tomahawk-villa-poster-b3c90279.webp"
+              alt={isEn ? 'Sliced bone-in rib-eye with roasted bone marrow and green chimichurri on a wooden board' : 'Rib-eye con hueso rebanado, con tuétano rostizado y chimichurri verde sobre una tabla de madera'}
+              width={540}
+              height={728}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+            />
           </div>
         </section>
       </div>
