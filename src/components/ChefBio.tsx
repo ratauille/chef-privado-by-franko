@@ -66,7 +66,7 @@ export const ChefBio: React.FC<ChefBioProps> = ({ onOpenQuote, isFullView }) => 
             <div className="p-4 rounded-2xl bg-[#141312] border border-stone-800">
               <Award className="w-5 h-5 text-[#c5a059] mb-2" />
               <h2 className="text-white text-xs font-bold">{lang === 'es' ? 'Formación Clásica' : 'Classical Training'}</h2>
-              <p className="text-stone-400 text-[11px] mt-1">{lang === 'es' ? 'Le Cordon Bleu' : 'Le Cordon Bleu legacy'}</p>
+              <p className="text-stone-400 text-[11px] mt-1">Le Cordon Bleu</p>
             </div>
             <div className="p-4 rounded-2xl bg-[#141312] border border-stone-800">
               <Utensils className="w-5 h-5 text-[#c5a059] mb-2" />

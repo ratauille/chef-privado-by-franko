@@ -10,8 +10,8 @@
  * re-exporta estas mismas constantes).
  */
 
-// Email de contacto de dominio; vacío hasta que se confirme la dirección.
-export const CONTACT_EMAIL = '';
+// Email temporal de contacto hasta confirmar la dirección del dominio.
+export const CONTACT_EMAIL = 'frankocheff99@gmail.com';
 
 // Número de WhatsApp en formato internacional sin "+": 52 + 10 dígitos.
 // TODOS los enlaces wa.me del sitio deben construirse desde aquí.
