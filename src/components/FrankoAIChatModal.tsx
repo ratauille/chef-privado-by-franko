@@ -184,27 +184,27 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
       aria-labelledby="chat-modal-title"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-4 bg-black/85 backdrop-blur-md outline-none"
     >
-      <div className="bg-[#141312] border border-stone-800 rounded-3xl shadow-2xl max-w-lg w-full h-[80vh] max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom,0px))] sm:max-h-[620px] flex flex-col overflow-hidden relative text-stone-100 animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-[#0f3537] border border-[#1d4e50] rounded-3xl shadow-2xl max-w-lg w-full h-[80vh] max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom,0px))] sm:max-h-[620px] flex flex-col overflow-hidden relative text-[#eef3f1] animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="bg-[#0a0a0a] border-b border-stone-800 p-4 flex items-center justify-between gap-2">
+        <div className="bg-[#0b2a2b] border-b border-[#1d4e50] p-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#1e1c18] border border-[#c5a059]/40 flex items-center justify-center text-[#d8b96d] shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#1e1c18] border border-[#e2c48f]/40 flex items-center justify-center text-[#ebd6ac] shrink-0">
               <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <h2 id="chat-modal-title" className="font-serif font-bold text-base text-white">{t.chat.title}</h2>
-              <p className="text-[11px] text-[#c5a059] font-mono">{t.chat.subtitle}</p>
+              <p className="text-[11px] text-[#e2c48f] font-mono">{t.chat.subtitle}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center p-0.5 rounded-full bg-[#181715] border border-stone-800 text-[10px] font-mono">
+            <div className="flex items-center p-0.5 rounded-full bg-[#0f3537] border border-[#1d4e50] text-[10px] font-mono">
               <button
                 type="button"
                 onClick={() => setLang('es')}
                 aria-label="Cambiar idioma a Español"
                 className={`px-2 py-0.5 rounded-full transition-colors ${
-                  lang === 'es' ? 'bg-[#c5a059] text-stone-950 font-bold' : 'text-stone-400 hover:text-white'
+                  lang === 'es' ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold' : 'text-[#a9bfbc] hover:text-white'
                 }`}
               >
                 ES
@@ -214,7 +214,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
                 onClick={() => setLang('en')}
                 aria-label="Switch language to English"
                 className={`px-2 py-0.5 rounded-full transition-colors ${
-                  lang === 'en' ? 'bg-[#c5a059] text-stone-950 font-bold' : 'text-stone-400 hover:text-white'
+                  lang === 'en' ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold' : 'text-[#a9bfbc] hover:text-white'
                 }`}
               >
                 EN
@@ -225,7 +225,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label={lang === 'en' ? 'Close chat' : 'Cerrar chat'}
-              className="text-stone-400 hover:text-white p-2 rounded-full hover:bg-stone-900 border border-transparent hover:border-stone-800 transition-colors"
+              className="text-[#a9bfbc] hover:text-white p-2 rounded-full hover:bg-[#0f3537] border border-transparent hover:border-[#1d4e50] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -242,8 +242,8 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 ${
                   m.sender === 'user'
-                    ? 'bg-[#c5a059] text-stone-950 font-bold'
-                    : 'bg-[#181715] text-[#d8b96d] border border-[#c5a059]/40'
+                    ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold'
+                    : 'bg-[#0f3537] text-[#ebd6ac] border border-[#e2c48f]/40'
                 }`}
               >
                 {m.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -252,8 +252,8 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
               <div
                 className={`p-3.5 sm:p-4 rounded-2xl max-w-[84%] text-xs leading-relaxed font-light whitespace-pre-line ${
                   m.sender === 'user'
-                    ? 'bg-[#c5a059] text-stone-950 font-medium rounded-tr-none shadow-md'
-                    : 'bg-[#181715] text-stone-200 border border-stone-800 rounded-tl-none shadow-md'
+                    ? 'bg-[#e2c48f] text-[#0b2a2b] font-medium rounded-tr-none shadow-md'
+                    : 'bg-[#0f3537] text-[#dce6e4] border border-[#1d4e50] rounded-tl-none shadow-md'
                 }`}
               >
                 {m.text}
@@ -269,7 +269,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
                   key={promptText}
                   type="button"
                   onClick={() => sendQuestion(promptText)}
-                  className="text-left text-[11px] px-3 py-2 rounded-xl bg-[#181715] hover:bg-[#22201c] text-[#d8b96d] border border-[#c5a059]/30 transition-colors"
+                  className="text-left text-[11px] px-3 py-2 rounded-xl bg-[#0f3537] hover:bg-[#22201c] text-[#ebd6ac] border border-[#e2c48f]/30 transition-colors"
                 >
                   {promptText}
                 </button>
@@ -278,8 +278,8 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
           )}
 
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-stone-400 italic">
-              <Sparkles className="w-4 h-4 text-[#c5a059] animate-spin" />
+            <div className="flex items-center gap-2 text-xs text-[#a9bfbc] italic">
+              <Sparkles className="w-4 h-4 text-[#e2c48f] animate-spin" />
               <span>{t.chat.loading}</span>
             </div>
           )}
@@ -291,7 +291,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
                 <button
                   type="button"
                   onClick={onOpenQuote}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#c5a059]/15 border border-[#c5a059]/50 px-3.5 py-2 text-[11px] font-semibold text-[#d8b96d] hover:bg-[#c5a059] hover:text-stone-950 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#e2c48f]/15 border border-[#e2c48f]/50 px-3.5 py-2 text-[11px] font-semibold text-[#ebd6ac] hover:bg-[#e2c48f] hover:text-[#0b2a2b] transition-colors"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Request Quote' : 'Cotizar Experiencia'}</span>
@@ -312,7 +312,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
         </div>
 
         {/* Input Bar */}
-        <form onSubmit={handleSend} className="p-3.5 sm:p-4 bg-[#0a0a0a] border-t border-stone-800 flex items-center gap-2">
+        <form onSubmit={handleSend} className="p-3.5 sm:p-4 bg-[#0b2a2b] border-t border-[#1d4e50] flex items-center gap-2">
           <label htmlFor="franko-ai-chat-input" className="sr-only">
             {t.chat.placeholder}
           </label>
@@ -324,13 +324,13 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
             value={input}
             onChange={e => setInput(e.target.value)}
             maxLength={500}
-            className="flex-1 px-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-500 text-xs outline-none transition-colors"
+            className="flex-1 px-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white placeholder-[#8fa8a5] text-xs outline-none transition-colors"
           />
           <button
             type="submit"
             aria-label={lang === 'en' ? 'Send message' : 'Enviar mensaje'}
             disabled={loading || !input.trim()}
-            className="p-3 rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] text-stone-950 hover:brightness-110 transition-all disabled:opacity-40"
+            className="p-3 rounded-xl bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] text-[#0b2a2b] hover:brightness-110 transition-all disabled:opacity-40"
           >
             <Send className="w-4 h-4" />
           </button>

@@ -30,9 +30,9 @@ const QuoteModal = lazy(() => import('./components/QuoteModal').then(m => ({ def
 const FrankoAIChatModal = lazy(() => import('./components/FrankoAIChatModal').then(m => ({ default: m.FrankoAIChatModal })));
 
 const LoadingSpinner = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#0a0a0a] text-stone-400 space-y-4">
-    <div className="w-10 h-10 border-2 border-stone-800 border-t-[#c5a059] rounded-full animate-spin" />
-    <p className="text-xs font-mono uppercase tracking-widest text-stone-500">Chef Franko Salgado...</p>
+  <div className="min-h-[60vh] flex flex-col items-center justify-center bg-[#0b2a2b] text-[#a9bfbc] space-y-4">
+    <div className="w-10 h-10 border-2 border-[#1d4e50] border-t-[#e2c48f] rounded-full animate-spin" />
+    <p className="text-xs font-mono uppercase tracking-widest text-[#8fa8a5]">Chef Franko Salgado...</p>
   </div>
 );
 
@@ -65,7 +65,7 @@ const FloatingFrankoAIButton: React.FC<{ onClick: () => void; hidden?: boolean }
       aria-label={lang === 'en' ? 'Open Franko AI Assistant' : 'Abrir asistente Franko AI'}
       tabIndex={hidden ? -1 : 0}
       aria-hidden={hidden ? 'true' : undefined}
-      className={`fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] right-[calc(1.25rem+env(safe-area-inset-right,0px))] z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-stone-950 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 ${
+      className={`fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] right-[calc(1.25rem+env(safe-area-inset-right,0px))] z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#0b2a2b] shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c48f] focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 ${
         hidden ? 'invisible pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
@@ -140,7 +140,7 @@ function AppContent({ initialPath }: AppProps) {
   const skipLink = (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#c5a059] focus:text-black focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#e2c48f] focus:text-black focus:font-bold focus:rounded-md focus:shadow-lg focus:outline-none"
     >
       {lang === 'en' ? 'Skip to main content' : 'Saltar al contenido principal'}
     </a>
@@ -174,7 +174,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 2: /galeria
   if (route === '/galeria') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -200,7 +200,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 3: /experiencias
   if (route === '/experiencias') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -226,7 +226,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 4: /chef-franko
   if (route === '/chef-franko') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -252,7 +252,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 5: /menu
   if (route === '/menu') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -278,7 +278,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 6: /reservar
   if (route === '/reservar') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -304,7 +304,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route: /privacy
   if (route === '/privacy') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -331,7 +331,7 @@ function AppContent({ initialPath }: AppProps) {
   if (route === '/private-chef-punta-mita' || route === '/private-chef-nuevo-nayarit') {
     const locationKey = route === '/private-chef-punta-mita' ? 'puntaMita' : 'nuevoNayarit';
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -361,7 +361,7 @@ function AppContent({ initialPath }: AppProps) {
   // Route 7: 404 / Página no disponible
   if (route !== '/') {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
@@ -373,11 +373,11 @@ function AppContent({ initialPath }: AppProps) {
         </Suspense>
         <main id="main-content" tabIndex={-1} className="py-24 px-4 text-center outline-none">
           <div className="max-w-md mx-auto space-y-6">
-            <span className="text-[#c5a059] text-xs font-mono uppercase tracking-[0.2em]">404 · Error</span>
+            <span className="text-[#e2c48f] text-xs font-mono uppercase tracking-[0.2em]">404 · Error</span>
             <h1 className="font-serif text-4xl sm:text-5xl font-light text-white">
               {lang === 'en' ? 'Page Not Found' : 'Página no disponible'}
             </h1>
-            <p className="text-stone-400 text-sm leading-relaxed">
+            <p className="text-[#a9bfbc] text-sm leading-relaxed">
               {lang === 'en'
                 ? 'The requested page is currently unavailable or does not exist.'
                 : 'La página solicitada no está disponible o no existe en este momento.'}
@@ -386,14 +386,14 @@ function AppContent({ initialPath }: AppProps) {
               <button
                 type="button"
                 onClick={() => navigateTo('/')}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#9e7c33] text-stone-950 font-bold text-sm shadow-md hover:brightness-110 transition-all"
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] text-[#0b2a2b] font-bold text-sm shadow-md hover:brightness-110 transition-all"
               >
                 {lang === 'en' ? 'Back to Home' : 'Volver al Inicio'}
               </button>
               <button
                 type="button"
                 onClick={() => navigateTo('/menu')}
-                className="px-6 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-300 text-sm hover:text-white transition-colors"
+                className="px-6 py-3 rounded-xl bg-[#0f3537] border border-[#2b6163] text-[#c9d8d5] text-sm hover:text-white transition-colors"
               >
                 {lang === 'en' ? 'View Menus' : 'Ver Menús'}
               </button>

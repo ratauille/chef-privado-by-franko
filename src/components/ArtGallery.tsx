@@ -295,11 +295,11 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
   return (
     <section
       id="galeria"
-      className={`relative overflow-hidden bg-[#0a0a0a] py-24 text-white sm:py-32 border-b border-stone-800/80 ${
+      className={`relative overflow-hidden bg-[#0b2a2b] py-24 text-white sm:py-32 border-b border-[#1d4e50]/80 ${
         isFullView ? 'min-h-[85vh]' : ''
       }`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(197,160,89,0.12),transparent_32%),radial-gradient(circle_at_90%_85%,rgba(255,255,255,0.03),transparent_30%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(226,196,143,0.12),transparent_32%),radial-gradient(circle_at_90%_85%,rgba(255,255,255,0.03),transparent_30%)] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -309,16 +309,16 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#c5a059]/40 bg-[#161513] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#d8b96d]">
-            <Camera className="h-3.5 w-3.5 text-[#c5a059]" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#e2c48f]/40 bg-[#0f3537] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#ebd6ac]">
+            <Camera className="h-3.5 w-3.5 text-[#e2c48f]" />
             <span>{t.gallery.badge}</span>
           </div>
 
           <h1 className="font-serif text-4xl font-light leading-tight sm:text-5xl lg:text-6xl text-white">
-            {t.gallery.title1} <span className="italic text-[#d8b96d]">{t.gallery.title2}</span>
+            {t.gallery.title1} <span className="italic text-[#ebd6ac]">{t.gallery.title2}</span>
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-stone-400 sm:text-lg font-light">
+          <p className="mt-4 text-base leading-relaxed text-[#a9bfbc] sm:text-lg font-light">
             {t.gallery.subtitle}
           </p>
         </motion.div>
@@ -341,8 +341,8 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
               }}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                 activeCategory === tab.id
-                  ? 'bg-[#c5a059] text-stone-950 font-bold shadow-lg scale-105'
-                  : 'bg-[#181715] text-stone-400 border border-stone-800 hover:text-white hover:border-stone-600'
+                  ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold shadow-lg scale-105'
+                  : 'bg-[#0f3537] text-[#a9bfbc] border border-[#1d4e50] hover:text-white hover:border-[#3f7476]'
               }`}
             >
               {tab.label}
@@ -359,7 +359,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
             return (
               <motion.div
                 key={item.id}
-                className={`group relative overflow-hidden rounded-2xl border border-stone-800/90 bg-[#121110] ${
+                className={`group relative overflow-hidden rounded-2xl border border-[#1d4e50]/90 bg-[#0f3537] ${
                   item.aspect || ''
                 }`}
                 initial={{ opacity: 0, y: 24 }}
@@ -372,7 +372,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
                   type="button"
                   onClick={() => setSelectedIndex(index)}
                   aria-label={`${itemTitle} - ${itemSubtitle}. ${lang === 'es' ? 'Abrir imagen ampliada' : 'Open enlarged view'}`}
-                  className="w-full h-full text-left relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] rounded-2xl overflow-hidden"
+                  className="w-full h-full text-left relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c48f] rounded-2xl overflow-hidden"
                 >
                   <figure className="h-full w-full">
                     <img
@@ -391,12 +391,12 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
 
                     <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                       <div>
-                        <span className="text-[11px] font-mono text-[#c5a059] uppercase tracking-wider block">
+                        <span className="text-[11px] font-mono text-[#e2c48f] uppercase tracking-wider block">
                           {itemSubtitle}
                         </span>
                         <h2 className="font-serif text-lg sm:text-xl text-white font-medium">{itemTitle}</h2>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#1a1917] border border-[#c5a059]/40 text-[#d8b96d] shrink-0 group-hover:bg-[#c5a059] group-hover:text-stone-950 transition-colors">
+                      <div className="p-2 rounded-lg bg-[#1a1917] border border-[#e2c48f]/40 text-[#ebd6ac] shrink-0 group-hover:bg-[#e2c48f] group-hover:text-[#0b2a2b] transition-colors">
                         <ArrowUpRight className="h-4 w-4" />
                       </div>
                     </figcaption>
@@ -410,13 +410,13 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
         {/* Action Bar */}
         {!isFullView && (
           <motion.div
-            className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-stone-800/80 pt-8 sm:flex-row"
+            className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-[#1d4e50]/80 pt-8 sm:flex-row"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <p className="flex items-center gap-2 text-sm text-stone-400">
-              <Sparkles className="h-4 w-4 text-[#c5a059]" />
+            <p className="flex items-center gap-2 text-sm text-[#a9bfbc]">
+              <Sparkles className="h-4 w-4 text-[#e2c48f]" />
               <span>
                 {lang === 'es'
                   ? 'Tu residencia o villa puede ser nuestra próxima experiencia gastronómica.'
@@ -426,7 +426,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
             <div className="flex items-center gap-4">
               <a
                 href="/galeria"
-                className="px-5 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-200 hover:text-white text-xs font-semibold transition-colors"
+                className="px-5 py-3 rounded-xl bg-[#0f3537] border border-[#2b6163] text-[#dce6e4] hover:text-white text-xs font-semibold transition-colors"
               >
                 {lang === 'es'
                   ? `Ver Galería Completa (${GALLERY_ITEMS.length} fotos)`
@@ -435,7 +435,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
               {onOpenQuote && (
                 <button
                   onClick={onOpenQuote}
-                  className="rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] px-6 py-3 text-xs font-bold text-stone-950 transition hover:brightness-110 shadow-lg active:scale-95"
+                  className="rounded-xl bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] px-6 py-3 text-xs font-bold text-[#0b2a2b] transition hover:brightness-110 shadow-lg active:scale-95"
                 >
                   {t.gallery.cta}
                 </button>
@@ -463,7 +463,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
               type="button"
               onClick={() => setSelectedIndex(null)}
               aria-label={lang === 'es' ? 'Cerrar ventana emergente' : 'Close image dialog'}
-              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-stone-900/90 text-stone-300 hover:text-white border border-stone-700 hover:border-[#c5a059] transition-colors focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+              className="absolute top-6 right-6 z-10 p-3 rounded-full bg-[#0f3537]/90 text-[#c9d8d5] hover:text-white border border-[#2b6163] hover:border-[#e2c48f] transition-colors focus-visible:ring-2 focus-visible:ring-[#e2c48f]"
             >
               <X className="w-6 h-6" />
             </button>
@@ -472,7 +472,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
               type="button"
               onClick={handlePrev}
               aria-label={lang === 'es' ? 'Imagen anterior' : 'Previous image'}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-stone-900/90 text-stone-300 hover:text-white border border-stone-700 hover:border-[#c5a059] transition-colors focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-[#0f3537]/90 text-[#c9d8d5] hover:text-white border border-[#2b6163] hover:border-[#e2c48f] transition-colors focus-visible:ring-2 focus-visible:ring-[#e2c48f]"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
@@ -481,14 +481,14 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
               type="button"
               onClick={handleNext}
               aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-stone-900/90 text-stone-300 hover:text-white border border-stone-700 hover:border-[#c5a059] transition-colors focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-[#0f3537]/90 text-[#c9d8d5] hover:text-white border border-[#2b6163] hover:border-[#e2c48f] transition-colors focus-visible:ring-2 focus-visible:ring-[#e2c48f]"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
 
             <motion.div
               key={displayedItems[selectedIndex].id}
-              className="max-w-4xl w-full bg-[#141312] border border-stone-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
+              className="max-w-4xl w-full bg-[#0f3537] border border-[#1d4e50] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -508,7 +508,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
 
               <div className="md:w-1/3 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#c5a059] block mb-1">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#e2c48f] block mb-1">
                     {displayedItems[selectedIndex].category}
                   </span>
                   <h2 id="lightbox-item-title" className="font-serif text-2xl font-bold text-white mb-2">
@@ -516,15 +516,15 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
                       ? displayedItems[selectedIndex].titleEs
                       : displayedItems[selectedIndex].titleEn}
                   </h2>
-                  <p className="text-stone-400 text-sm font-light leading-relaxed">
+                  <p className="text-[#a9bfbc] text-sm font-light leading-relaxed">
                     {lang === 'es'
                       ? displayedItems[selectedIndex].subtitleEs
                       : displayedItems[selectedIndex].subtitleEn}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-stone-800 flex items-center justify-between">
-                  <span className="text-xs text-stone-500 font-mono">
+                <div className="pt-4 border-t border-[#1d4e50] flex items-center justify-between">
+                  <span className="text-xs text-[#8fa8a5] font-mono">
                     {selectedIndex + 1} / {displayedItems.length}
                   </span>
                   {onOpenQuote && (
@@ -533,7 +533,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
                         setSelectedIndex(null);
                         onOpenQuote();
                       }}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#9e7c33] text-stone-950 font-bold text-xs shadow-md active:scale-95"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] text-[#0b2a2b] font-bold text-xs shadow-md active:scale-95"
                     >
                       {t.gallery.cta}
                     </button>

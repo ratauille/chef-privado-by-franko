@@ -122,27 +122,27 @@ export const ReservationPage: React.FC = () => {
   const waUrl = leadWhatsAppUrl(formData, lang);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-stone-100 py-16 px-4 sm:px-6 lg:px-8 flex flex-col justify-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(197,160,89,0.12),transparent_50%)] pointer-events-none" />
+    <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] py-16 px-4 sm:px-6 lg:px-8 flex flex-col justify-center relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(226,196,143,0.12),transparent_50%)] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto w-full relative z-10">
         <div className="text-center space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181715] border border-[#c5a059]/40 text-[#d8b96d] text-xs font-semibold uppercase tracking-[0.2em]">
-            <Sparkles className="w-3.5 h-3.5 text-[#c5a059]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f3537] border border-[#e2c48f]/40 text-[#ebd6ac] text-xs font-semibold uppercase tracking-[0.2em]">
+            <Sparkles className="w-3.5 h-3.5 text-[#e2c48f]" />
             <span>{t.forms.reservationBadge}</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight">
             {t.forms.reservationTitle}{' '}
-            <span className="italic text-[#d8b96d]">{t.forms.reservationTitleAccent}</span>
+            <span className="italic text-[#ebd6ac]">{t.forms.reservationTitleAccent}</span>
           </h1>
 
-          <p className="text-stone-400 text-base sm:text-lg max-w-xl mx-auto font-light">
+          <p className="text-[#a9bfbc] text-base sm:text-lg max-w-xl mx-auto font-light">
             {t.forms.reservationSubtitle}
           </p>
 
           <div className="pt-2 flex flex-col items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.18em] text-stone-400">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#a9bfbc]">
               {lang === 'en' ? 'Already have a date and time?' : '¿Ya tienes fecha y horario?'}
             </span>
             <a
@@ -157,13 +157,13 @@ export const ReservationPage: React.FC = () => {
               data-bwm-position="centered"
               aria-label={t.forms.calendarBookingBtn}
             >
-              Book Now
+              {lang === 'es' ? 'Agendar ahora' : 'Book Now'}
             </a>
-            <span className="text-[11px] text-stone-400">{t.forms.calendarBookingBtn}</span>
+            <span className="text-[11px] text-[#a9bfbc]">{t.forms.calendarBookingBtn}</span>
           </div>
         </div>
 
-        <div className="bg-[#141312] border border-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+        <div className="bg-[#0f3537] border border-[#1d4e50] rounded-3xl p-6 sm:p-10 shadow-2xl relative">
           {success ? (
             <div className="text-center py-12 space-y-6">
               <div className="w-20 h-20 rounded-full bg-[#1c2a1e] border border-emerald-500/40 text-emerald-400 mx-auto flex items-center justify-center shadow-lg">
@@ -174,16 +174,16 @@ export const ReservationPage: React.FC = () => {
                 {t.forms.successTitle}
               </h2>
 
-              <p className="text-stone-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+              <p className="text-[#c9d8d5] text-sm sm:text-base max-w-md mx-auto leading-relaxed">
                 {t.forms.successSubmsg}
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#1c1b18] border border-stone-800 max-w-md mx-auto text-xs text-stone-400 space-y-1">
+              <div className="p-4 rounded-2xl bg-[#134143] border border-[#1d4e50] max-w-md mx-auto text-xs text-[#a9bfbc] space-y-1">
                 <p>{t.forms.directContactNote}</p>
-                <p className="font-mono text-[#d8b96d] font-bold text-sm">{formData.phone}</p>
+                <p className="font-mono text-[#ebd6ac] font-bold text-sm">{formData.phone}</p>
               
-                <div className="pt-2 border-t border-stone-800/80 text-stone-300 flex items-start gap-2 text-left">
-                  <ShieldCheck className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
+                <div className="pt-2 border-t border-[#1d4e50]/80 text-[#c9d8d5] flex items-start gap-2 text-left">
+                  <ShieldCheck className="w-4 h-4 text-[#e2c48f] shrink-0 mt-0.5" />
                   <p>{t.forms.paypalDepositNote}</p>
                 </div>
               </div>
@@ -193,14 +193,14 @@ export const ReservationPage: React.FC = () => {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-sm transition-all shadow-lg inline-flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#0b2a2b] font-bold text-sm transition-all shadow-lg inline-flex items-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.forms.whatsappDirect}</span>
                 </a>
                 <a
                   href="/"
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] text-stone-950 font-bold text-sm hover:brightness-110 transition-all shadow-lg"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] text-[#0b2a2b] font-bold text-sm hover:brightness-110 transition-all shadow-lg"
                 >
                   {lang === 'en' ? 'Back to Home' : 'Volver al Inicio'}
                 </a>
@@ -223,7 +223,7 @@ export const ReservationPage: React.FC = () => {
                       notes: '',
                     });
                   }}
-                  className="px-6 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-300 text-sm hover:text-white transition-colors"
+                  className="px-6 py-3 rounded-xl bg-[#0f3537] border border-[#2b6163] text-[#c9d8d5] text-sm hover:text-white transition-colors"
                 >
                   {lang === 'en' ? 'Request Another Quote' : 'Realizar otra cotización'}
                 </button>
@@ -236,11 +236,11 @@ export const ReservationPage: React.FC = () => {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="res-clientName" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                  <label htmlFor="res-clientName" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                     {t.forms.nameLabel} *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                    <User className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                     <input
                       id="res-clientName"
                       type="text"
@@ -250,17 +250,17 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.namePlaceholder}
                       value={formData.clientName}
                       onChange={e => handleChange('clientName', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white placeholder-[#a9bfbc] text-sm outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="res-email" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                  <label htmlFor="res-email" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                     {t.forms.emailLabel} *
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                    <Mail className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                     <input
                       id="res-email"
                       type="email"
@@ -270,7 +270,7 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.emailPlaceholder}
                       value={formData.email}
                       onChange={e => handleChange('email', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white placeholder-[#a9bfbc] text-sm outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -278,11 +278,11 @@ export const ReservationPage: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label htmlFor="res-phone" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                  <label htmlFor="res-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                     {t.forms.phoneLabel} *
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                    <Phone className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                     <input
                       id="res-phone"
                       type="tel"
@@ -292,17 +292,17 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.phonePlaceholder}
                       value={formData.phone}
                       onChange={e => handleChange('phone', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white placeholder-[#a9bfbc] text-sm outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="res-date" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                  <label htmlFor="res-date" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                     {t.forms.dateLabel} *
                   </label>
                   <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                    <Calendar className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                     <input
                       id="res-date"
                       type="date"
@@ -312,17 +312,17 @@ export const ReservationPage: React.FC = () => {
                       required
                       value={formData.date}
                       onChange={e => handleChange('date', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white text-sm outline-none transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="res-guests" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                  <label htmlFor="res-guests" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                     {t.forms.guestsLabel} *
                   </label>
                   <div className="relative">
-                    <Users className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                    <Users className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                     <input
                       id="res-guests"
                       type="number"
@@ -333,14 +333,14 @@ export const ReservationPage: React.FC = () => {
                       required
                       value={formData.guests}
                       onChange={e => handleChange('guests', parseInt(e.target.value, 10) || 1)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white text-sm outline-none transition-colors"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="res-serviceName" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                <label htmlFor="res-serviceName" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                   {t.forms.serviceLabel}
                 </label>
                 <select
@@ -348,7 +348,7 @@ export const ReservationPage: React.FC = () => {
                   name="serviceName"
                   value={formData.serviceName}
                   onChange={e => handleChange('serviceName', e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white text-sm outline-none transition-colors"
                 >
                   {t.forms.servicesList.map(svc => (
                     <option key={svc} value={svc}>
@@ -359,11 +359,11 @@ export const ReservationPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="res-notes" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">
+                <label htmlFor="res-notes" className="block text-xs font-semibold uppercase tracking-wider text-[#c9d8d5] mb-2">
                   {t.forms.notesLabel}
                 </label>
                 <div className="relative">
-                  <FileText className="w-4 h-4 text-[#c5a059] absolute left-4 top-3.5" />
+                  <FileText className="w-4 h-4 text-[#e2c48f] absolute left-4 top-3.5" />
                   <textarea
                     id="res-notes"
                     name="notes"
@@ -371,13 +371,13 @@ export const ReservationPage: React.FC = () => {
                     placeholder={t.forms.notesPlaceholder}
                     value={formData.notes}
                     onChange={e => handleChange('notes', e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors resize-none"
+                    className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#134143] border border-[#2b6163] focus:border-[#e2c48f] text-white placeholder-[#a9bfbc] text-sm outline-none transition-colors resize-none"
                   />
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#181715] border border-[#c5a059]/30 text-stone-300 text-xs sm:text-sm flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#c5a059] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-2xl bg-[#0f3537] border border-[#e2c48f]/30 text-[#c9d8d5] text-xs sm:text-sm flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#e2c48f] shrink-0 mt-0.5" />
                 <div className="space-y-2 leading-relaxed">
                   <p className="font-semibold text-[#e6cf93]">{t.forms.minimumNote}</p>
                   <p>{t.forms.paypalDepositNote}</p>
@@ -402,10 +402,10 @@ export const ReservationPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="pt-4 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-stone-400">
+              <div className="pt-4 border-t border-[#1d4e50]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-[#a9bfbc]">
                   <span className="inline-flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#c5a059]" />
+                    <ShieldCheck className="w-4 h-4 text-[#e2c48f]" />
                     <span>
                       {lang === 'en'
                         ? 'Your draft is saved in this browser until submitted.'
@@ -426,7 +426,7 @@ export const ReservationPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] text-stone-950 font-bold text-sm shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] text-[#0b2a2b] font-bold text-sm shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <span>{loading ? t.forms.submittingBtn : t.forms.submitBtn}</span>
                   <ArrowRight className="w-4 h-4" />

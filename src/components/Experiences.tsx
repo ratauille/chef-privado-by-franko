@@ -66,17 +66,17 @@ export const Experiences: React.FC<ExperiencesProps> = ({ onOpenQuote, isFullVie
   const { t } = useLanguage();
 
   return (
-    <section id="experiencias" className={`py-24 bg-[#0d0d0d] text-stone-100 border-b border-stone-800/80 ${isFullView ? 'min-h-[85vh]' : ''}`}>
+    <section id="experiencias" className={`py-24 bg-[#0b2a2b] text-[#eef3f1] border-b border-[#1d4e50]/80 ${isFullView ? 'min-h-[85vh]' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181715] border border-[#c5a059]/40 text-[#d8b96d] text-xs font-semibold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5 text-[#c5a059]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f3537] border border-[#e2c48f]/40 text-[#ebd6ac] text-xs font-semibold uppercase tracking-widest">
+            <Sparkles className="w-3.5 h-3.5 text-[#e2c48f]" />
             <span>{t.experiences.badge}</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white">
-            {t.experiences.title1} <span className="italic text-[#d8b96d]">{t.experiences.title2}</span>
+            {t.experiences.title1} <span className="italic text-[#ebd6ac]">{t.experiences.title2}</span>
           </h1>
-          <p className="mt-4 text-stone-400 text-base sm:text-lg leading-relaxed font-light">
+          <p className="mt-4 text-[#a9bfbc] text-base sm:text-lg leading-relaxed font-light">
             {t.experiences.subtitle}
           </p>
         </div>
@@ -87,7 +87,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({ onOpenQuote, isFullVie
             return (
               <motion.article
                 key={exp.title}
-                className="rounded-3xl overflow-hidden bg-[#141312] border border-stone-800/90 flex flex-col hover:border-[#c5a059]/40 transition-all shadow-xl group"
+                className="rounded-3xl overflow-hidden bg-[#0f3537] border border-[#1d4e50]/90 flex flex-col hover:border-[#e2c48f]/40 transition-all shadow-xl group"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -106,21 +106,21 @@ export const Experiences: React.FC<ExperiencesProps> = ({ onOpenQuote, isFullVie
                     decoding="async"
                     className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141312] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f3537] via-transparent to-transparent opacity-80" />
                 </div>
 
                 <div className="p-7 flex flex-col flex-1">
-                  <h2 className="font-serif text-2xl font-light text-white group-hover:text-[#d8b96d] transition-colors">
+                  <h2 className="font-serif text-2xl font-light text-white group-hover:text-[#ebd6ac] transition-colors">
                     {exp.title}
                   </h2>
-                  <p className="mt-3 text-stone-400 text-sm leading-relaxed flex-1 font-light">
+                  <p className="mt-3 text-[#a9bfbc] text-sm leading-relaxed flex-1 font-light">
                     {exp.desc}
                   </p>
                   <button
                     type="button"
                     onClick={onOpenQuote}
                     aria-label={`${exp.cta}: ${exp.title}`}
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] via-[#d8b96d] to-[#9e7c33] text-stone-950 font-bold text-xs uppercase tracking-wider shadow-md hover:brightness-110 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+                    className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] via-[#ebd6ac] to-[#b89263] text-[#0b2a2b] font-bold text-xs uppercase tracking-wider shadow-md hover:brightness-110 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-[#e2c48f]"
                   >
                     <span>{exp.cta}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

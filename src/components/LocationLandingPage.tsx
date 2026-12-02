@@ -34,7 +34,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
     locationKey === 'puntaMita' ? '/private-chef-nuevo-nayarit' : '/private-chef-punta-mita';
 
   return (
-    <div className="bg-[#0a0a0a] text-stone-100">
+    <div className="bg-[#0b2a2b] text-[#eef3f1]">
       {/* Hero Section with Beach Header Photo */}
       <section className="relative overflow-hidden border-b border-[#153f42]/40 bg-[#082528] py-16 lg:py-24">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,119,120,0.22),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(155,27,48,0.14),transparent_45%)] pointer-events-none" />
@@ -55,10 +55,10 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
               </h1>
             </div>
 
-            <p className="text-stone-200 text-base sm:text-lg leading-relaxed font-light max-w-2xl">
+            <p className="text-[#dce6e4] text-base sm:text-lg leading-relaxed font-light max-w-2xl">
               {loc.subtitle}
             </p>
-            <p className="inline-flex items-center rounded-full border border-[#d8b96d]/60 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1dfae]">
+            <p className="inline-flex items-center rounded-full border border-[#ebd6ac]/60 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1dfae]">
               {t.hero.priceFrom}
             </p>
 
@@ -77,7 +77,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#0b2a2b] font-bold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{loc.ctaWhatsapp}</span>
@@ -99,7 +99,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 decoding="async"
                 className="w-full h-72 sm:h-96 object-cover"
               />
-              <figcaption className="p-4 sm:p-5 bg-[#0a272a] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-200">
+              <figcaption className="p-4 sm:p-5 bg-[#0a272a] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#dce6e4]">
                 <span className="inline-flex items-center gap-2 font-semibold text-[#cfe8e4]">
                   <MapPin className="w-4 h-4 text-[#e04f63] shrink-0" />
                   {locationKey === 'puntaMita'
@@ -107,7 +107,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                     : 'Nuevo Nayarit · Nuevo Vallarta · Flamingos · Bucerías'}
                 </span>
                 {(heroImg.captionEn || heroImg.captionEs) && (
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-[11px] text-[#a9bfbc]">
                     {lang === 'es' ? heroImg.captionEs : heroImg.captionEn}
                   </span>
                 )}
@@ -229,16 +229,16 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       </section>
 
       {/* Logistics & Full-Service Details */}
-      <section className="py-20 bg-[#0a0a0a] border-b border-stone-800/80">
+      <section className="py-20 bg-[#0b2a2b] border-b border-[#1d4e50]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d8b96d]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ebd6ac]">
               {loc.logisticsBadge}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-light text-white leading-tight">
               {loc.logisticsTitle}
             </h2>
-            <p className="text-stone-300 text-base leading-relaxed font-light">
+            <p className="text-[#c9d8d5] text-base leading-relaxed font-light">
               {loc.logisticsIntro}
             </p>
 
@@ -246,66 +246,66 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
               {loc.logisticsItems.map(item => (
                 <div
                   key={item.title}
-                  className="p-6 rounded-2xl bg-[#141312] border border-stone-800 space-y-2"
+                  className="p-6 rounded-2xl bg-[#0f3537] border border-[#1d4e50] space-y-2"
                 >
                   <h3 className="font-serif text-xl text-white font-medium">{item.title}</h3>
-                  <p className="text-stone-300 text-sm leading-relaxed font-light">{item.desc}</p>
+                  <p className="text-[#c9d8d5] text-sm leading-relaxed font-light">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-8 rounded-3xl bg-[#141312] border border-stone-800 space-y-6">
+          <div className="lg:col-span-5 p-8 rounded-3xl bg-[#0f3537] border border-[#1d4e50] space-y-6">
             <h2 className="font-serif text-2xl sm:text-3xl font-light text-white">
               {loc.areasTitle}
             </h2>
-            <p className="text-stone-300 text-sm leading-relaxed font-light">{loc.areasCopy}</p>
+            <p className="text-[#c9d8d5] text-sm leading-relaxed font-light">{loc.areasCopy}</p>
             <ul className="space-y-3">
               {loc.areasList.map(area => (
-                <li key={area} className="flex items-start gap-3 text-sm text-stone-200">
-                  <CheckCircle2 className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
+                <li key={area} className="flex items-start gap-3 text-sm text-[#dce6e4]">
+                  <CheckCircle2 className="w-4 h-4 text-[#e2c48f] shrink-0 mt-0.5" />
                   <span>{area}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 border-t border-stone-800 space-y-3 text-xs">
-              <p className="text-stone-400 uppercase tracking-wider font-semibold">
+            <div className="pt-4 border-t border-[#1d4e50] space-y-3 text-xs">
+              <p className="text-[#a9bfbc] uppercase tracking-wider font-semibold">
                 {lang === 'es' ? 'Enlaces relacionados' : 'Related pages'}
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
                   href={experiencesHref}
                   onClick={e => go(e, experiencesHref)}
-                  className="px-3.5 py-2 rounded-lg bg-[#1c1b18] border border-stone-700 text-stone-200 hover:border-[#c5a059]"
+                  className="px-3.5 py-2 rounded-lg bg-[#134143] border border-[#2b6163] text-[#dce6e4] hover:border-[#e2c48f]"
                 >
                   {t.nav.experiences}
                 </a>
                 <a
                   href={menuHref}
                   onClick={e => go(e, menuHref)}
-                  className="px-3.5 py-2 rounded-lg bg-[#1c1b18] border border-stone-700 text-stone-200 hover:border-[#c5a059]"
+                  className="px-3.5 py-2 rounded-lg bg-[#134143] border border-[#2b6163] text-[#dce6e4] hover:border-[#e2c48f]"
                 >
                   {lang === 'es' ? 'Menús' : 'Menus'}
                 </a>
                 <a
                   href={bioHref}
                   onClick={e => go(e, bioHref)}
-                  className="px-3.5 py-2 rounded-lg bg-[#1c1b18] border border-stone-700 text-stone-200 hover:border-[#c5a059]"
+                  className="px-3.5 py-2 rounded-lg bg-[#134143] border border-[#2b6163] text-[#dce6e4] hover:border-[#e2c48f]"
                 >
                   {t.nav.chefFranko}
                 </a>
                 <a
                   href={galleryHref}
                   onClick={e => go(e, galleryHref)}
-                  className="px-3.5 py-2 rounded-lg bg-[#1c1b18] border border-stone-700 text-stone-200 hover:border-[#c5a059]"
+                  className="px-3.5 py-2 rounded-lg bg-[#134143] border border-[#2b6163] text-[#dce6e4] hover:border-[#e2c48f]"
                 >
                   {t.nav.gallery}
                 </a>
                 <a
                   href={otherLocationHref}
                   onClick={e => go(e, otherLocationHref)}
-                  className="px-3.5 py-2 rounded-lg bg-[#1c1b18] border border-stone-700 text-[#d8b96d] hover:border-[#c5a059]"
+                  className="px-3.5 py-2 rounded-lg bg-[#134143] border border-[#2b6163] text-[#ebd6ac] hover:border-[#e2c48f]"
                 >
                   {locationKey === 'puntaMita'
                     ? lang === 'es'
@@ -322,7 +322,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-[#0d0d0d] border-b border-stone-800/80">
+      <section className="py-20 bg-[#0b2a2b] border-b border-[#1d4e50]/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl sm:text-4xl font-light text-white text-center">
             {loc.faqTitle}
@@ -331,10 +331,10 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             {loc.faqs.map(faq => (
               <div
                 key={faq.q}
-                className="p-6 rounded-2xl bg-[#141312] border border-stone-800 space-y-2"
+                className="p-6 rounded-2xl bg-[#0f3537] border border-[#1d4e50] space-y-2"
               >
                 <h3 className="font-serif text-xl text-white">{faq.q}</h3>
-                <p className="text-stone-300 text-sm leading-relaxed font-light">{faq.a}</p>
+                <p className="text-[#c9d8d5] text-sm leading-relaxed font-light">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -350,7 +350,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
           <h2 className="font-serif text-3xl sm:text-5xl font-light text-white">
             {loc.finalTitle}
           </h2>
-          <p className="text-stone-200 text-base sm:text-lg font-light">{loc.finalSub}</p>
+          <p className="text-[#dce6e4] text-base sm:text-lg font-light">{loc.finalSub}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <button
               type="button"
@@ -365,7 +365,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider shadow-lg"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#0b2a2b] font-bold text-xs uppercase tracking-wider shadow-lg"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{loc.ctaWhatsapp}</span>

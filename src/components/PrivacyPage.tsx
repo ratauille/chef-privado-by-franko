@@ -20,14 +20,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-stone-100 py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Navigation Breadcrumb / Back button */}
         <div>
           <button
             type="button"
             onClick={() => go('/')}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-400 hover:text-[#d8b96d] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a9bfbc] hover:text-[#ebd6ac] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{lang === 'es' ? 'Volver al Inicio' : 'Back to Home'}</span>
@@ -35,7 +35,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Header */}
-        <header className="space-y-4 border-b border-stone-800 pb-8">
+        <header className="space-y-4 border-b border-[#1d4e50] pb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-950/40 border border-amber-600/40 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em]">
             <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
             <span>{lang === 'es' ? 'Documento Informativo en Revisión Legal' : 'Information Document Under Legal Review'}</span>
@@ -45,14 +45,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
             {lang === 'es' ? 'Aviso de Privacidad (En Proceso de Revisión)' : 'Privacy Notice (Under Review)'}
           </h1>
 
-          <p className="text-stone-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#a9bfbc] text-sm sm:text-base leading-relaxed">
             {lang === 'es'
               ? 'Este documento describe con estricta transparencia técnica los flujos de datos, formularios y servicios tecnológicos que operan en chef4youbyfranko.com. No constituye una declaración de cumplimiento legal garantizado y se encuentra en proceso de revisión y complementación por el titular del negocio.'
               : 'This document transparently details the verified technical data flows, web forms, and third-party infrastructure operating on chef4youbyfranko.com. It does not represent guaranteed legal compliance and is currently undergoing formal legal review and completion.'}
           </p>
 
-          <div className="p-4 rounded-2xl bg-stone-900/90 border border-stone-800 text-stone-400 text-xs sm:text-sm space-y-2">
-            <p className="text-[#d8b96d] font-semibold flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-[#0f3537]/90 border border-[#1d4e50] text-[#a9bfbc] text-xs sm:text-sm space-y-2">
+            <p className="text-[#ebd6ac] font-semibold flex items-center gap-2">
               <FileText className="w-4 h-4" />
               <span>{lang === 'es' ? 'Estado actual de la información:' : 'Current information status:'}</span>
             </p>
@@ -67,10 +67,10 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 1: Data Controller */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <Lock className="w-5 h-5 text-[#c5a059]" />
+            <Lock className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '1. Identidad y Canales de Atención' : '1. Controller Identity & Contact Channels'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               <strong>{lang === 'es' ? 'Marca Comercial / Proyecto:' : 'Trade Name / Project:'}</strong> Chef Franko Salgado.
             </p>
@@ -91,11 +91,11 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
             </p>
             <p>
               <strong>{lang === 'es' ? 'Canal Oficial de Contacto y Privacidad:' : 'Official Contact & Privacy Channel:'}</strong>{' '}
-              <a href="mailto:frankocheff99@gmail.com" className="text-[#d8b96d] underline font-medium">frankocheff99@gmail.com</a>
+              <a href="mailto:frankocheff99@gmail.com" className="text-[#ebd6ac] underline font-medium">frankocheff99@gmail.com</a>
             </p>
             <p>
               <strong>{lang === 'es' ? 'Teléfono Directo y WhatsApp:' : 'Direct Phone & WhatsApp:'}</strong>{' '}
-              <a href="https://wa.me/523221606843" className="text-[#d8b96d] underline">+52 322 160 6843</a>
+              <a href="https://wa.me/523221606843" className="text-[#ebd6ac] underline">+52 322 160 6843</a>
             </p>
           </div>
         </section>
@@ -103,19 +103,19 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 2: Personal Data & Sensitive Health Data */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <Database className="w-5 h-5 text-[#c5a059]" />
+            <Database className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '2. Datos Personales y Datos Sensibles de Salud' : '2. Personal Data & Sensitive Health Data'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-4 text-sm text-stone-300 leading-relaxed">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-4 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               {lang === 'es'
                 ? 'El sitio web recopila datos a través de sus formularios de contacto, cotización, chat en línea y enlaces directos a WhatsApp:'
                 : 'The website collects data through contact forms, quote requests, culinary chat, and direct WhatsApp links:'}
             </p>
-            <ul className="list-disc list-inside space-y-2 pl-2 text-stone-300">
+            <ul className="list-disc list-inside space-y-2 pl-2 text-[#c9d8d5]">
               <li>
                 <strong>{lang === 'es' ? 'Datos de Contacto y Reserva:' : 'Contact & Booking Data:'}</strong>{' '}
-                <span className="text-stone-400">
+                <span className="text-[#a9bfbc]">
                   {lang === 'es'
                     ? 'Nombre, correo electrónico, teléfono, fecha tentativa, número de comensales, ubicación aproximada o villa de servicio y menú de interés.'
                     : 'Name, email, phone number, tentative event date, guest count, approximate villa location, and selected menu.'}
@@ -123,7 +123,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <strong>{lang === 'es' ? 'Datos Sensibles de Salud (Alergias e Intolerancias):' : 'Sensitive Health Data (Allergies & Intolerances):'}</strong>{' '}
-                <span className="text-stone-400">
+                <span className="text-[#a9bfbc]">
                   {lang === 'es'
                     ? 'La información relativa a alergias alimentarias, intolerancias médicas o restricciones dietéticas corresponde a datos sensibles relativos a la salud. El simple envío de un mensaje general no se considera de forma automática como consentimiento legal expreso.'
                     : 'Information regarding food allergies, medical intolerances, or dietary restrictions constitutes sensitive health data. Simply sending a general inquiry is not automatically deemed formal express consent.'}
@@ -138,11 +138,11 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 3: Purposes */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <Globe className="w-5 h-5 text-[#c5a059]" />
+            <Globe className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '3. Finalidades del Tratamiento' : '3. Purposes of Processing'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
-            <ul className="list-disc list-inside space-y-1.5 text-stone-300 pl-2">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
+            <ul className="list-disc list-inside space-y-1.5 text-[#c9d8d5] pl-2">
               <li>{lang === 'es' ? 'Elaborar y responder solicitudes de cotización gastronómica personalizada.' : 'Prepare and respond to personalized culinary quote requests.'}</li>
               <li>{lang === 'es' ? 'Coordinar fechas disponibles y logística de servicio en villas y residencias privadas.' : 'Coordinate calendar dates and on-site private villa logistics.'}</li>
               <li>{lang === 'es' ? 'Preparar alimentos adaptados a las restricciones y seguridad alimentaria de los comensales.' : 'Accommodate food allergies and dietary needs for dining safety.'}</li>
@@ -155,16 +155,16 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 4: Technology & Third-Party Providers */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <ExternalLink className="w-5 h-5 text-[#c5a059]" />
+            <ExternalLink className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '4. Proveedores Tecnológicos Verificados' : '4. Verified Technology Providers'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               {lang === 'es'
                 ? 'El funcionamiento técnico del sitio web se apoya en los siguientes servicios:'
                 : 'The technical infrastructure of this site relies upon the following service providers:'}
             </p>
-            <ul className="list-disc list-inside space-y-2 text-stone-300 pl-2">
+            <ul className="list-disc list-inside space-y-2 text-[#c9d8d5] pl-2">
               <li><strong>Google Cloud &amp; Firebase (Google LLC):</strong> {lang === 'es' ? 'Alojamiento web y funciones serverless seguras.' : 'Web hosting and secure serverless functions.'}</li>
               <li><strong>Formspree (Formspree, Inc.):</strong> {lang === 'es' ? 'Retransmisión técnica de formularios hacia el correo del Chef.' : 'Form transmission gateway forwarding inquiries to the Chef.'}</li>
               <li><strong>Google reCAPTCHA Enterprise (Google LLC):</strong> {lang === 'es' ? 'Evaluación de seguridad basada en puntuación para mitigar bots.' : 'Risk-score bot mitigation for forms and chat.'}</li>
@@ -178,16 +178,16 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 5: Payment Processing & Financial Inquiries */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <CreditCard className="w-5 h-5 text-[#c5a059]" />
+            <CreditCard className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '5. Métodos de Pago y Operaciones Financieras' : '5. Payment Operations'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               {lang === 'es'
                 ? 'Las condiciones de pago, anticipos de reserva y liquidaciones se coordinan y confirman directamente con el comensal tras verificar la disponibilidad.'
                 : 'Payment conditions, reservation retainers, and settlements are coordinated and confirmed directly with the client upon availability confirmation.'}
             </p>
-            <p className="text-stone-400">
+            <p className="text-[#a9bfbc]">
               {lang === 'es'
                 ? 'El sitio web no recopila ni almacena números de tarjeta de crédito ni credenciales bancarias. La descripción formal de pasarelas como PayPal y otros medios de cobro se encuentra pendiente de ratificación final antes de considerarse definitiva.'
                 : 'This website does not collect or store credit card numbers or financial credentials. Formal description of payment channels such as PayPal remains pending final operational confirmation.'}
@@ -198,11 +198,11 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 6: Data Retention Policy */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <Clock className="w-5 h-5 text-[#c5a059]" />
+            <Clock className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '6. Plazos de Conservación de Datos' : '6. Data Retention Policy'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
-            <p className="text-stone-300">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
+            <p className="text-[#c9d8d5]">
               {lang === 'es'
                 ? 'La política corporativa formal de conservación y los procedimientos de eliminación periódica de datos se encuentran en proceso de definición por parte del titular. Se retiraron plazos estimados previos hasta que se cuente con un procedimiento real y auditable de depuración.'
                 : 'Corporate retention policies and formal periodic deletion procedures are currently under development. Specific estimated timeframes have been withdrawn pending the adoption of an auditable data purge procedure.'}
@@ -213,17 +213,17 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         {/* Section 7: Inquiries and Data Subject Requests */}
         <section className="space-y-4">
           <h2 className="font-serif text-2xl text-white flex items-center gap-2.5">
-            <Mail className="w-5 h-5 text-[#c5a059]" />
+            <Mail className="w-5 h-5 text-[#e2c48f]" />
             <span>{lang === 'es' ? '7. Solicitudes y Atención a Usuarios' : '7. Privacy Requests & Contact'}</span>
           </h2>
-          <div className="rounded-2xl bg-[#141312] border border-stone-800 p-6 space-y-3 text-sm text-stone-300 leading-relaxed">
+          <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               {lang === 'es'
                 ? 'Para cualquier consulta sobre la privacidad de sus datos o para solicitar el acceso, actualización o eliminación de la información proporcionada voluntariamente en formularios, por favor comuníquese a:'
                 : 'For inquiries regarding data privacy or to request access, correction, or deletion of voluntarily submitted information, please reach out directly to:'}
             </p>
-            <p className="font-mono text-[#d8b96d] text-base font-semibold">frankocheff99@gmail.com</p>
-            <p className="text-stone-400 text-xs">
+            <p className="font-mono text-[#ebd6ac] text-base font-semibold">frankocheff99@gmail.com</p>
+            <p className="text-[#a9bfbc] text-xs">
               {lang === 'es'
                 ? 'La solicitud será atendida directamente por el titular a la brevedad posible.'
                 : 'Inquiries will be attended directly by the business owner in a timely manner.'}
@@ -232,17 +232,17 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
         </section>
 
         {/* Footer actions */}
-        <div className="pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-6 border-t border-[#1d4e50] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => go('/')}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-300 text-sm hover:text-white transition-colors"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0f3537] border border-[#2b6163] text-[#c9d8d5] text-sm hover:text-white transition-colors"
           >
             {lang === 'es' ? 'Volver a la página principal' : 'Return to main page'}
           </button>
           <a
             href="mailto:frankocheff99@gmail.com?subject=Consulta%20de%20Privacidad%20-%20Chef%20Franko%20Salgado"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#9e7c33] text-stone-950 font-bold text-sm shadow-md hover:brightness-110 transition-all text-center"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] text-[#0b2a2b] font-bold text-sm shadow-md hover:brightness-110 transition-all text-center"
           >
             {lang === 'es' ? 'Contactar por Privacidad' : 'Privacy Inquiries'}
           </a>
