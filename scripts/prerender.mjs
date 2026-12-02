@@ -47,7 +47,7 @@ const routes = {
   '/menu': {
     title: 'Private Chef Menus & Prices | Chef Franko Salgado',
     description:
-      'Ten private chef menus: Essential from US$95, Signature from US$120 and Chef’s Table from US$145 per person. Romantic Dinner for Two is US$320 per couple. US$500 minimum per service, exempt for dinner for two.',
+      'Private chef menus from US$95 per person, Romantic Dinner for Two at US$320 and a salt block rib-eye. US$500 minimum per service.',
   },
   '/galeria': {
     title: 'Private Chef Gallery | Chef Franko Salgado',
@@ -124,7 +124,7 @@ const routes = {
   '/es/menu': {
     title: 'Menús de chef privado | Chef Franko Salgado',
     description:
-      'Diez menús de chef privado: Essential desde US$95, Signature desde US$120 y Chef’s Table desde US$145 por persona. Cena Romántica para Dos por US$320 la pareja. Mínimo de US$500 por servicio, excepto la cena para dos.',
+      'Menús de chef privado desde US$95 por persona, cena romántica para dos por US$320 y rib-eye en piedra de sal. Mínimo de US$500 por servicio.',
     lang: 'es',
   },
   '/es/galeria': {
@@ -188,6 +188,7 @@ function replaceMeta(html, route, meta) {
     '/chef-franko': '/es/chef-franko',
     '/privacy': '/es/privacy',
     '/reservar': '/es/reservar',
+    '/concierge': '/es/concierge',
   };
   const alternateOf = Object.fromEntries(
     Object.entries(alternates).flatMap(([en, es]) => [[en, es], [es, en]]),
