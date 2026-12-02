@@ -29,8 +29,8 @@ const copy = {
     introAccent: 'at the table.',
     introP1: 'An evening at your villa with a menu designed only for your guests: Pacific seafood, fine-dining technique and service you feel without noticing.',
     introP2: 'You choose the date and the occasion. We take care of everything else.',
-    videoCaption: 'Plating a Pacific seafood course for a private dinner',
-    videoAlt: 'Chef Franko plating bowls of seafood broth with mussels for a private dinner',
+    videoCaption: 'Bone-in rib-eye with roasted marrow and chimichurri, carved to order',
+    videoAlt: 'Sliced bone-in rib-eye with roasted bone marrow and green chimichurri on a wooden board',
     exp: [
       { tag: '01 · Signature dinner', title: 'Private Mexican Tasting Dinner', desc: 'Five courses of contemporary Mexican cuisine, plated and served course by course.', go: 'Request this dinner' },
       { tag: '02 · From the Pacific', title: 'Pacific Seafood Tasting', desc: 'The catch of the day from Banderas Bay, turned into a tasting menu.', go: 'Request this dinner' },
@@ -83,8 +83,8 @@ const copy = {
     introAccent: 'en la mesa.',
     introP1: 'Una noche en tu villa con un menú pensado solo para tus invitados: producto del Pacífico, técnica de alta cocina y un servicio que se nota sin hacerse notar.',
     introP2: 'Tú eliges la fecha y la ocasión. Nosotros nos ocupamos de todo lo demás.',
-    videoCaption: 'Emplatado de un tiempo de mariscos del Pacífico para una cena privada',
-    videoAlt: 'El Chef Franko emplatando caldo de mariscos con mejillones para una cena privada',
+    videoCaption: 'Rib-eye con hueso, tuétano rostizado y chimichurri, cortado al momento',
+    videoAlt: 'Rib-eye con hueso rebanado, con tuétano rostizado y chimichurri verde sobre una tabla de madera',
     exp: [
       { tag: '01 · Cena de autor', title: 'Private Mexican Tasting Dinner', desc: 'Cinco tiempos de cocina mexicana contemporánea, emplatados y servidos tiempo por tiempo.', go: 'Solicitar esta cena' },
       { tag: '02 · Del Pacífico', title: 'Pacific Seafood Tasting', desc: 'La pesca del día de la bahía de Banderas en un menú degustación.', go: 'Solicitar esta cena' },
@@ -401,13 +401,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               playsInline
               autoPlay
               preload="metadata"
-              poster="/assets/emplatado-mariscos-poster-5ff28136.webp"
+              poster="/assets/tomahawk-villa-poster-b3c90279.webp"
               aria-label={c.videoAlt}
               width={540}
-              height={960}
+              height={728}
             >
-              <source src="/media/emplatado-mariscos-fa766b11.webm" type="video/webm" />
-              <source src="/media/emplatado-mariscos-8f20e035.mp4" type="video/mp4" />
+              <source src="/media/tomahawk-villa-8fc8ea0b.webm" type="video/webm" />
+              <source src="/media/tomahawk-villa-03034e0f.mp4" type="video/mp4" />
             </video>
             <figcaption>{c.videoCaption}</figcaption>
           </figure>

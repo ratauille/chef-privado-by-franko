@@ -77,7 +77,7 @@
 .cfs-h2 em { font-style: italic; color: var(--cfs-bronze); }
 .cfs-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .8fr); gap: 56px; align-items: center; }
 .cfs-video { margin: 0; }
-.cfs-video video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 620px; object-fit: cover; border-radius: 22px; background: #0d3133; box-shadow: 0 30px 60px rgba(18, 43, 44, .18); }
+.cfs-video video { display: block; width: 100%; aspect-ratio: 540 / 728; max-height: 620px; object-fit: cover; border-radius: 22px; background: #0d3133; box-shadow: 0 30px 60px rgba(18, 43, 44, .18); }
 .cfs-video figcaption { margin-top: 12px; font-size: 13px; color: var(--cfs-muted); }
 .cfs-intro p { color: var(--cfs-muted); font-size: 18px; margin: 0 0 18px; }
 
