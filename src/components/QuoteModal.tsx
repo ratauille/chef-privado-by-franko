@@ -5,6 +5,8 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { leadWhatsAppUrl } from '../lib/leadFallback';
 import { submitLead, preloadRecaptchaEnterprise } from '../lib/leadApi';
 import { generateLeadId } from '../lib/leadDispatcher';
+import { validateQuoteForm, QUOTE_FORM_FIELDS } from '../lib/formValidation';
+import type { QuoteFormErrors, QuoteFormField } from '../lib/formValidation';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -46,6 +48,24 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // a11y: custom validation state. Errors are only populated on submit or when a
+  // field is blurred, so no field is marked invalid before interaction.
+  const [errors, setErrors] = useState<QuoteFormErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<QuoteFormField, boolean>>>({});
+  const fieldRefs = useRef<Partial<Record<QuoteFormField, HTMLElement | null>>>({});
+
+  const handleBlur = (field: QuoteFormField) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    setErrors(prev => {
+      const next = validateQuoteForm(formData);
+      if (next[field] === prev[field]) return prev;
+      const copy = { ...prev };
+      if (next[field]) copy[field] = next[field];
+      else delete copy[field];
+      return copy;
+    });
+  };
 
   const resetFormWithFreshId = () => {
     try {
@@ -97,6 +117,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Custom validation (the form is noValidate): show inline errors and move
+    // focus to the first invalid field instead of submitting.
+    const foundErrors = validateQuoteForm(formData);
+    setErrors(foundErrors);
+    setTouched({ clientName: true, email: true, phone: true, date: true, guests: true });
+    const firstInvalid = QUOTE_FORM_FIELDS.find(field => foundErrors[field]);
+    if (firstInvalid) {
+      fieldRefs.current[firstInvalid]?.focus();
+      return;
+    }
     if (submittingRef.current || loading) return; // Protección estricta e instantánea contra doble clic
     submittingRef.current = true;
     setLoading(true);
@@ -207,7 +237,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
                 <label htmlFor="quote-clientName" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-1">
                   {t.forms.nameLabel} *
@@ -223,9 +253,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                     placeholder={t.forms.namePlaceholder}
                     value={formData.clientName}
                     onChange={e => setFormData({ ...formData, clientName: e.target.value })}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                    onBlur={() => handleBlur('clientName')}
+                    ref={el => { fieldRefs.current.clientName = el; }}
+                    aria-invalid={Boolean(touched.clientName && errors.clientName)}
+                    aria-describedby={errors.clientName ? 'quote-clientName-error' : undefined}
+                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.clientName ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                   />
                 </div>
+                {errors.clientName && (
+                  <p id="quote-clientName-error" role="alert" className="mt-1 text-xs text-red-300">
+                    {t.forms.formErrors[errors.clientName]}
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -244,9 +283,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                       placeholder={t.forms.emailPlaceholder}
                       value={formData.email}
                       onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('email')}
+                      ref={el => { fieldRefs.current.email = el; }}
+                      aria-invalid={Boolean(touched.email && errors.email)}
+                      aria-describedby={errors.email ? 'quote-email-error' : undefined}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.email ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.email && (
+                    <p id="quote-email-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.email]}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -264,9 +312,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                       placeholder={t.forms.phonePlaceholder}
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('phone')}
+                      ref={el => { fieldRefs.current.phone = el; }}
+                      aria-invalid={Boolean(touched.phone && errors.phone)}
+                      aria-describedby={errors.phone ? 'quote-phone-error' : undefined}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.phone ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.phone && (
+                    <p id="quote-phone-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.phone]}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -286,9 +343,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                       required
                       value={formData.date}
                       onChange={e => setFormData({ ...formData, date: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('date')}
+                      ref={el => { fieldRefs.current.date = el; }}
+                      aria-invalid={Boolean(touched.date && errors.date)}
+                      aria-describedby={errors.date ? 'quote-date-error' : undefined}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.date ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.date && (
+                    <p id="quote-date-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.date]}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -307,9 +373,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                       required
                       value={formData.guests}
                       onChange={e => setFormData({ ...formData, guests: parseInt(e.target.value, 10) || 1 })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('guests')}
+                      ref={el => { fieldRefs.current.guests = el; }}
+                      aria-invalid={Boolean(touched.guests && errors.guests)}
+                      aria-describedby={errors.guests ? 'quote-guests-error' : undefined}
+                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.guests ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.guests && (
+                    <p id="quote-guests-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.guests]}
+                    </p>
+                  )}
                 </div>
               </div>
 

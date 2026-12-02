@@ -1,0 +1,19 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -5,11 +5,12 @@
+     <!-- Redirect legacy Firebase Hosting domains to the canonical domain.
+-         Only fires on *.web.app / *.firebaseapp.com; the canonical domain
+-         (chef4youbyfranko.com, www included) is never redirected. -->
++         Only fires on chef-privado.web.app / chef-privado.firebaseapp.com;
++         preview channels (chef-privado--*.web.app) and the canonical domain
++         (chef4youbyfranko.com, www included) are never redirected. -->
+     <script>
+       (function () {
+         var host = window.location.hostname;
+-        if (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com')) {
++        if (host === 'chef-privado.web.app' || host === 'chef-privado.firebaseapp.com') {
+           window.location.replace('https://chef4youbyfranko.com' + window.location.pathname + window.location.search + window.location.hash);
+         }
+       })();
+     </script>

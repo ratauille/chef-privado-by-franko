@@ -1,4 +1,6 @@
-export type QuotePackage = 'standard' | 'premium' | 'gold';
+import { FX_MXN_PER_USD, TIER_PRICES_USD } from './contactConfig';
+
+export type QuotePackage = 'essential' | 'signature' | 'chefsTable';
 export type QuoteLocation = 'pv' | 'nn' | 'pm';
 export type QuoteService = 'villa' | 'romantic' | 'wedding' | 'class' | 'yacht';
 
@@ -20,8 +22,12 @@ export interface QuoteCalculation {
   total: number;
 }
 
-// Precios base reales de Chef 4 You by Franko (MXN por persona), confirmados por el propietario 2026-11-15.
-export const QUOTE_BASE_PER_GUEST: Record<QuotePackage, number> = { standard: 970, premium: 1150, gold: 1350 };
+// Equivalentes MXN de los precios publicados por nivel, usando el TC editable.
+export const QUOTE_BASE_PER_GUEST: Record<QuotePackage, number> = {
+  essential: TIER_PRICES_USD.essential * FX_MXN_PER_USD,
+  signature: TIER_PRICES_USD.signature * FX_MXN_PER_USD,
+  chefsTable: TIER_PRICES_USD.chefsTable * FX_MXN_PER_USD,
+};
 export const QUOTE_LOCATION_FEE: Record<QuoteLocation, number> = { pv: 0, nn: 35, pm: 55 };
 export const QUOTE_SERVICE_MULTIPLIER: Record<QuoteService, number> = { villa: 1, romantic: 1.1, wedding: 1.35, class: 0.95, yacht: 1.25 };
 export const QUOTE_IVA_RATE = 0.16;

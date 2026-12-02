@@ -4,6 +4,8 @@ import { useLanguage } from '../lib/i18n';
 import { leadWhatsAppUrl } from '../lib/leadFallback';
 import { submitLead, preloadRecaptchaEnterprise } from '../lib/leadApi';
 import { generateLeadId } from '../lib/leadDispatcher';
+import { validateQuoteForm, QUOTE_FORM_FIELDS } from '../lib/formValidation';
+import type { QuoteFormErrors, QuoteFormField } from '../lib/formValidation';
 
 const DRAFT_KEY = 'chef4you_reservation_draft_v1';
 const SMS_REMINDER_BOOKING_URL =
@@ -46,6 +48,24 @@ export const ReservationPage: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // a11y: custom validation state. Errors are only populated on submit or when a
+  // field is blurred, so no field is marked invalid before interaction.
+  const [errors, setErrors] = useState<QuoteFormErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<QuoteFormField, boolean>>>({});
+  const fieldRefs = useRef<Partial<Record<QuoteFormField, HTMLElement | null>>>({});
+
+  const handleBlur = (field: QuoteFormField) => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    setErrors(prev => {
+      const next = validateQuoteForm(formData);
+      if (next[field] === prev[field]) return prev;
+      const copy = { ...prev };
+      if (next[field]) copy[field] = next[field];
+      else delete copy[field];
+      return copy;
+    });
+  };
+
   useEffect(() => {
     preloadRecaptchaEnterprise();
   }, []);
@@ -79,6 +99,16 @@ export const ReservationPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Custom validation (the form is noValidate): show inline errors and move
+    // focus to the first invalid field instead of submitting.
+    const foundErrors = validateQuoteForm(formData);
+    setErrors(foundErrors);
+    setTouched({ clientName: true, email: true, phone: true, date: true, guests: true });
+    const firstInvalid = QUOTE_FORM_FIELDS.find(field => foundErrors[field]);
+    if (firstInvalid) {
+      fieldRefs.current[firstInvalid]?.focus();
+      return;
+    }
     if (submittingRef.current || loading) return; // Protección estricta contra doble clic
     submittingRef.current = true;
     setLoading(true);
@@ -133,7 +163,7 @@ export const ReservationPage: React.FC = () => {
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight">
-            {t.forms.reservationTitle}{' '}
+            {t.forms.reservationTitle + ' '}
             <span className="italic text-[#d8b96d]">{t.forms.reservationTitleAccent}</span>
           </h1>
 
@@ -141,10 +171,22 @@ export const ReservationPage: React.FC = () => {
             {t.forms.reservationSubtitle}
           </p>
 
-          <div className="pt-2 flex flex-col items-center gap-2">
+          <div className="pt-2 flex flex-col items-center gap-3">
+            {/* CTA primario: WhatsApp ("Check Availability"). El formulario queda como secundario. */}
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{t.nav.whatsappCta}</span>
+            </a>
             <span className="text-xs uppercase tracking-[0.18em] text-stone-400">
               {lang === 'en' ? 'Already have a date and time?' : '¿Ya tienes fecha y horario?'}
             </span>
+            {/* TODO(Franko): ¿se queda el botón de agenda smsreminder ("Book Now") o se quita?
+                De momento se conserva tal cual, pendiente de tu decisión. */}
             <a
               href={SMS_REMINDER_BOOKING_URL}
               target="_blank"
@@ -155,11 +197,9 @@ export const ReservationPage: React.FC = () => {
               data-bwm-text-color="#ffffff"
               data-bwm-size="normal"
               data-bwm-position="centered"
-              aria-label={t.forms.calendarBookingBtn}
             >
               Book Now
             </a>
-            <span className="text-[11px] text-stone-400">{t.forms.calendarBookingBtn}</span>
           </div>
         </div>
 
@@ -230,7 +270,7 @@ export const ReservationPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-6">
               <h2 className="sr-only">
                 {lang === 'es' ? 'Formulario de Solicitud de Reserva' : 'Reservation Request Form'}
               </h2>
@@ -250,9 +290,18 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.namePlaceholder}
                       value={formData.clientName}
                       onChange={e => handleChange('clientName', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('clientName')}
+                      ref={el => { fieldRefs.current.clientName = el; }}
+                      aria-invalid={Boolean(touched.clientName && errors.clientName)}
+                      aria-describedby={errors.clientName ? 'res-clientName-error' : undefined}
+                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.clientName ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.clientName && (
+                    <p id="res-clientName-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.clientName]}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -270,9 +319,18 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.emailPlaceholder}
                       value={formData.email}
                       onChange={e => handleChange('email', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('email')}
+                      ref={el => { fieldRefs.current.email = el; }}
+                      aria-invalid={Boolean(touched.email && errors.email)}
+                      aria-describedby={errors.email ? 'res-email-error' : undefined}
+                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.email ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.email && (
+                    <p id="res-email-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.email]}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -292,9 +350,18 @@ export const ReservationPage: React.FC = () => {
                       placeholder={t.forms.phonePlaceholder}
                       value={formData.phone}
                       onChange={e => handleChange('phone', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('phone')}
+                      ref={el => { fieldRefs.current.phone = el; }}
+                      aria-invalid={Boolean(touched.phone && errors.phone)}
+                      aria-describedby={errors.phone ? 'res-phone-error' : undefined}
+                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.phone ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.phone && (
+                    <p id="res-phone-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.phone]}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -312,9 +379,18 @@ export const ReservationPage: React.FC = () => {
                       required
                       value={formData.date}
                       onChange={e => handleChange('date', e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('date')}
+                      ref={el => { fieldRefs.current.date = el; }}
+                      aria-invalid={Boolean(touched.date && errors.date)}
+                      aria-describedby={errors.date ? 'res-date-error' : undefined}
+                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.date ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.date && (
+                    <p id="res-date-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.date]}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -333,9 +409,18 @@ export const ReservationPage: React.FC = () => {
                       required
                       value={formData.guests}
                       onChange={e => handleChange('guests', parseInt(e.target.value, 10) || 1)}
-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
+                      onBlur={() => handleBlur('guests')}
+                      ref={el => { fieldRefs.current.guests = el; }}
+                      aria-invalid={Boolean(touched.guests && errors.guests)}
+                      aria-describedby={errors.guests ? 'res-guests-error' : undefined}
+                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.guests ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
                     />
                   </div>
+                  {errors.guests && (
+                    <p id="res-guests-error" role="alert" className="mt-1 text-xs text-red-300">
+                      {t.forms.formErrors[errors.guests]}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -434,6 +519,8 @@ export const ReservationPage: React.FC = () => {
             </form>
           )}
         </div>
+
+
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Calendar, Camera, CheckCircle2, MapPin, MessageCircle, Sparkles, Utensils } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
+import { chefWhatsAppUrl } from '../lib/leadFallback';
 
 interface LocationLandingPageProps {
   locationKey: 'puntaMita' | 'nuevoNayarit' | 'puertoVallarta';
@@ -18,24 +19,24 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
   const loc = t.locations[locationKey];
   const media = DESTINATION_IMAGES[locationKey];
   const heroImg = media.heroBeach;
-  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(loc.whatsappText)}`;
+  const waHref = chefWhatsAppUrl(loc.whatsappText);
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
     onNavigate(path);
   };
 
-  const experiencesHref = '/experiencias';
-  const menuHref = '/menu';
-  const bioHref = '/chef-franko';
-  const galleryHref = '/galeria';
-  const reservarHref = '/reservar';
+  const experiencesHref = '/experiencias/';
+  const menuHref = '/menu/';
+  const bioHref = '/chef-franko/';
+  const galleryHref = '/galeria/';
+  const reservarHref = '/reservar/';
   const otherLocationHref =
     locationKey === 'puntaMita'
-      ? '/private-chef-nuevo-nayarit'
+      ? '/private-chef-nuevo-nayarit/'
       : locationKey === 'nuevoNayarit'
-      ? '/private-chef-punta-mita'
-      : '/private-chef-punta-mita';
+      ? '/private-chef-punta-mita/'
+      : '/private-chef-punta-mita/';
 
   return (
     <div className="bg-[#0a0a0a] text-stone-100">

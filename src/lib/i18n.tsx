@@ -39,6 +39,7 @@ export interface LocationPageContent {
 export interface TranslationDictionary {
   nav: {
     experiences: string;
+    menus: string;
     puntaMita: string;
     nuevoNayarit: string;
     chefFranko: string;
@@ -96,8 +97,20 @@ export interface TranslationDictionary {
     bioCta: string;
     testimonialQuote: string;
     testimonialAuthor: string;
+    testimonialOrigin: string;
+    testimonialDate: string;
+    testimonialPhoto: string; // opcional: ruta de foto del huésped, '' = sin foto
+    testimonialReply: string; // respuesta de Franko a la reseña 1 ('' = no mostrar)
     testimonialQuote2: string;
     testimonialAuthor2: string;
+    testimonialOrigin2: string;
+    testimonialDate2: string;
+    testimonialPhoto2: string;
+    testimonialQuote3: string;
+    testimonialAuthor3: string;
+    testimonialOrigin3: string;
+    testimonialDate3: string;
+    testimonialPhoto3: string;
     faqBadge: string;
     faqTitle: string;
     faqs: {
@@ -171,7 +184,6 @@ export interface TranslationDictionary {
     closeBtn: string;
     whatsappDirect: string;
     directContactNote: string;
-    calendarBookingBtn: string;
     paypalDepositNote: string;
     formErrors: {
       required: string;
@@ -207,6 +219,7 @@ export const translations: Record<Language, TranslationDictionary> = {
   en: {
     nav: {
       experiences: 'Experiences',
+      menus: 'Menus',
       puntaMita: 'Punta Mita',
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
@@ -299,15 +312,40 @@ export const translations: Record<Language, TranslationDictionary> = {
       bioText:
         'Cooking inside a private villa asks for more than refined technique. It asks for discretion, intuition and the ability to make every guest feel genuinely pampered and cared for.',
       bioCta: "Discover Chef Franko's story",
+      // Original en inglés de Eva (Airbnb, sept. 2026), pegado por Franko 1 dic 2026.
+      // El pegado se cortó en "or celebr"; la última cláusula se completó desde
+      // la traducción en español ("o una celebración, ¡te recomiendo mucho al chef
+      // Franco!") → "or celebration, I highly recommend Chef Franco!" — Franko,
+      // corrígeme si sus palabras exactas eran otras. Verbatim el resto, con su
+      // ortografía ("speciality drinks was").
       testimonialQuote:
-        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience!”',
-      testimonialAuthor: 'Eva · September 2026',
-      // Cita textual de Byron (reseña real de Airbnb, nov. 2026): se mantiene
-      // en español en los dos idiomas, tal como él la escribió. Es la parte
-      // visible de la reseña; el texto continúa tras "al día..." (Mostrar más).
+        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience! From the moment he arrived, Franco made the evening feel personal, special, and effortless. The food and his speciality drinks was absolutely delicious, beautifully presented, and prepared with so much care and attention to detail. If you’re looking for an amazing private dining experience for a special occasion, romantic dinner, or celebration, I highly recommend Chef Franco!”',
+      testimonialAuthor: 'Eva',
+      testimonialOrigin: 'California, USA',
+      testimonialDate: 'September 2026',
+      testimonialPhoto: '',
+      // Respuesta de Franko a Eva (sept. 2026), original en inglés pegado por Franko.
+      testimonialReply:
+        '“Thank you so much, Eva! 🤍 It was an absolute honor to be part of your boyfriend’s 60th birthday celebration. Helping create such a memorable, special evening for both of you was truly a pleasure. Wishing you both all the best, and I hope we can cook together again soon! ✨🥂”',
+      // Original en inglés de Byron (Airbnb, nov. 2026), reconstruido de los dos
+      // fragmentos de tu pegado: "I wish I'd thought to take" + "photos of the
+      // entire evening..." — la reseña de Eva se pegó en medio. Verbatim, con
+      // su ortografía ("left overs").
       testimonialQuote2:
-        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada.”',
-      testimonialAuthor2: 'Byron · November 2026',
+        '“Franko is a marvelous chef! The meal was delicious and beautifully plated. I wish I’d thought to take photos of the entire evening. What surprised us was having left overs to savor the following day. This was our first experience with a personal chef and Franko set a standard for those who may follow.”',
+      testimonialAuthor2: 'Byron',
+      testimonialOrigin2: 'New York, USA',
+      testimonialDate2: 'November 2026',
+      testimonialPhoto2: '',
+      // Original en inglés de Aaron (Airbnb, nov. 2026). El pegado cortó la
+      // primera palabra ("I"); se repuso desde la traducción en español
+      // ("Contraté a Franko"). Verbatim, con su ortografía ("desert", "left overs").
+      testimonialQuote3:
+        '“I hired Franko to cook dinner for my wife’s birthday with two other guests, and the meal was incredible. First he created tortilla soup, followed by tacos then short ribs and ended with amazing desert. To top it off, Franko mixed up margaritas for all of us using left overs from the meal. We could not have asked for a better birthday dinner in Puerto Vallarta. Thank you Franko!!”',
+      testimonialAuthor3: 'Aaron',
+      testimonialOrigin3: 'Woodland, California',
+      testimonialDate3: 'November 2026',
+      testimonialPhoto3: '',
       faqBadge: 'Guest & Concierge FAQ',
       faqTitle: 'Frequently Asked Questions About Hiring a Private Chef',
       faqs: [
@@ -349,7 +387,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           title: 'Romantic Evening for Two',
-          desc: 'An intimate 5-course tasting ritual crafted for proposals, anniversaries or unforgettable moments under the Pacific stars.',
+          desc: 'An intimate chef-designed tasting menu for proposals, anniversaries or unforgettable moments under the Pacific stars.',
           cta: 'Plan a Dinner for Two',
         },
         {
@@ -433,7 +471,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeBtn: 'Close',
       whatsappDirect: 'Chat with Chef Franko on WhatsApp',
       directContactNote: 'Need immediate confirmation? Contact Chef Franko directly:',
-      calendarBookingBtn: 'Schedule an intro call on Calendar',
       paypalDepositNote: 'Once availability is confirmed, you will receive instructions to coordinate your reservation deposit via bank transfer or direct arrangement.',
       // New strings (a11y form validation): standard validation copy, no repo source.
       formErrors: {
@@ -671,7 +708,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: 'Can I hire a private chef for dinner at my villa in Puerto Vallarta?',
-            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Prices include all ingredients and range from $970 to $1,350 MXN per person. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
+            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Essential starts at US$95, Signature at US$120 and Chef’s Table at US$145 per person. Romantic Dinner for Two is US$320 per couple and is exempt from the US$500 minimum per service. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
           },
           {
             q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
@@ -694,6 +731,7 @@ export const translations: Record<Language, TranslationDictionary> = {
   es: {
     nav: {
       experiences: 'Experiencias',
+      menus: 'Menús',
       puntaMita: 'Punta Mita',
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
@@ -788,17 +826,36 @@ export const translations: Record<Language, TranslationDictionary> = {
       bioText:
         'Cocinar en una villa privada exige más que técnica depurada. Requiere discreción absoluta, intuición y la calidez para hacer sentir a cada comensal profundamente atendido.',
       bioCta: 'Conoce la historia del Chef Franko',
-      // Cita textual de Eva (reseña real de Airbnb, sept. 2026): se mantiene
-      // en inglés en los dos idiomas, tal como ella la escribió ("Franco").
+      // Reseña real de Eva (Airbnb, sept. 2026): texto completo en español
+      // (traducción de Airbnb de su original en inglés). En la versión en
+      // inglés se mantiene su primera frase original verificada.
       testimonialQuote:
-        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience!”',
-      testimonialAuthor: 'Eva · septiembre de 2026',
-      // Cita textual de Byron (reseña real de Airbnb, nov. 2026): se mantiene
-      // en español en los dos idiomas, tal como él la escribió. Es la parte
-      // visible de la reseña; el texto continúa tras "al día..." (Mostrar más).
+        '“Tuvimos el placer de que el chef privado Franco preparara una cena muy especial para el cumpleaños número 60 de mi novio, ¡y fue una experiencia realmente inolvidable! Desde el momento en que llegó, Franco hizo que la velada fuera personal, especial y natural. La comida y sus bebidas especiales estaban absolutamente deliciosas, muy bien presentadas y preparadas con mucho cuidado y atención al detalle. Si buscas una experiencia gastronómica privada increíble para una ocasión especial, una cena romántica o una celebración, ¡te recomiendo mucho al chef Franco!”',
+      testimonialAuthor: 'Eva',
+      testimonialOrigin: 'California, EE. UU.',
+      testimonialDate: 'septiembre de 2026',
+      testimonialPhoto: '',
+      // Respuesta de Franko a Eva (sept. 2026), texto en español de Airbnb.
+      testimonialReply:
+        '“¡Muchas gracias, Eva! 🤍 Fue un verdadero honor formar parte de la celebración del cumpleaños número 60 de tu novio. Fue un verdadero placer ayudar a crear una velada tan memorable y especial para ambos. Les deseo a ambos todo lo mejor y espero que podamos cocinar juntos de nuevo pronto. ✨🥂”',
+      // Reseña real de Byron (Airbnb, nov. 2026): texto COMPLETO en español
+      // (traducción de Airbnb de su original en inglés — él la escribió en
+      // inglés; la versión anterior solo tenía la parte visible).
       testimonialQuote2:
-        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada.”',
-      testimonialAuthor2: 'Byron · noviembre de 2026',
+        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada. Lo que nos sorprendió fue que sobró comida para saborearla al día siguiente. Esta fue nuestra primera experiencia con un chef personal y Franko estableció un estándar para los que vengan después.”',
+      testimonialAuthor2: 'Byron',
+      testimonialOrigin2: 'Nueva York, EE. UU.',
+      testimonialDate2: 'noviembre de 2026',
+      testimonialPhoto2: '',
+      // Reseña real de Aaron (Airbnb, nov. 2026, 5 estrellas; cena del 10 nov 2026,
+      // cumpleaños 45 de su esposa, 4 personas; menú confirmado: sopa de tortilla,
+      // tacos, costillas, postre, margaritas).
+      testimonialQuote3:
+        '“Contraté a Franko para que preparara la cena del cumpleaños de mi esposa con otros dos invitados, y la comida estuvo increíble. Primero preparó sopa de tortilla, luego tacos, después costillas y terminó con un postre increíble. Y, como cereza del pastel, Franko preparó margaritas para todos nosotros con las sobras de la comida. No podríamos haber pedido una mejor cena de cumpleaños en Puerto Vallarta. ¡¡Gracias, Franko!!”',
+      testimonialAuthor3: 'Aaron',
+      testimonialOrigin3: 'Woodland, California',
+      testimonialDate3: 'noviembre de 2026',
+      testimonialPhoto3: '',
       faqBadge: 'Preguntas Frecuentes',
       faqTitle: 'Preguntas Frecuentes sobre Contratar un Chef Privado',
       faqs: [
@@ -826,7 +883,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       title2: 'la forma en que deseas reunirte.',
       sectionHeading: 'Formatos de Cenas Privadas y Menús Degustación a Domicilio',
       subtitle:
-        'Desde una cena romántica de 5 tiempos hasta banquetes familiares en villa privada, cada experiencia se diseña en torno a tus invitados, la residencia y la ocasión.',
+        'Desde una cena romántica íntima hasta banquetes familiares en villa privada, cada experiencia se diseña en torno a tus invitados, la residencia y la ocasión.',
       items: [
         {
           title: 'Cena Privada en Villa',
@@ -840,7 +897,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           title: 'Velada Romántica para Dos',
-          desc: 'Un ritual culinario íntimo de 5 tiempos con maridaje, ideal para propuestas de matrimonio, aniversarios y momentos especiales.',
+          desc: 'Un menú degustación íntimo con maridaje, ideal para propuestas de matrimonio, aniversarios y momentos especiales.',
           cta: 'Planear Cena Romántica',
         },
         {
@@ -924,7 +981,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeBtn: 'Cerrar',
       whatsappDirect: 'Contactar al Chef Franko por WhatsApp',
       directContactNote: '¿Deseas atención inmediata? Escríbenos directamente:',
-      calendarBookingBtn: 'Agendar llamada exploratoria en Calendario',
       paypalDepositNote: 'Una vez confirmada la disponibilidad, recibirás las instrucciones para coordinar tu anticipo mediante transferencia bancaria directa o acuerdo previo.',
       // New strings (a11y form validation): standard validation copy, no repo source.
       formErrors: {
@@ -975,7 +1031,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           },
           {
             title: 'Celebraciones Íntimas y Veladas para Dos',
-            desc: 'Menús degustación de 5 tiempos diseñados para aniversarios, cumpleaños, pedidas de mano y reuniones especiales.',
+            desc: 'Menús degustación diseñados para aniversarios, cumpleaños, pedidas de mano y reuniones especiales.',
           },
           {
             title: 'Cocina Mexicana Contemporánea y Pesca del Pacífico',
@@ -1049,7 +1105,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           },
           {
             title: 'Reuniones de Grupo y Cenas en Vacaciones',
-            desc: 'Propuestas para noches de vacaciones, cumpleaños y reencuentros: desde menús relajados del chef hasta degustaciones de 5 tiempos.',
+            desc: 'Propuestas para noches de vacaciones, cumpleaños y reencuentros: desde menús relajados del chef hasta menús degustación.',
           },
           {
             title: 'Mariscos del Pacífico y Sabores de México',
@@ -1123,7 +1179,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           },
           {
             title: 'Cenas Románticas y Celebraciones Íntimas',
-            desc: 'Menús degustación de 5 tiempos diseñados para aniversarios, cumpleaños, pedidas de mano y veladas especiales alrededor de tu mesa privada.',
+            desc: 'Menús degustación diseñados para aniversarios, cumpleaños, pedidas de mano y veladas especiales alrededor de tu mesa privada.',
           },
           {
             title: 'Mariscos Frescos del Pacífico y Cocina Mexicana Contemporánea',
@@ -1162,7 +1218,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: '¿Puedo contratar un chef privado para cenar en mi villa en Puerto Vallarta?',
-            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. El precio incluye todos los ingredientes y va de $970 a $1,350 MXN por persona. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
+            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. Essential comienza en US$95, Signature en US$120 y Chef’s Table en US$145 por persona. La Cena Romántica para Dos cuesta US$320 por pareja y está exenta del mínimo de US$500 por servicio. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
           },
           {
             q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',

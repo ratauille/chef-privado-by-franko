@@ -3,6 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { HomePage } from './components/HomePage';
 import { LanguageProvider, useLanguage } from './lib/i18n';
 import { pageMetadata, siteUrl } from './lib/pageMetadata';
+import { servicePages } from './lib/servicePages';
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   if (typeof document === 'undefined') return;
@@ -19,6 +20,7 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
 const Navbar = lazy(() => import('./components/Navbar').then(m => ({ default: m.Navbar })));
 const MenuPage = lazy(() => import('./components/MenuPage').then(m => ({ default: m.MenuPage })));
 const LocationLandingPage = lazy(() => import('./components/LocationLandingPage').then(m => ({ default: m.LocationLandingPage })));
+const ServiceLandingPage = lazy(() => import('./components/ServiceLandingPage').then(m => ({ default: m.ServiceLandingPage })));
 const Experiences = lazy(() => import('./components/Experiences').then(m => ({ default: m.Experiences })));
 const ChefBio = lazy(() => import('./components/ChefBio').then(m => ({ default: m.ChefBio })));
 const Footer = lazy(() => import('./components/Footer').then(m => ({ default: m.Footer })));
@@ -47,6 +49,9 @@ const ES_ROUTE_ALIASES: Record<string, string> = {
   '/es/chef-privado-punta-mita': '/private-chef-punta-mita',
   '/es/chef-privado-nuevo-nayarit': '/private-chef-nuevo-nayarit',
   '/es/chef-privado-puerto-vallarta': '/private-chef-puerto-vallarta',
+  '/es/cena-privada-en-villa': '/private-villa-dinner',
+  '/es/cena-romantica-puerto-vallarta': '/romantic-dinner-puerto-vallarta',
+  '/es/clases-de-cocina-puerto-vallarta': '/cooking-classes-puerto-vallarta',
 };
 
 const resolveRoutePath = (path: string) => {
@@ -115,6 +120,7 @@ function AppContent({ initialPath }: AppProps) {
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('name', 'twitter:title', page.title);
     setMeta('name', 'twitter:description', page.description);
+    setMeta('property', 'og:image:alt', page.ogImageAlt ?? 'Private luxury dining and catering in Puerto Vallarta and Punta Mita');
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -353,6 +359,33 @@ function AppContent({ initialPath }: AppProps) {
               onOpenQuote={() => setQuoteOpen(true)}
               onNavigate={navigateTo}
             />
+          </Suspense>
+        </main>
+        <Suspense fallback={null}>
+          <Footer onNavigate={navigateTo} />
+        </Suspense>
+        {globalOverlays}
+      </div>
+    );
+  }
+
+  // Routes: /private-villa-dinner, /romantic-dinner-puerto-vallarta & /cooking-classes-puerto-vallarta
+  const servicePage = servicePages.find(page => page.route === routePath);
+  if (servicePage) {
+    return (
+      <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
+        {skipLink}
+        <Suspense fallback={null}>
+          <Navbar
+            currentPath={routePath}
+            onNavigate={navigateTo}
+            onOpenQuote={() => setQuoteOpen(true)}
+            onOpenAI={() => setAiChatOpen(true)}
+          />
+        </Suspense>
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <Suspense fallback={<LoadingSpinner />}>
+            <ServiceLandingPage page={servicePage} onNavigate={navigateTo} />
           </Suspense>
         </main>
         <Suspense fallback={null}>

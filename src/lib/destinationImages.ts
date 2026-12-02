@@ -38,18 +38,18 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit' | 'puertoVa
   puntaMita: {
     route: '/private-chef-punta-mita',
     heroBeach: {
-      src: '/assets/punta_mita_beach_placeholder-desktop.webp',
+      src: '/assets/banquete_gala_frente_al_mar-desktop.webp',
       srcSet:
-        '/assets/punta_mita_beach_placeholder-mobile.webp 640w, /assets/punta_mita_beach_placeholder-desktop.webp 1200w',
+        '/assets/banquete_gala_frente_al_mar-mobile.webp 480w, /assets/banquete_gala_frente_al_mar-desktop.webp 840w',
       sizes: '(max-width: 1024px) 92vw, 42vw',
-      width: 1200,
-      height: 800,
-      altEn: 'Sandy beach shoreline with turquoise ocean waves and distant palms at golden sunset',
-      altEs: 'Orilla de playa de arena con olas turquesa y palmeras al fondo durante el atardecer',
-      captionEn: 'Coastal sunset view · Temporary placeholder image',
-      captionEs: 'Vista costera al atardecer · Imagen temporal de referencia',
+      width: 840,
+      height: 1120,
+      altEn: 'Gala banquet table set by the sea for a private celebration by Chef Franko',
+      altEs: 'Mesa de gala frente al mar para una celebración privada del Chef Franko',
+      captionEn: 'Gala banquet by the sea · Chef 4 You by Franko',
+      captionEs: 'Banquete de gala frente al mar · Chef 4 You by Franko',
       sourceNote:
-        'Temporary commercial-use beach photo from Unsplash (photo-1507525428034-b723cf961d3e by Sean Oulashin, Unsplash License: https://unsplash.com/license). Original preserved at public/assets/punta_mita_beach_placeholder.webp.',
+        'Repository asset (`public/assets/banquete_gala_frente_al_mar-desktop.webp` — Chef 4 You by Franko). Replaces the temporary Unsplash beach placeholder.',
     },
     gallery: [
       {

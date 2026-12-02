@@ -1,0 +1,16 @@
+diff --git a/scripts/prerender.mjs b/scripts/prerender.mjs
+--- a/scripts/prerender.mjs
++++ b/scripts/prerender.mjs
+@@ -97,6 +97,12 @@ const routes = {
+   '/es/reservar': {
+     title: 'Reserva un chef privado en Puerto Vallarta | Chef Franko',
+     description:
+       'Comparte fecha, número de invitados, ubicación y preferencias para solicitar una propuesta de chef privado en Puerto Vallarta, Punta Mita o Nuevo Nayarit.',
+   },
++  '/admin': {
++    title: 'Administración | Chef4You by Franko',
++    description:
++      'Panel administrativo de Chef4You by Franko.',
++    noIndex: true,
++  },
+ };

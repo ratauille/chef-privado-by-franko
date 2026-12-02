@@ -29,10 +29,25 @@ const routes = {
     description:
       'Private chef in Puerto Vallarta for villa dinners, romantic evenings and celebrations for 2 to 20 guests, with personalized tasting menus, fresh Pacific seafood and full table service.',
   },
-  '/menu': {
-    title: 'Menús y precios | Chef4You by Franko',
+  '/private-villa-dinner': {
+    title: 'Private Villa Dinner in Puerto Vallarta & Riviera Nayarit',
     description:
-      'Explora diez menús de chef privado para grupos de 2 a 20 personas, con precios por persona en MXN. Servicio en Puerto Vallarta, Punta Mita y Nuevo Nayarit.',
+      'Plan a villa dinner with Chef Franko in Puerto Vallarta, Punta Mita or Nuevo Nayarit. Explore plated tasting menus and family-style dining.',
+  },
+  '/romantic-dinner-puerto-vallarta': {
+    title: 'Romantic Private Dinner in Puerto Vallarta',
+    description:
+      'Celebrate an anniversary or special evening with a chef-prepared dinner for two at your Puerto Vallarta villa or condo.',
+  },
+  '/cooking-classes-puerto-vallarta': {
+    title: 'Private Cooking Classes in Puerto Vallarta',
+    description:
+      'Plan a private Mexican cooking class with Chef Franko. Cook together and sit down to share the dishes you prepare.',
+  },
+  '/menu': {
+    title: 'Private Chef Menus & Prices | Chef 4 You by Franko',
+    description:
+      'Ten private chef menus: Essential from US$95, Signature from US$120 and Chef’s Table from US$145 per person. Romantic Dinner for Two is US$320 per couple. US$500 minimum per service, exempt for dinner for two.',
   },
   '/galeria': {
     title: 'Private Chef Gallery | Chef 4 You by Franko',
@@ -83,10 +98,28 @@ const routes = {
       'Cenas privadas en villa, veladas románticas y celebraciones en Puerto Vallarta con Chef Franko. Menús personalizados, mariscos frescos del Pacífico y servicio completo en tu residencia.',
     lang: 'es',
   },
+  '/es/cena-privada-en-villa': {
+    title: 'Cena privada en villa en Puerto Vallarta y Riviera Nayarit',
+    description:
+      'Planea una cena en villa con Chef Franko en Puerto Vallarta, Punta Mita o Nuevo Nayarit. Explora menús degustación y servicio al centro.',
+    lang: 'es',
+  },
+  '/es/cena-romantica-puerto-vallarta': {
+    title: 'Cena romántica privada en Puerto Vallarta',
+    description:
+      'Celebra un aniversario o una noche especial con una cena para dos preparada por Chef Franko en tu villa o departamento en Puerto Vallarta.',
+    lang: 'es',
+  },
+  '/es/clases-de-cocina-puerto-vallarta': {
+    title: 'Clases privadas de cocina en Puerto Vallarta',
+    description:
+      'Planea una clase privada de cocina mexicana con Chef Franko. Cocinen juntos y siéntense a compartir los platillos que preparen.',
+    lang: 'es',
+  },
   '/es/menu': {
     title: 'Menús de chef privado | Chef4You by Franko',
     description:
-      'Explora menús de chef privado y precios en pesos mexicanos para cenas en villa y celebraciones en Puerto Vallarta, Punta Mita y Nuevo Nayarit.',
+      'Diez menús de chef privado: Essential desde US$95, Signature desde US$120 y Chef’s Table desde US$145 por persona. Cena Romántica para Dos por US$320 la pareja. Mínimo de US$500 por servicio, excepto la cena para dos.',
     lang: 'es',
   },
   '/es/galeria': {
@@ -135,6 +168,9 @@ function replaceMeta(html, route, meta) {
     '/private-chef-punta-mita': '/es/chef-privado-punta-mita',
     '/private-chef-nuevo-nayarit': '/es/chef-privado-nuevo-nayarit',
     '/private-chef-puerto-vallarta': '/es/chef-privado-puerto-vallarta',
+    '/private-villa-dinner': '/es/cena-privada-en-villa',
+    '/romantic-dinner-puerto-vallarta': '/es/cena-romantica-puerto-vallarta',
+    '/cooking-classes-puerto-vallarta': '/es/clases-de-cocina-puerto-vallarta',
     '/menu': '/es/menu',
     '/galeria': '/es/galeria',
     '/experiencias': '/es/experiencias',

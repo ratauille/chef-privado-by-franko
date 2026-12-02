@@ -1,0 +1,52 @@
+From c9e4deac1247d037a2da5b299271224a331b0bc8 Mon Sep 17 00:00:00 2001
+From: Coco <coco@chef4youbyfranko.com>
+Date: Fri, 13 Nov 2026 04:15:52 +0000
+Subject: [PATCH 3/3] a11y(0008): keep the space inside split headings
+ (accessible name)
+
+- Headings split between a text node and a <span> read joined in the
+  accessibility tree ('whereveryou', 'CustomGourmet', 'dondeelijas'):
+  the {' '} between them is a whitespace-only text node, which the
+  accessible-name computation drops.
+- Attach the space to the preceding string instead
+  ({str + ' '}), so the space lives inside a text node with content
+  and survives name computation. Visual rendering is unchanged.
+- Applies to the homepage 'curated' h2 (EN 'wherever you...' /
+  ES 'donde elijas...') and the /reservar/ h1 ('Design Your Custom
+  Gourmet Experience'). No other split headings exist in the codebase
+  (verified by grep for {' '}); the bio h2 uses <br/>, untouched.
+- Verify on the preview in Chrome DevTools > Accessibility pane.
+---
+ src/components/HomePage.tsx        | 2 +-
+ src/components/ReservationPage.tsx | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/HomePage.tsx b/src/components/HomePage.tsx
+index 54c187b..111f48b 100644
+--- a/src/components/HomePage.tsx
++++ b/src/components/HomePage.tsx
+@@ -529,7 +529,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
+               <div className="lg:col-span-8">
+                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#0b6668]">{t.home.curatedTitle}</p>
+                 <h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[1.05] text-[#153f42] sm:text-6xl">
+-                  {t.home.curatedSubtitle}{' '}
++                  {t.home.curatedSubtitle + ' '}
+                   <span className="italic text-[#0b6668]">
+                     {lang === 'es' ? 'elijas reunirte.' : 'you choose to gather.'}
+                   </span>
+diff --git a/src/components/ReservationPage.tsx b/src/components/ReservationPage.tsx
+index b4f5304..3227b45 100644
+--- a/src/components/ReservationPage.tsx
++++ b/src/components/ReservationPage.tsx
+@@ -163,7 +163,7 @@ export const ReservationPage: React.FC = () => {
+           </div>
+ 
+           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight">
+-            {t.forms.reservationTitle}{' '}
++            {t.forms.reservationTitle + ' '}
+             <span className="italic text-[#d8b96d]">{t.forms.reservationTitleAccent}</span>
+           </h1>
+ 
+-- 
+2.43.0
+

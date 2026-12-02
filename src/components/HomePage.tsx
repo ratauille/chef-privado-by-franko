@@ -2,10 +2,8 @@ import React from 'react';
 import { ArrowRight, Calendar, MapPin, Menu, Star, X, Sparkles } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
-import { contactConfig } from '../lib/contactConfig';
-
-const WA_HREF =
-  'https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
+import { MINIMUM_PER_SERVICE_USD, PROVISIONS_URL, ROMANTIC_DINNER_PRICE_USD, TIER_PRICES_USD } from '../lib/contactConfig';
+import { chefWhatsAppUrl } from '../lib/leadFallback';
 
 const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -35,9 +33,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const [menuOpen, setMenuOpen] = React.useState(false);
   const { lang, setLang, t } = useLanguage();
 
-  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
+  const waHref = chefWhatsAppUrl(t.nav.whatsappMessage);
   const prefix = '';
   const experiencesPath = '/experiencias';
+  const menuPath = lang === 'es' ? '/es/menu' : '/menu';
   const puntaMitaPath = '/private-chef-punta-mita';
   const nuevoNayaritPath = '/private-chef-nuevo-nayarit';
   const puertoVallartaPath = '/private-chef-puerto-vallarta';
@@ -77,6 +76,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
   const signatureExperiences = t.experiences.items.slice(0, 3);
   const signatureImageAlts = t.home.experienceImageAlts;
+  const experienceMenuLinks = [
+    `${menuPath}?tier=essential`,
+    `${menuPath}?cuisine=local`,
+    `${menuPath}#romantic-dinner`,
+  ];
+  const experiencePrices = [TIER_PRICES_USD.essential, TIER_PRICES_USD.essential, ROMANTIC_DINNER_PRICE_USD];
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#0d4145] text-[#eef3ef] selection:bg-[#0e7778] selection:text-white">
@@ -98,30 +103,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-5 text-xs font-semibold uppercase tracking-[0.12em] lg:flex">
-            <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${experiencesPath}/`} onClick={event => go(event, experiencesPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.experiences}
             </a>
-            <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${menuPath}/`} onClick={event => go(event, menuPath)} className="transition-colors hover:text-[#bfe0dc]">
+              {t.nav.menus}
+            </a>
+            <a href={`${puntaMitaPath}/`} onClick={event => go(event, puntaMitaPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.puntaMita}
             </a>
-            <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${nuevoNayaritPath}/`} onClick={event => go(event, nuevoNayaritPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.nuevoNayarit}
             </a>
-            <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${chefFrankoPath}/`} onClick={event => go(event, chefFrankoPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.chefFranko}
             </a>
-            <a href={galleryPath} onClick={event => go(event, galleryPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${galleryPath}/`} onClick={event => go(event, galleryPath)} className="transition-colors hover:text-[#bfe0dc]">
               {t.nav.gallery}
             </a>
             <a
-              href={contactConfig.marketplaceUrl}
+              href={PROVISIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-[#bfe0dc]"
             >
               {t.nav.provisions}
             </a>
-            <a href={reservarPath} onClick={event => go(event, reservarPath)} className="transition-colors hover:text-[#bfe0dc]">
+            <a href={`${reservarPath}/`} onClick={event => go(event, reservarPath)} className="transition-colors hover:text-[#bfe0dc]">
               {lang === 'es' ? 'Reservar' : 'Book'}
             </a>
           </nav>
@@ -207,30 +215,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         {menuOpen && (
           <div id="homepage-mobile-nav" className="mx-4 rounded-2xl bg-[#0d4145]/95 p-6 shadow-2xl backdrop-blur-xl lg:hidden animate-in slide-in-from-top-4 duration-200">
             <div className="space-y-4 text-sm uppercase tracking-[0.14em]">
-              <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${experiencesPath}/`} onClick={event => go(event, experiencesPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.experiences}
               </a>
-              <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${menuPath}/`} onClick={event => go(event, menuPath)} className="block py-1 hover:text-[#bfe0dc]">
+                {t.nav.menus}
+              </a>
+              <a href={`${puntaMitaPath}/`} onClick={event => go(event, puntaMitaPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.puntaMita}
               </a>
-              <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${nuevoNayaritPath}/`} onClick={event => go(event, nuevoNayaritPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.nuevoNayarit}
               </a>
-              <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${chefFrankoPath}/`} onClick={event => go(event, chefFrankoPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.chefFranko}
               </a>
-              <a href={galleryPath} onClick={event => go(event, galleryPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${galleryPath}/`} onClick={event => go(event, galleryPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {t.nav.gallery}
               </a>
               <a
-                href={contactConfig.marketplaceUrl}
+                href={PROVISIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block py-1 hover:text-[#bfe0dc]"
               >
                 {t.nav.provisions}
               </a>
-              <a href={reservarPath} onClick={event => go(event, reservarPath)} className="block py-1 hover:text-[#bfe0dc]">
+              <a href={`${reservarPath}/`} onClick={event => go(event, reservarPath)} className="block py-1 hover:text-[#bfe0dc]">
                 {lang === 'es' ? 'Reservar' : 'Book'}
               </a>
 
@@ -636,17 +647,28 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                     </p>
                     <h3 className="mt-4 font-serif text-3xl text-white">{experience.title}</h3>
                     <p className="mt-4 min-h-20 leading-7 text-[#cfe8e4] flex-1">{experience.desc}</p>
-                    <button
-                      type="button"
-                      onClick={onOpenQuote}
+                    <a
+                      href={experienceMenuLinks[index]}
                       className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#9ed3cf] group-hover:text-white transition-colors"
                     >
-                      {experience.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                    </button>
+                      {lang === 'es' ? 'Desde' : 'From'} US${experiencePrices[index]}
+                      {index === 2
+                        ? lang === 'es' ? ' por pareja' : ' per couple'
+                        : lang === 'es' ? ' por persona' : ' per person'}
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                    </a>
                   </div>
                 </article>
               ))}
             </div>
+            <p className="mt-8 text-center text-sm text-[#cfe8e4]">
+              {lang === 'es'
+                ? `Desde US$${TIER_PRICES_USD.essential} por persona · mínimo por servicio de US$${MINIMUM_PER_SERVICE_USD} · Cena para dos desde US$${ROMANTIC_DINNER_PRICE_USD}`
+                : `From US$${TIER_PRICES_USD.essential} per person · US$${MINIMUM_PER_SERVICE_USD} minimum · Dinner for two from US$${ROMANTIC_DINNER_PRICE_USD}`}{' '}
+              <a href={menuPath} className="font-bold text-[#9ed3cf] underline underline-offset-4 hover:text-white">
+                {lang === 'es' ? 'Ver menús' : 'View menus'}
+              </a>
+            </p>
           </div>
         </section>
 
@@ -742,39 +764,40 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
         {/* Testimonials */}
         <section className="bg-[#0a2e33] px-6 py-20 text-center lg:px-12 lg:py-28 border-b border-white/10">
-          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:gap-10">
-            <div>
-              <div className="flex justify-center gap-1 text-[#d8b96d]">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <p className="mt-8 font-serif text-2xl font-light leading-snug text-white sm:text-3xl">
-                {t.home.testimonialQuote}
-              </p>
-              <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
-                {t.home.testimonialAuthor}
-              </p>
-              <p className="mt-2 text-xs text-stone-400">
-                {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
-              </p>
-            </div>
-            <div>
-              <div className="flex justify-center gap-1 text-[#d8b96d]">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star key={index} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <p className="mt-8 font-serif text-2xl font-light leading-snug text-white sm:text-3xl">
-                {t.home.testimonialQuote2}
-              </p>
-              <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
-                {t.home.testimonialAuthor2}
-              </p>
-              <p className="mt-2 text-xs text-stone-400">
-                {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
-              </p>
-            </div>
+          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-3">
+            {[1, 2, 3].map((number) => {
+              const quote = number === 1 ? t.home.testimonialQuote : number === 2 ? t.home.testimonialQuote2 : t.home.testimonialQuote3;
+              const author = number === 1 ? t.home.testimonialAuthor : number === 2 ? t.home.testimonialAuthor2 : t.home.testimonialAuthor3;
+              const origin = number === 1 ? t.home.testimonialOrigin : number === 2 ? t.home.testimonialOrigin2 : t.home.testimonialOrigin3;
+              const date = number === 1 ? t.home.testimonialDate : number === 2 ? t.home.testimonialDate2 : t.home.testimonialDate3;
+              const photo = number === 1 ? t.home.testimonialPhoto : number === 2 ? t.home.testimonialPhoto2 : t.home.testimonialPhoto3;
+              return (
+                <div key={number} className={number === 3 ? 'md:col-span-2 md:mx-auto md:max-w-md lg:col-span-1 lg:max-w-none' : ''}>
+                  {photo && (
+                    <img src={photo} alt={author} className="mx-auto mb-6 h-16 w-16 rounded-full border border-white/20 object-cover" />
+                  )}
+                  <div className="flex justify-center gap-1 text-[#d8b96d]">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <Star key={index} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-8 font-serif text-xl font-light leading-snug text-white sm:text-2xl">{quote}</p>
+                  <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-stone-400">{author}</p>
+                  <p className="mt-1 text-xs text-stone-500">{origin} · {date}</p>
+                  <p className="mt-2 text-xs text-stone-500">
+                    {lang === 'es' ? 'Reserva verificada de Airbnb' : 'Verified Airbnb booking'}
+                  </p>
+                  {number === 1 && t.home.testimonialReply && (
+                    <p className="mt-4 border-t border-white/10 pt-4 text-xs italic leading-6 text-stone-400">
+                      <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.2em] text-[#d8b96d] not-italic">
+                        {lang === 'es' ? 'Respuesta de Franko' : "Franko's reply"}
+                      </span>
+                      {t.home.testimonialReply}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -850,30 +873,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             <p className="mt-3 max-w-md text-sm leading-6">{t.footer.description}</p>
           </div>
           <div className="flex flex-wrap gap-6 text-xs font-semibold uppercase tracking-[0.14em]">
-            <a href={experiencesPath} onClick={event => go(event, experiencesPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${experiencesPath}/`} onClick={event => go(event, experiencesPath)} className="hover:text-[#bfe0dc]">
               {t.nav.experiences}
             </a>
-            <a href={puntaMitaPath} onClick={event => go(event, puntaMitaPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${menuPath}/`} onClick={event => go(event, menuPath)} className="hover:text-[#bfe0dc]">
+              {t.nav.menus}
+            </a>
+            <a href={`${puntaMitaPath}/`} onClick={event => go(event, puntaMitaPath)} className="hover:text-[#bfe0dc]">
               {t.nav.puntaMita}
             </a>
-            <a href={nuevoNayaritPath} onClick={event => go(event, nuevoNayaritPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${nuevoNayaritPath}/`} onClick={event => go(event, nuevoNayaritPath)} className="hover:text-[#bfe0dc]">
               {t.nav.nuevoNayarit}
             </a>
-            <a href={chefFrankoPath} onClick={event => go(event, chefFrankoPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${chefFrankoPath}/`} onClick={event => go(event, chefFrankoPath)} className="hover:text-[#bfe0dc]">
               {t.nav.chefFranko}
             </a>
-            <a href={galleryPath} onClick={event => go(event, galleryPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${galleryPath}/`} onClick={event => go(event, galleryPath)} className="hover:text-[#bfe0dc]">
               {t.nav.gallery}
             </a>
             <a
-              href={contactConfig.marketplaceUrl}
+              href={PROVISIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#bfe0dc]"
             >
               Villa Provisions
             </a>
-            <a href={reservarPath} onClick={event => go(event, reservarPath)} className="hover:text-[#bfe0dc]">
+            <a href={`${reservarPath}/`} onClick={event => go(event, reservarPath)} className="hover:text-[#bfe0dc]">
               {lang === 'es' ? 'Reservar' : 'Book'}
             </a>
           </div>

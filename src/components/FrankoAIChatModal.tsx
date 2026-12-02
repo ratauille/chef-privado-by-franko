@@ -36,7 +36,7 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
 
   if (lang === 'en') {
     if (/(price|cost|rate|how much|budget|quote|package|tarifa|precio|costo|cuanto)/.test(q)) {
-      return "Every experience with Chef Franko Salgado is custom-designed around your guest count, villa location, and menu style (from 5-course author tasting menus to contemporary Mexican tables or group celebrations). As a reference, bespoke private dining experiences start around $120–$260 USD per guest depending on the menu and wine pairing. Tap 'Request Quote' below or message us on WhatsApp with your date and guest count for an exact proposal.";
+      return "Essential starts at US$95, Signature at US$120 and Chef's Table at US$145 per person. Romantic Dinner for Two is US$320 per couple and is exempt from the US$500 minimum per service. The final proposal depends on your menu, guest count, date and location. Tap 'Request Quote' below or message us on WhatsApp for an exact proposal.";
     }
     if (/(where|location|area|zone|punta mita|sayulita|vallarta|nayarit|villa|yacht|yate)/.test(q)) {
       return 'Chef Franko Salgado and his culinary brigade serve private villas, oceanfront residences, penthouses, and luxury yachts across Puerto Vallarta (Marina, Romantic Zone, Conchas Chinas, Mismaloya), Nuevo Nayarit / Nuevo Vallarta, Bucerías, Punta Mita, Litibú, and Sayulita.';
@@ -45,17 +45,17 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
       return 'Absolutely. Every tasting menu is crafted from scratch for your table. We seamlessly accommodate gluten-free (celiac), dairy-free, nut/shellfish allergies, vegan, vegetarian, and children’s menus without compromising culinary artistry.';
     }
     if (/(menu|experience|course|dish|food|dinner|romantic|wedding|class|cooking|platillo|cena)/.test(q)) {
-      return 'Our signature experiences include:\n• 5 & 6-Course Author Tasting Menus (e.g., King Crab Crème Brûlée, Beef Tenderloin with Smoked Onion Purée)\n• The Contemporary Mexican Table\n• Romantic Sunset Dinner for Two\n• Family & Group Villa Celebrations\n• Interactive Chef’s Table & Cooking Masterclasses.\nAll services include ingredient procurement, preparation, table presentation, and full kitchen cleanup.';
+      return 'Our signature experiences include chef-designed tasting menus, contemporary Mexican dining, romantic dinners for two, family and group villa celebrations, and private cooking experiences. All services include ingredient procurement, preparation, table presentation, and full kitchen cleanup.';
     }
     if (/(who|franko|chef|background|cordon bleu|four seasons|story|experience)/.test(q)) {
       return 'Chef Franko Salgado was trained in classical French technique at Le Cordon Bleu Paris and led luxury resort kitchens including Four Seasons. He founded Chef 4 You to bring five-star gastronomy and warm, discreet hospitality directly into private residences.';
     }
-    return 'Thank you for your question! Chef Franko Salgado designs bespoke private dining experiences in Puerto Vallarta, Punta Mita, Nuevo Nayarit, and Sayulita—including 5-course tasting menus, contemporary Mexican cuisine, romantic evenings, and villa celebrations (including ingredient sourcing, table service, and full cleanup). Would you like to request a custom quote for your date or continue directly on WhatsApp?';
+    return 'Thank you for your question! Chef Franko Salgado designs bespoke private dining experiences in Puerto Vallarta, Punta Mita, Nuevo Nayarit, and Sayulita—including chef-designed menus, contemporary Mexican cuisine, romantic evenings, and villa celebrations (including ingredient sourcing, table service, and full cleanup). Would you like to request a custom quote for your date or continue directly on WhatsApp?';
   }
 
   // Español
   if (/(precio|costo|cuanto|cuánto|tarifa|cotiza|presupuesto|paquete|valor|cost)/.test(q)) {
-    return 'Cada experiencia con el Chef Franko Salgado se diseña a medida según el número de comensales, la ubicación de tu villa y el menú elegido (desde cenas degustación de 5 y 6 tiempos hasta mesa mexicana contemporánea o banquetes). Como referencia orientativa, las experiencias privadas parten desde ~$120 a $260 USD por comensal según los tiempos e ingredientes. Puedes tocar el botón "Cotizar Experiencia" aquí abajo o escribirnos por WhatsApp con tu fecha y número de invitados para darte tu cotización exacta.';
+    return 'Essential comienza en US$95, Signature en US$120 y Chef’s Table en US$145 por persona. La Cena Romántica para Dos cuesta US$320 por pareja y está exenta del mínimo de US$500 por servicio. La propuesta final depende del menú, el número de invitados, la fecha y la ubicación. Puedes tocar el botón "Cotizar Experiencia" aquí abajo o escribirnos por WhatsApp para recibir una cotización exacta.';
   }
   if (/(donde|dónde|zona|ubicaci|cobertura|punta mita|sayulita|vallarta|nayarit|villa|yate|domicilio)/.test(q)) {
     return 'El Chef Franko Salgado y su brigada atienden directamente en villas privadas, residencias, penthouses y yates en todo Puerto Vallarta (Marina, Zona Romántica, Conchas Chinas, Mismaloya), Nuevo Nayarit / Nuevo Vallarta, Bucerías, Punta Mita, Litibú y Sayulita.';
@@ -64,13 +64,13 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
     return 'Por supuesto. Todos nuestros menús son 100 % personalizados. Adaptamos cada tiempo para alergias alimentarias (mariscos, frutos secos, lactosa), opciones sin gluten (celíacos), menús veganos/vegetarianos y menús especiales para niños.';
   }
   if (/(menu|menú|experiencia|platillo|plato|tiempo|cena|romántica|romantica|boda|clase|servicio)/.test(q)) {
-    return 'Nuestras experiencias insignia incluyen:\n• Cena Degustación de Autor (5 o 6 tiempos, como Crème Brûlée de Cangrejo Real y Belli con Puré de Cebolla Tatemada)\n• Mesa Mexicana Contemporánea\n• Velada Romántica para Dos\n• Celebraciones Familiares y Grupales en Villa\n• Chef’s Table interactivo y Clases Magistrales.\nEl servicio incluye selección de ingredientes frescos del Pacífico, preparación en tu villa, servicio en mesa y limpieza total de la cocina al finalizar.';
+    return 'Nuestras experiencias insignia incluyen menús degustación diseñados por el chef, cocina mexicana contemporánea, veladas románticas para dos, celebraciones familiares y de grupo en villa, y experiencias privadas de cocina. El servicio incluye selección de ingredientes frescos del Pacífico, preparación en tu villa, servicio en mesa y limpieza total de la cocina al finalizar.';
   }
   if (/(quien|quién|franko|chef|trayectoria|cordon bleu|four seasons|historia|biografia)/.test(q)) {
     return 'El Chef Franko Salgado cuenta con formación clásica en Le Cordon Bleu París y trayectoria liderando cocinas de resorts de cinco estrellas como Four Seasons. Con Chef 4 You traslada los estándares de un restaurante de alta cocina y hospitalidad discreta a la intimidad de tu residencia o villa.';
   }
 
-  return '¡Con gusto te oriento! En Chef 4 You by Franko Salgado creamos experiencias gastronómicas privadas en Puerto Vallarta, Punta Mita, Nuevo Nayarit y Sayulita: cenas degustación de 5 y 6 tiempos, mesa mexicana contemporánea, veladas románticas y celebraciones en villa (incluyendo compras, preparación en vivo, montaje y limpieza completa). ¿Te gustaría cotizar tu fecha en el formulario o continuar directamente por WhatsApp con el Chef Franko?';
+  return '¡Con gusto te oriento! En Chef 4 You by Franko Salgado creamos experiencias gastronómicas privadas en Puerto Vallarta, Punta Mita, Nuevo Nayarit y Sayulita: menús diseñados por el chef, cocina mexicana contemporánea, veladas románticas y celebraciones en villa (incluyendo compras, preparación en vivo, montaje y limpieza completa). ¿Te gustaría cotizar tu fecha en el formulario o continuar directamente por WhatsApp con el Chef Franko?';
 }
 
 export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({

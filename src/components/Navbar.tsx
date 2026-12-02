@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Menu, X, Calendar, Sparkles, Globe } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
-import { contactConfig } from '../lib/contactConfig';
+import { PROVISIONS_URL } from '../lib/contactConfig';
+import { chefWhatsAppUrl } from '../lib/leadFallback';
 
 interface NavbarProps {
   onOpenQuote: () => void;
@@ -32,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const links = [
     { path: '/experiencias', label: t.nav.experiences },
+    { path: '/menu', label: t.nav.menus },
     { path: '/private-chef-punta-mita', label: t.nav.puntaMita },
     { path: '/private-chef-nuevo-nayarit', label: t.nav.nuevoNayarit },
     { path: '/chef-franko', label: t.nav.chefFranko },
@@ -54,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {links.map(({ path, label }) => (
             <a
               key={path}
-              href={path}
+              href={`${path}/`}
               onClick={e => go(e, path)}
               className={`transition-colors py-1 ${
                 currentPath === path
@@ -66,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <a
-            href={contactConfig.marketplaceUrl}
+            href={PROVISIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors py-1 hover:text-[#d8b96d]"
@@ -130,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* WhatsApp CTA Button */}
           <a
             id="navbar-whatsapp-btn"
-            href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+            href={chefWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.nav.whatsappCta}
@@ -163,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {links.map(({ path, label }) => (
             <a
               key={path}
-              href={path}
+              href={`${path}/`}
               onClick={e => go(e, path)}
               className={`block py-2 text-sm uppercase tracking-wider ${
                 currentPath === path ? 'text-[#d8b96d] font-bold' : 'text-stone-300'
@@ -173,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <a
-            href={contactConfig.marketplaceUrl}
+            href={PROVISIONS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="block py-2 text-sm uppercase tracking-wider text-stone-300"
@@ -206,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* WhatsApp mobile */}
             <a
               id="navbar-mobile-whatsapp-btn"
-              href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+              href={chefWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors"
