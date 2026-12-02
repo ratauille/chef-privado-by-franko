@@ -21,7 +21,7 @@ const copy = {
     cta: 'Request a private dinner',
     ctaShort: 'Book',
     badgeLabel: 'Private experiences',
-    badgeSub: 'per event, 2 to 20 guests',
+    badgeSub: 'per event, 2 to 20 guests · dinner for two US$320',
     badgeFoot: 'Menu, market shopping, service and cleanup included.',
     introEyebrow: 'The experience',
     introTitle: 'Holidays are remembered',
@@ -73,7 +73,7 @@ const copy = {
     cta: 'Solicitar una cena privada',
     ctaShort: 'Reservar',
     badgeLabel: 'Experiencias privadas',
-    badgeSub: 'por evento, de 2 a 20 invitados',
+    badgeSub: 'por evento, de 2 a 20 invitados · cena para dos US$320',
     badgeFoot: 'Menú, compras, servicio y limpieza incluidos.',
     introEyebrow: 'La experiencia',
     introTitle: 'Las vacaciones se recuerdan',
@@ -210,6 +210,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
   const navLinks: [string, string][] = [
     ['/experiencias', t.nav.experiences],
+    ['/menu', t.nav.menus],
     ['/private-chef-punta-mita', t.nav.puntaMita],
     ['/private-chef-nuevo-nayarit', t.nav.nuevoNayarit],
     ['/chef-franko', t.nav.chefFranko],

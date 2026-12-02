@@ -1,6 +1,6 @@
 import React from 'react';
 import { contactConfig } from '../lib/contactConfig';
-import { ShieldAlert, ArrowLeft, Mail, Phone, Lock, ExternalLink, Database, Globe, CreditCard, Clock, FileText } from 'lucide-react';
+import { ShieldAlert, ArrowLeft, Mail, Phone, Lock, ExternalLink, Database, Globe, CreditCard, Clock } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 
 interface PrivacyPageProps {
@@ -51,17 +51,6 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
               : 'This document transparently details the verified technical data flows, web forms, and third-party infrastructure operating on chef4youbyfranko.com. It does not represent guaranteed legal compliance and is currently undergoing formal legal review and completion.'}
           </p>
 
-          <div className="p-4 rounded-2xl bg-[#0f3537]/90 border border-[#1d4e50] text-[#a9bfbc] text-xs sm:text-sm space-y-2">
-            <p className="text-[#ebd6ac] font-semibold flex items-center gap-2">
-              <FileText className="w-4 h-4" />
-              <span>{lang === 'es' ? 'Estado actual de la información:' : 'Current information status:'}</span>
-            </p>
-            <p className="leading-relaxed">
-              {lang === 'es'
-                ? 'Los canales de contacto directo (correo frankocheff99@gmail.com y teléfono +52 322 160 6843) y los proveedores tecnológicos están verificados. La personalidad jurídica formal, el domicilio legal para notificaciones, la política corporativa de conservación y el mecanismo de consentimiento expreso para datos de salud están pendientes de ratificación final.'
-                : 'Confirmed direct contact channels (email frankocheff99@gmail.com and phone +52 322 160 6843) and technical providers are verified. Formal legal entity identity, statutory notice address, corporate retention policy, and health data express consent mechanisms are pending final formal adoption.'}
-            </p>
-          </div>
         </header>
 
         {/* Section 1: Data Controller */}
@@ -75,27 +64,17 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
               <strong>{lang === 'es' ? 'Marca Comercial / Proyecto:' : 'Trade Name / Project:'}</strong> Chef Franko Salgado.
             </p>
             <p>
-              <strong>{lang === 'es' ? 'Responsable Legal:' : 'Legal Controller:'}</strong>{' '}
-              <span className="text-amber-300/90 font-mono text-xs">
-                [{lang === 'es' ? 'Pendiente de confirmación legal: nombre legal de la persona física o razón social' : 'Pending legal confirmation: full legal individual name or registered entity'}]
-              </span>
-            </p>
-            <p>
-              <strong>{lang === 'es' ? 'Domicilio para Notificaciones:' : 'Address for Legal Notices:'}</strong>{' '}
-              <span className="text-amber-300/90 font-mono text-xs">
-                [{lang === 'es' ? 'Pendiente de verificación del domicilio formal requerido; la atención se recibe a través del correo de contacto' : 'Pending statutory address verification; notices received via official contact email'}]
-              </span>
-            </p>
-            <p>
               <strong>{lang === 'es' ? 'Área Geográfica de Cobertura:' : 'Service Coverage Area:'}</strong> Puerto Vallarta (Jalisco), Punta Mita y Nuevo Nayarit (Nayarit), México.
             </p>
-            <p>
-              <strong>{lang === 'es' ? 'Canal Oficial de Contacto y Privacidad:' : 'Official Contact & Privacy Channel:'}</strong>{' '}
-              <a href="mailto:frankocheff99@gmail.com" className="text-[#ebd6ac] underline font-medium">frankocheff99@gmail.com</a>
-            </p>
+            {contactConfig.email && (
+              <p>
+                <strong>{lang === 'es' ? 'Canal Oficial de Contacto y Privacidad:' : 'Official Contact & Privacy Channel:'}</strong>{' '}
+                <a href={`mailto:${contactConfig.email}`} className="text-[#ebd6ac] underline font-medium">{contactConfig.email}</a>
+              </p>
+            )}
             <p>
               <strong>{lang === 'es' ? 'Teléfono Directo y WhatsApp:' : 'Direct Phone & WhatsApp:'}</strong>{' '}
-              <a href="https://wa.me/523221606843" className="text-[#ebd6ac] underline">+52 322 160 6843</a>
+              <a href={contactConfig.whatsappUrl} className="text-[#ebd6ac] underline">{contactConfig.phoneDisplay}</a>
             </p>
           </div>
         </section>
@@ -219,10 +198,10 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
           <div className="rounded-2xl bg-[#0f3537] border border-[#1d4e50] p-6 space-y-3 text-sm text-[#c9d8d5] leading-relaxed">
             <p>
               {lang === 'es'
-                ? 'Para cualquier consulta sobre la privacidad de sus datos o para solicitar el acceso, actualización o eliminación de la información proporcionada voluntariamente en formularios, por favor comuníquese a:'
-                : 'For inquiries regarding data privacy or to request access, correction, or deletion of voluntarily submitted information, please reach out directly to:'}
+                ? 'Para consultas sobre privacidad o solicitudes relacionadas con sus datos, comuníquese por WhatsApp al:'
+                : 'For privacy inquiries or requests about your data, contact us on WhatsApp at:'}
             </p>
-            <p className="font-mono text-[#ebd6ac] text-base font-semibold">frankocheff99@gmail.com</p>
+            <p className="font-mono text-[#ebd6ac] text-base font-semibold">{contactConfig.phoneDisplay}</p>
             <p className="text-[#a9bfbc] text-xs">
               {lang === 'es'
                 ? 'La solicitud será atendida directamente por el titular a la brevedad posible.'
@@ -240,12 +219,14 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigate }) => {
           >
             {lang === 'es' ? 'Volver a la página principal' : 'Return to main page'}
           </button>
-          <a
-            href="mailto:frankocheff99@gmail.com?subject=Consulta%20de%20Privacidad%20-%20Chef%20Franko%20Salgado"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] text-[#0b2a2b] font-bold text-sm shadow-md hover:brightness-110 transition-all text-center"
-          >
-            {lang === 'es' ? 'Contactar por Privacidad' : 'Privacy Inquiries'}
-          </a>
+          {contactConfig.email ? (
+            <a
+              href={`mailto:${contactConfig.email}?subject=Consulta%20de%20Privacidad%20-%20Chef%20Franko%20Salgado`}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] text-[#0b2a2b] font-bold text-sm shadow-md hover:brightness-110 transition-all text-center"
+            >
+              {lang === 'es' ? 'Contactar por Privacidad' : 'Privacy Inquiries'}
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

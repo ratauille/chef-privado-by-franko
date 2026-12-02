@@ -1,0 +1,277 @@
+diff --git a/.github/workflows/jekyll-gh-pages.yml b/.github/workflows/jekyll-gh-pages.yml
+deleted file mode 100644
+index 35b3230..0000000
+--- a/.github/workflows/jekyll-gh-pages.yml
++++ /dev/null
+@@ -1,51 +0,0 @@
+-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+-name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+-
+-on:
+-  # Runs on pushes targeting the default branch
+-  push:
+-    branches: ["master"]
+-
+-  # Allows you to run this workflow manually from the Actions tab
+-  workflow_dispatch:
+-
+-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+-permissions:
+-  contents: read
+-  pages: write
+-  id-token: write
+-
+-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+-concurrency:
+-  group: "pages"
+-  cancel-in-progress: false
+-
+-jobs:
+-  # Build job
+-  build:
+-    runs-on: ubuntu-latest
+-    steps:
+-      - name: Checkout
+-        uses: actions/checkout@v4
+-      - name: Setup Pages
+-        uses: actions/configure-pages@v5
+-      - name: Build with Jekyll
+-        uses: actions/jekyll-build-pages@v1
+-        with:
+-          source: ./
+-          destination: ./_site
+-      - name: Upload artifact
+-        uses: actions/upload-pages-artifact@v3
+-
+-  # Deployment job
+-  deploy:
+-    environment:
+-      name: github-pages
+-      url: ${{ steps.deployment.outputs.page_url }}
+-    runs-on: ubuntu-latest
+-    needs: build
+-    steps:
+-      - name: Deploy to GitHub Pages
+-        id: deployment
+-        uses: actions/deploy-pages@v5
+diff --git a/public/assets/IMG_0305.JPG b/archive/assets/IMG_0305.JPG
+similarity index 100%
+rename from public/assets/IMG_0305.JPG
+rename to archive/assets/IMG_0305.JPG
+diff --git a/public/assets/IMG_0488.JPG b/archive/assets/IMG_0488.JPG
+similarity index 100%
+rename from public/assets/IMG_0488.JPG
+rename to archive/assets/IMG_0488.JPG
+diff --git a/public/assets/IMG_0489.JPG b/archive/assets/IMG_0489.JPG
+similarity index 100%
+rename from public/assets/IMG_0489.JPG
+rename to archive/assets/IMG_0489.JPG
+diff --git a/public/assets/IMG_0493.JPG b/archive/assets/IMG_0493.JPG
+similarity index 100%
+rename from public/assets/IMG_0493.JPG
+rename to archive/assets/IMG_0493.JPG
+diff --git a/public/assets/IMG_0495.JPG b/archive/assets/IMG_0495.JPG
+similarity index 100%
+rename from public/assets/IMG_0495.JPG
+rename to archive/assets/IMG_0495.JPG
+diff --git a/public/assets/IMG_1389.jpg b/archive/assets/IMG_1389.jpg
+similarity index 100%
+rename from public/assets/IMG_1389.jpg
+rename to archive/assets/IMG_1389.jpg
+diff --git a/public/assets/IMG_1767.jpg b/archive/assets/IMG_1767.jpg
+similarity index 100%
+rename from public/assets/IMG_1767.jpg
+rename to archive/assets/IMG_1767.jpg
+diff --git a/public/assets/IMG_1768.jpg b/archive/assets/IMG_1768.jpg
+similarity index 100%
+rename from public/assets/IMG_1768.jpg
+rename to archive/assets/IMG_1768.jpg
+diff --git a/public/assets/IMG_1770.jpg b/archive/assets/IMG_1770.jpg
+similarity index 100%
+rename from public/assets/IMG_1770.jpg
+rename to archive/assets/IMG_1770.jpg
+diff --git a/public/assets/IMG_1823.jpg b/archive/assets/IMG_1823.jpg
+similarity index 100%
+rename from public/assets/IMG_1823.jpg
+rename to archive/assets/IMG_1823.jpg
+diff --git a/public/assets/IMG_1937.jpg b/archive/assets/IMG_1937.jpg
+similarity index 100%
+rename from public/assets/IMG_1937.jpg
+rename to archive/assets/IMG_1937.jpg
+diff --git a/public/assets/IMG_8021.jpg b/archive/assets/IMG_8021.jpg
+similarity index 100%
+rename from public/assets/IMG_8021.jpg
+rename to archive/assets/IMG_8021.jpg
+diff --git a/public/assets/belli_pure_cebolla_tatemada.png b/archive/assets/belli_pure_cebolla_tatemada.png
+similarity index 100%
+rename from public/assets/belli_pure_cebolla_tatemada.png
+rename to archive/assets/belli_pure_cebolla_tatemada.png
+diff --git a/public/assets/belli_pure_cebolla_tatemada.webp b/archive/assets/belli_pure_cebolla_tatemada.webp
+similarity index 100%
+rename from public/assets/belli_pure_cebolla_tatemada.webp
+rename to archive/assets/belli_pure_cebolla_tatemada.webp
+diff --git a/public/assets/cena_degustacion_5_tiempos.png b/archive/assets/cena_degustacion_5_tiempos.png
+similarity index 100%
+rename from public/assets/cena_degustacion_5_tiempos.png
+rename to archive/assets/cena_degustacion_5_tiempos.png
+diff --git a/public/assets/cena_degustacion_5_tiempos.webp b/archive/assets/cena_degustacion_5_tiempos.webp
+similarity index 100%
+rename from public/assets/cena_degustacion_5_tiempos.webp
+rename to archive/assets/cena_degustacion_5_tiempos.webp
+diff --git a/public/assets/creme_brulee_cangrejo_real.png b/archive/assets/creme_brulee_cangrejo_real.png
+similarity index 100%
+rename from public/assets/creme_brulee_cangrejo_real.png
+rename to archive/assets/creme_brulee_cangrejo_real.png
+diff --git a/public/assets/creme_brulee_cangrejo_real.webp b/archive/assets/creme_brulee_cangrejo_real.webp
+similarity index 100%
+rename from public/assets/creme_brulee_cangrejo_real.webp
+rename to archive/assets/creme_brulee_cangrejo_real.webp
+diff --git a/public/assets/dessert_chocolate_cone.jpg b/archive/assets/dessert_chocolate_cone.jpg
+similarity index 100%
+rename from public/assets/dessert_chocolate_cone.jpg
+rename to archive/assets/dessert_chocolate_cone.jpg
+diff --git a/public/assets/dessert_mint_sphere.jpg b/archive/assets/dessert_mint_sphere.jpg
+similarity index 100%
+rename from public/assets/dessert_mint_sphere.jpg
+rename to archive/assets/dessert_mint_sphere.jpg
+diff --git a/public/assets/esfera-de- chocolate.jpg b/archive/assets/esfera-de- chocolate.jpg
+similarity index 100%
+rename from public/assets/esfera-de- chocolate.jpg
+rename to archive/assets/esfera-de- chocolate.jpg
+diff --git a/public/assets/franko_private_chef_logo.jpg b/archive/assets/franko_private_chef_logo.jpg
+similarity index 100%
+rename from public/assets/franko_private_chef_logo.jpg
+rename to archive/assets/franko_private_chef_logo.jpg
+diff --git a/public/assets/img_0849.jpg b/archive/assets/img_0849.jpg
+similarity index 100%
+rename from public/assets/img_0849.jpg
+rename to archive/assets/img_0849.jpg
+diff --git a/public/assets/paleta_de_chivo.jpg b/archive/assets/paleta_de_chivo.jpg
+similarity index 100%
+rename from public/assets/paleta_de_chivo.jpg
+rename to archive/assets/paleta_de_chivo.jpg
+diff --git a/public/assets/postre_patrio.jpg b/archive/assets/postre_patrio.jpg
+similarity index 100%
+rename from public/assets/postre_patrio.jpg
+rename to archive/assets/postre_patrio.jpg
+diff --git a/public/assets/private_chef_flatlay.jpg b/archive/assets/private_chef_flatlay.jpg
+similarity index 100%
+rename from public/assets/private_chef_flatlay.jpg
+rename to archive/assets/private_chef_flatlay.jpg
+diff --git a/src/components/HomePage.tsx b/src/components/HomePage.tsx
+index 5a527f5..cbf2484 100644
+--- a/src/components/HomePage.tsx
++++ b/src/components/HomePage.tsx
+@@ -4,7 +4,7 @@ import { useLanguage } from '../lib/i18n';
+ import { DESTINATION_IMAGES } from '../lib/destinationImages';
+ 
+ const WA_HREF =
+-  'https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
++  'https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado.';
+ 
+ const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
+   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+@@ -34,7 +34,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
+   const [menuOpen, setMenuOpen] = React.useState(false);
+   const { lang, setLang, t } = useLanguage();
+ 
+-  const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
++  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
+   const prefix = '';
+   const experiencesPath = '/experiencias';
+   const puntaMitaPath = '/private-chef-punta-mita';
+diff --git a/src/components/LocationLandingPage.tsx b/src/components/LocationLandingPage.tsx
+index 5d09eb2..ae83a03 100644
+--- a/src/components/LocationLandingPage.tsx
++++ b/src/components/LocationLandingPage.tsx
+@@ -18,7 +18,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
+   const loc = t.locations[locationKey];
+   const media = DESTINATION_IMAGES[locationKey];
+   const heroImg = media.heroBeach;
+-  const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(loc.whatsappText)}`;
++  const waHref = `https://wa.me/523221606843?text=${encodeURIComponent(loc.whatsappText)}`;
+ 
+   const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+     e.preventDefault();
+diff --git a/src/components/Navbar.tsx b/src/components/Navbar.tsx
+index 38c6271..2fd1d04 100644
+--- a/src/components/Navbar.tsx
++++ b/src/components/Navbar.tsx
+@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
+           {/* WhatsApp CTA Button */}
+           <a
+             id="navbar-whatsapp-btn"
+-            href="https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
++            href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label={t.nav.whatsappCta}
+@@ -189,7 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({
+             {/* WhatsApp mobile */}
+             <a
+               id="navbar-mobile-whatsapp-btn"
+-              href="https://wa.me/5213221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
++              href="https://wa.me/523221606843?text=Hola%20Chef%20Franko%2C%20quisiera%20informaci%C3%B3n%20para%20una%20experiencia%20de%20chef%20privado."
+               target="_blank"
+               rel="noopener noreferrer"
+               className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-stone-950 font-bold text-xs uppercase tracking-wider transition-colors"
+diff --git a/src/lib/leadFallback.ts b/src/lib/leadFallback.ts
+index a3c6d48..979775d 100644
+--- a/src/lib/leadFallback.ts
++++ b/src/lib/leadFallback.ts
+@@ -9,7 +9,7 @@ export interface LeadDraft {
+ }
+ 
+ // Canonical commercial number documented by the main site and secondary source.
+-export const CHEF_WHATSAPP_NUMBER = '5213221606843';
++export const CHEF_WHATSAPP_NUMBER = '523221606843';
+ export const CHEF_WA_NUMBER = CHEF_WHATSAPP_NUMBER;
+ 
+ export function chefWhatsAppUrl(customMessage?: string): string {
+diff --git a/src/lib/quoteCalculator.ts b/src/lib/quoteCalculator.ts
+index 96ce27d..28bb0ac 100644
+--- a/src/lib/quoteCalculator.ts
++++ b/src/lib/quoteCalculator.ts
+@@ -20,8 +20,8 @@ export interface QuoteCalculation {
+   total: number;
+ }
+ 
+-// Kept identical to the original AI Studio calculator in chef4y-franko.
+-export const QUOTE_BASE_PER_GUEST: Record<QuotePackage, number> = { standard: 120, premium: 180, gold: 260 };
++// Precios base reales de Chef 4 You by Franko (MXN por persona), confirmados por el propietario 2026-11-15.
++export const QUOTE_BASE_PER_GUEST: Record<QuotePackage, number> = { standard: 970, premium: 1150, gold: 1350 };
+ export const QUOTE_LOCATION_FEE: Record<QuoteLocation, number> = { pv: 0, nn: 35, pm: 55 };
+ export const QUOTE_SERVICE_MULTIPLIER: Record<QuoteService, number> = { villa: 1, romantic: 1.1, wedding: 1.35, class: 0.95, yacht: 1.25 };
+ export const QUOTE_IVA_RATE = 0.16;
+diff --git a/test-quote-calculator.ts b/test-quote-calculator.ts
+index fef5109..faa5f3c 100644
+--- a/test-quote-calculator.ts
++++ b/test-quote-calculator.ts
+@@ -2,18 +2,18 @@ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { calculateQuote } from './src/lib/quoteCalculator.ts';
+ 
+-test('AI Studio formula: premium villa in Puerto Vallarta', () => {
++test('Chef 4 You prices: premium villa in Puerto Vallarta', () => {
+   const quote = calculateQuote({ guests: 4, packageType: 'premium', location: 'pv', service: 'villa' });
+-  assert.equal(quote.subtotal, 720);
+-  assert.equal(quote.iva, 115.2);
+-  assert.equal(quote.serviceFee, 129.6);
+-  assert.ok(Math.abs(quote.total - 964.8) < 1e-9);
++  assert.equal(quote.subtotal, 4600);
++  assert.equal(quote.iva, 736);
++  assert.equal(quote.serviceFee, 828);
++  assert.ok(Math.abs(quote.total - 6164) < 1e-9);
+ });
+ 
+-test('AI Studio formula: location fee and service multiplier', () => {
++test('Chef 4 You prices: location fee and service multiplier', () => {
+   const quote = calculateQuote({ guests: 10, packageType: 'standard', location: 'pm', service: 'wedding' });
+-  assert.equal(quote.subtotal, 1675);
+-  assert.equal(quote.total, 2244.5);
++  assert.equal(quote.subtotal, 13150);
++  assert.equal(quote.total, 17621);
+ });
+ 
+ test('AI Studio clamps guests to the original 1..500 range', () => {

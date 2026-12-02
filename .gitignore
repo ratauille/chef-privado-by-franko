@@ -38,3 +38,12 @@ skills-lock.json
 *.njsproj
 *.sln
 *.sw?
+
+# Local downloads and generated Lighthouse reports
+**/go1.27.1.windows-amd64.msi
+lighthouse*.json
+lighthouse*.html
+reports/lighthouse-*.json
+reports/production_live/*.json
+reports/summary.json
+.test-build/

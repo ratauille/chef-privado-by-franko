@@ -39,10 +39,12 @@ export interface LocationPageContent {
 export interface TranslationDictionary {
   nav: {
     experiences: string;
+    menus: string;
     puntaMita: string;
     nuevoNayarit: string;
     chefFranko: string;
     gallery: string;
+    provisions: string;
     requestExperience: string;
     whatsappCta: string;
     whatsappMessage: string;
@@ -63,12 +65,14 @@ export interface TranslationDictionary {
     locationBar: string;
     serviceTag: string;
     priceFrom: string;
+    imageAlt: string;
   };
   home: {
     curatedTitle: string;
     curatedSubtitle: string;
     curatedCopy: string;
     signatureTag: string;
+    experienceImageAlts: string[];
     planCta: string;
     processBadge: string;
     processTitle: string;
@@ -94,6 +98,20 @@ export interface TranslationDictionary {
     bioCta: string;
     testimonialQuote: string;
     testimonialAuthor: string;
+    testimonialOrigin: string;
+    testimonialDate: string;
+    testimonialPhoto: string; // opcional: ruta de foto del huésped, '' = sin foto
+    testimonialReply: string; // respuesta de Franko a la reseña 1 ('' = no mostrar)
+    testimonialQuote2: string;
+    testimonialAuthor2: string;
+    testimonialOrigin2: string;
+    testimonialDate2: string;
+    testimonialPhoto2: string;
+    testimonialQuote3: string;
+    testimonialAuthor3: string;
+    testimonialOrigin3: string;
+    testimonialDate3: string;
+    testimonialPhoto3: string;
     faqBadge: string;
     faqTitle: string;
     faqs: {
@@ -167,9 +185,14 @@ export interface TranslationDictionary {
     closeBtn: string;
     whatsappDirect: string;
     directContactNote: string;
-    calendarBookingBtn: string;
     paypalDepositNote: string;
     minimumNote: string;
+    formErrors: {
+      required: string;
+      emailInvalid: string;
+      datePast: string;
+      guestsRange: string;
+    };
   };
   chat: {
     title: string;
@@ -190,6 +213,7 @@ export interface TranslationDictionary {
   locations: {
     puntaMita: LocationPageContent;
     nuevoNayarit: LocationPageContent;
+    puertoVallarta: LocationPageContent;
   };
 }
 
@@ -197,10 +221,12 @@ export const translations: Record<Language, TranslationDictionary> = {
   en: {
     nav: {
       experiences: 'Experiences',
+      menus: 'Menus',
       puntaMita: 'Punta Mita',
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
       gallery: 'Gallery',
+      provisions: 'Provisions',
       requestExperience: 'Request an Experience',
       whatsappCta: 'WhatsApp · Check Availability',
       whatsappMessage:
@@ -222,7 +248,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Explore the experiences',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Private villas · Tasting menus · Full table service',
-      priceFrom: 'Private experiences from US$500 per event',
+      priceFrom: 'From US$500 per event · Dinner for two US$320',
+      imageAlt: 'Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta',
     },
     home: {
       curatedTitle: 'Private Dining & Tasting Menus in Puerto Vallarta',
@@ -230,6 +257,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       curatedCopy:
         'Every menu begins with a conversation. Fresh local seafood, seasonal Mexican produce, pacing and table service are composed meticulously around the guests at your villa.',
       signatureTag: 'Signature experience',
+      experienceImageAlts: [
+        'Luxury private banquet dish with edible flowers at a private dinner',
+        'Five-course private tasting dinner in Puerto Vallarta',
+        'Private dining experience prepared by Chef Franko with plated lamb and fish',
+      ],
       planCta: 'Plan this experience',
       processBadge: 'Effortless Villa Hospitality',
       processTitle: 'What Is Included in Every Private Chef Experience',
@@ -259,7 +291,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           name: 'Puerto Vallarta Villas',
           tag: 'Conchas Chinas · Zona Romántica · Marina · Mismaloya',
           desc: 'Private tasting menus, romantic dinners for two and group celebrations in hillside and oceanfront villas across Puerto Vallarta.',
-          href: '/experiencias',
+          href: '/private-chef-puerto-vallarta',
           cta: 'Explore Vallarta Dining',
         },
         {
@@ -283,9 +315,40 @@ export const translations: Record<Language, TranslationDictionary> = {
       bioText:
         'Cooking inside a private villa asks for more than refined technique. It asks for discretion, intuition and the ability to make every guest feel genuinely pampered and cared for.',
       bioCta: "Discover Chef Franko's story",
+      // Original en inglés de Eva (Airbnb, sept. 2026), pegado por Franko 1 dic 2026.
+      // El pegado se cortó en "or celebr"; la última cláusula se completó desde
+      // la traducción en español ("o una celebración, ¡te recomiendo mucho al chef
+      // Franco!") → "or celebration, I highly recommend Chef Franco!" — Franko,
+      // corrígeme si sus palabras exactas eran otras. Verbatim el resto, con su
+      // ortografía ("speciality drinks was").
       testimonialQuote:
-        '“It was truly an unforgettable culinary experience. Every single detail made our celebration feel deeply personal and extraordinary.”',
-      testimonialAuthor: 'Eva M. · Private villa celebration in Punta Mita',
+        '“We had the pleasure of having Private Chef Franco prepare a very special dinner for my boyfriend’s 60th birthday, and it was truly an unforgettable experience! From the moment he arrived, Franco made the evening feel personal, special, and effortless. The food and his speciality drinks was absolutely delicious, beautifully presented, and prepared with so much care and attention to detail. If you’re looking for an amazing private dining experience for a special occasion, romantic dinner, or celebration, I highly recommend Chef Franco!”',
+      testimonialAuthor: 'Eva',
+      testimonialOrigin: 'California, USA',
+      testimonialDate: 'September 2026',
+      testimonialPhoto: '',
+      // Respuesta de Franko a Eva (sept. 2026), original en inglés pegado por Franko.
+      testimonialReply:
+        '“Thank you so much, Eva! 🤍 It was an absolute honor to be part of your boyfriend’s 60th birthday celebration. Helping create such a memorable, special evening for both of you was truly a pleasure. Wishing you both all the best, and I hope we can cook together again soon! ✨🥂”',
+      // Original en inglés de Byron (Airbnb, nov. 2026), reconstruido de los dos
+      // fragmentos de tu pegado: "I wish I'd thought to take" + "photos of the
+      // entire evening..." — la reseña de Eva se pegó en medio. Verbatim, con
+      // su ortografía ("left overs").
+      testimonialQuote2:
+        '“Franko is a marvelous chef! The meal was delicious and beautifully plated. I wish I’d thought to take photos of the entire evening. What surprised us was having left overs to savor the following day. This was our first experience with a personal chef and Franko set a standard for those who may follow.”',
+      testimonialAuthor2: 'Byron',
+      testimonialOrigin2: 'New York, USA',
+      testimonialDate2: 'November 2026',
+      testimonialPhoto2: '',
+      // Original en inglés de Aaron (Airbnb, nov. 2026). El pegado cortó la
+      // primera palabra ("I"); se repuso desde la traducción en español
+      // ("Contraté a Franko"). Verbatim, con su ortografía ("desert", "left overs").
+      testimonialQuote3:
+        '“I hired Franko to cook dinner for my wife’s birthday with two other guests, and the meal was incredible. First he created tortilla soup, followed by tacos then short ribs and ended with amazing desert. To top it off, Franko mixed up margaritas for all of us using left overs from the meal. We could not have asked for a better birthday dinner in Puerto Vallarta. Thank you Franko!!”',
+      testimonialAuthor3: 'Aaron',
+      testimonialOrigin3: 'Woodland, California',
+      testimonialDate3: 'November 2026',
+      testimonialPhoto3: '',
       faqBadge: 'Guest & Concierge FAQ',
       faqTitle: 'Frequently Asked Questions About Hiring a Private Chef',
       faqs: [
@@ -307,7 +370,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           q: 'Is there a minimum for a private chef experience?',
-          a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
+          a: 'Yes. Private experiences start at US$500 per event; the only exception is our Romantic Dinner for Two, at US$320 per couple. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
         },
       ],
     },
@@ -331,7 +394,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           title: 'Romantic Evening for Two',
-          desc: 'An intimate 5-course tasting ritual crafted for proposals, anniversaries or unforgettable moments under the Pacific stars.',
+          desc: 'An intimate chef-designed tasting menu for proposals, anniversaries or unforgettable moments under the Pacific stars.',
           cta: 'Plan a Dinner for Two',
         },
         {
@@ -415,9 +478,15 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeBtn: 'Close',
       whatsappDirect: 'Chat with Chef Franko on WhatsApp',
       directContactNote: 'Need immediate confirmation? Contact Chef Franko directly:',
-      calendarBookingBtn: 'Schedule an intro call on Calendar',
       paypalDepositNote: 'Once availability is confirmed, you will receive instructions to coordinate your reservation deposit via bank transfer or direct arrangement.',
-      minimumNote: 'Private experiences start at US$500 per event, including menu design, ingredients, in-villa service and full cleanup. Final pricing depends on guest count, menu and location.',
+      minimumNote: 'Private experiences start at US$500 per event (Romantic Dinner for Two: US$320 per couple), including menu design, ingredients, in-villa service and full cleanup. Final pricing depends on guest count, menu and location.',
+      // New strings (a11y form validation): standard validation copy, no repo source.
+      formErrors: {
+        required: 'This field is required.',
+        emailInvalid: 'Enter a valid email address, e.g. name@example.com.',
+        datePast: 'Choose a date from today onward.',
+        guestsRange: 'Enter between 1 and 100 guests.',
+      },
     },
     chat: {
       title: 'Franko AI',
@@ -499,7 +568,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: 'Is there a minimum for a private chef experience?',
-            a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
+            a: 'Yes. Private experiences start at US$500 per event; the only exception is our Romantic Dinner for Two, at US$320 per couple. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
           },
           {
             q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
@@ -577,7 +646,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: 'Is there a minimum for a private chef experience?',
-            a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
+            a: 'Yes. Private experiences start at US$500 per event; the only exception is our Romantic Dinner for Two, at US$320 per couple. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
           },
           {
             q: 'Do you serve both Nuevo Nayarit and Nuevo Vallarta?',
@@ -595,15 +664,95 @@ export const translations: Record<Language, TranslationDictionary> = {
         finalTitle: 'Plan Your Group or Family Dinner in Nuevo Nayarit',
         finalSub: 'Tell us your date, guest count and residence area to receive a personalized menu proposal.',
       },
+      puertoVallarta: {
+        badge: 'Private Chef Puerto Vallarta · Bahía de Banderas',
+        h1Eyebrow: 'Private Villa Dining, Romantic Dinners & Celebrations',
+        h1Title: 'Private Chef in Puerto Vallarta for Villa Dinners',
+        h1Accent: '',
+        subtitle:
+          'Book Chef Franko Salgado for a private dinner at your villa or vacation rental in Puerto Vallarta. Choose a multi-course tasting menu or a family-style dinner featuring contemporary Mexican cuisine and fresh seafood. Share your date, guest count, and dietary needs to receive a personalized menu.',
+        ctaPrimary: 'Request a Booking',
+        ctaWhatsapp: 'WhatsApp · Puerto Vallarta Availability',
+        whatsappText:
+          'Hello Chef Franko, I would like to inquire about availability and menus for a private chef experience in Puerto Vallarta.',
+        highlightsTitle: 'Private Villa Dinners & Romantic Evenings in Puerto Vallarta',
+        highlightsSubtitle:
+          'From a romantic dinner for two in Zona Romántica to a multi-course tasting menu for friends and family, every dish is prepared fresh in your residence.',
+        highlights: [
+          {
+            title: 'Private Villa & Residence Dinners',
+            desc: 'Relaxed, course-by-course plated dinners prepared in your villa, condo or home kitchen, with ingredient shopping and complete cleanup included.',
+          },
+          {
+            title: 'Romantic Dinners & Intimate Celebrations',
+            desc: 'Five-course tasting menus crafted for anniversaries, birthdays, proposals and special evenings around your private table.',
+          },
+          {
+            title: 'Fresh Pacific Seafood & Contemporary Mexican Cuisine',
+            desc: 'Seasonal regional produce and the fresh catch of the day, prepared with contemporary Mexican culinary technique.',
+          },
+        ],
+        logisticsBadge: 'Full-Service Villa Hospitality',
+        logisticsTitle: 'What Is Included in Every Puerto Vallarta Private Dinner',
+        logisticsIntro:
+          'Each service is planned around your guest count, menu preferences and dining space so you can focus entirely on your evening.',
+        logisticsItems: [
+          {
+            title: 'Ingredient Sourcing & Market Selection',
+            desc: 'All proteins, fresh Pacific seafood, produce and herbs are selected and brought to your residence by our culinary team.',
+          },
+          {
+            title: 'Custom Menus & Dietary Care',
+            desc: 'Menus adapted to food allergies, gluten-free, dairy-free, vegetarian and vegan guests, as well as children.',
+          },
+          {
+            title: 'Plated Table Service & Kitchen Cleanup',
+            desc: 'Thoughtful course pacing at your dining table or terrace, leaving your kitchen spotless at the end of the evening.',
+          },
+        ],
+        areasTitle: 'Neighborhoods & Residences Served Across Puerto Vallarta',
+        areasCopy:
+          'We provide private chef and in-residence dining services across Puerto Vallarta and the Bay of Banderas:',
+        areasList: [
+          'Zona Romántica, Amapas & Conchas Chinas',
+          'Marina Vallarta & Fluvial Vallarta',
+          'Mismaloya & South Shore Villas',
+          'Centro, Versalles & Alta Vista Residences',
+          'Nuevo Nayarit & Punta Mita Villas',
+        ],
+        faqTitle: 'Frequently Asked Questions — Private Chef in Puerto Vallarta',
+        faqs: [
+          {
+            q: 'Can I hire a private chef for dinner at my villa in Puerto Vallarta?',
+            a: 'Yes. Share your date, guest count and dietary needs through the reservation form or WhatsApp (+52 322 160 6843), and Chef Franko will send you a personalized menu. Essential starts at US$95, Signature at US$120 and Chef’s Table at US$145 per person. Romantic Dinner for Two is US$320 per couple and is exempt from the US$500 minimum per service. Every service includes a welcome canapé, and Chef Franko arrives 2 hours before the service to cook in your villa.',
+          },
+          {
+            q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
+            a: 'No. Every experience includes complete ingredient shopping and market sourcing, brought directly to your residence.',
+          },
+          {
+            q: 'What group sizes do you serve for villa dinners and celebrations?',
+            a: 'Our private menus are designed for romantic dinners for 2 guests up to celebrations of 20 guests, with custom proposals available upon request.',
+          },
+          {
+            q: 'Can you adapt the tasting menu for food allergies or vegetarian guests?',
+            a: 'Yes. We tailor courses to accommodate food allergies, gluten-free, dairy-free, vegetarian and vegan preferences.',
+          },
+        ],
+        finalTitle: 'Plan Your Private Dinner in Puerto Vallarta',
+        finalSub: 'Share your date, guest count and residence location to receive a custom menu proposal from Chef Franko Salgado.',
+      },
     },
   },
   es: {
     nav: {
       experiences: 'Experiencias',
+      menus: 'Menús',
       puntaMita: 'Punta Mita',
       nuevoNayarit: 'Nuevo Nayarit',
       chefFranko: 'Chef Franko',
       gallery: 'Galería',
+      provisions: 'Provisiones',
       requestExperience: 'Cotizar Experiencia',
       whatsappCta: 'WhatsApp · Consultar disponibilidad',
       whatsappMessage:
@@ -625,7 +774,9 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Ver experiencias',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Villas privadas · Menús degustación · Servicio completo',
-      priceFrom: 'Experiencias privadas desde US$500 por evento',
+      priceFrom: 'Desde US$500 por evento · Cena para dos US$320',
+      // TODO(a11y-es): traducción nueva del alt del hero, sin fuente en el repo — revisar con Franko.
+      imageAlt: 'El chef Franko Salgado y su equipo culinario preparando una experiencia gastronómica privada en Puerto Vallarta',
     },
     home: {
       curatedTitle: 'Cenas Privadas y Menús Degustación en Puerto Vallarta',
@@ -633,6 +784,12 @@ export const translations: Record<Language, TranslationDictionary> = {
       curatedCopy:
         'Cada menú comienza con una conversación. Los ingredientes frescos del Pacífico, el ritmo del servicio y el montaje en mesa se diseñan minuciosamente para tus invitados.',
       signatureTag: 'Experiencia insignia',
+      // TODO(a11y-es): traducciones nuevas de los alts de experiencias, sin fuente en el repo — revisar con Franko.
+      experienceImageAlts: [
+        'Plato de banquete privado de lujo con flores comestibles en una cena privada',
+        'Cena degustación privada de cinco tiempos en Puerto Vallarta',
+        'Experiencia gastronómica privada preparada por el Chef Franko con cordero y pescado emplatados',
+      ],
       planCta: 'Planear esta experiencia',
       processBadge: 'Hospitalidad Integral en tu Villa',
       processTitle: 'Qué Incluye Cada Experiencia de Chef Privado',
@@ -662,7 +819,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           name: 'Puerto Vallarta',
           tag: 'Conchas Chinas · Zona Romántica · Marina · Mismaloya',
           desc: 'Cenas privadas, menús degustación de autor y veladas románticas en villas y residencias de Puerto Vallarta.',
-          href: '/experiencias',
+          href: '/private-chef-puerto-vallarta',
           cta: 'Ver Experiencias en Vallarta',
         },
         {
@@ -686,9 +843,36 @@ export const translations: Record<Language, TranslationDictionary> = {
       bioText:
         'Cocinar en una villa privada exige más que técnica depurada. Requiere discreción absoluta, intuición y la calidez para hacer sentir a cada comensal profundamente atendido.',
       bioCta: 'Conoce la historia del Chef Franko',
+      // Reseña real de Eva (Airbnb, sept. 2026): texto completo en español
+      // (traducción de Airbnb de su original en inglés). En la versión en
+      // inglés se mantiene su primera frase original verificada.
       testimonialQuote:
-        '“Fue una experiencia gastronómica inolvidable. Cada tiempo y detalle hicieron que nuestra celebración fuera completamente personal y memorable.”',
-      testimonialAuthor: 'Eva M. · Cena privada en villa en Punta Mita',
+        '“Tuvimos el placer de que el chef privado Franco preparara una cena muy especial para el cumpleaños número 60 de mi novio, ¡y fue una experiencia realmente inolvidable! Desde el momento en que llegó, Franco hizo que la velada fuera personal, especial y natural. La comida y sus bebidas especiales estaban absolutamente deliciosas, muy bien presentadas y preparadas con mucho cuidado y atención al detalle. Si buscas una experiencia gastronómica privada increíble para una ocasión especial, una cena romántica o una celebración, ¡te recomiendo mucho al chef Franco!”',
+      testimonialAuthor: 'Eva',
+      testimonialOrigin: 'California, EE. UU.',
+      testimonialDate: 'septiembre de 2026',
+      testimonialPhoto: '',
+      // Respuesta de Franko a Eva (sept. 2026), texto en español de Airbnb.
+      testimonialReply:
+        '“¡Muchas gracias, Eva! 🤍 Fue un verdadero honor formar parte de la celebración del cumpleaños número 60 de tu novio. Fue un verdadero placer ayudar a crear una velada tan memorable y especial para ambos. Les deseo a ambos todo lo mejor y espero que podamos cocinar juntos de nuevo pronto. ✨🥂”',
+      // Reseña real de Byron (Airbnb, nov. 2026): texto COMPLETO en español
+      // (traducción de Airbnb de su original en inglés — él la escribió en
+      // inglés; la versión anterior solo tenía la parte visible).
+      testimonialQuote2:
+        '“¡Franko es un chef maravilloso! La comida estaba deliciosa y muy bien emplatada. Ojalá se me hubiera ocurrido tomar fotos de toda la velada. Lo que nos sorprendió fue que sobró comida para saborearla al día siguiente. Esta fue nuestra primera experiencia con un chef personal y Franko estableció un estándar para los que vengan después.”',
+      testimonialAuthor2: 'Byron',
+      testimonialOrigin2: 'Nueva York, EE. UU.',
+      testimonialDate2: 'noviembre de 2026',
+      testimonialPhoto2: '',
+      // Reseña real de Aaron (Airbnb, nov. 2026, 5 estrellas; cena del 10 nov 2026,
+      // cumpleaños 45 de su esposa, 4 personas; menú confirmado: sopa de tortilla,
+      // tacos, costillas, postre, margaritas).
+      testimonialQuote3:
+        '“Contraté a Franko para que preparara la cena del cumpleaños de mi esposa con otros dos invitados, y la comida estuvo increíble. Primero preparó sopa de tortilla, luego tacos, después costillas y terminó con un postre increíble. Y, como cereza del pastel, Franko preparó margaritas para todos nosotros con las sobras de la comida. No podríamos haber pedido una mejor cena de cumpleaños en Puerto Vallarta. ¡¡Gracias, Franko!!”',
+      testimonialAuthor3: 'Aaron',
+      testimonialOrigin3: 'Woodland, California',
+      testimonialDate3: 'noviembre de 2026',
+      testimonialPhoto3: '',
       faqBadge: 'Preguntas Frecuentes',
       faqTitle: 'Preguntas Frecuentes sobre Contratar un Chef Privado',
       faqs: [
@@ -710,7 +894,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           q: '¿Hay un mínimo para contratar al chef privado?',
-          a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
+          a: 'Sí. Las experiencias privadas parten desde US$500 por evento; la única excepción es la Cena Romántica para Dos, de US$320 por pareja. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
         },
       ],
     },
@@ -720,7 +904,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       title2: 'la forma en que deseas reunirte.',
       sectionHeading: 'Formatos de Cenas Privadas y Menús Degustación a Domicilio',
       subtitle:
-        'Desde una cena romántica de 5 tiempos hasta banquetes familiares en villa privada, cada experiencia se diseña en torno a tus invitados, la residencia y la ocasión.',
+        'Desde una cena romántica íntima hasta banquetes familiares en villa privada, cada experiencia se diseña en torno a tus invitados, la residencia y la ocasión.',
       items: [
         {
           title: 'Cena Privada en Villa',
@@ -734,7 +918,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         },
         {
           title: 'Velada Romántica para Dos',
-          desc: 'Un ritual culinario íntimo de 5 tiempos con maridaje, ideal para propuestas de matrimonio, aniversarios y momentos especiales.',
+          desc: 'Un menú degustación íntimo con maridaje, ideal para propuestas de matrimonio, aniversarios y momentos especiales.',
           cta: 'Planear Cena Romántica',
         },
         {
@@ -818,9 +1002,15 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeBtn: 'Cerrar',
       whatsappDirect: 'Contactar al Chef Franko por WhatsApp',
       directContactNote: '¿Deseas atención inmediata? Escríbenos directamente:',
-      calendarBookingBtn: 'Agendar llamada exploratoria en Calendario',
       paypalDepositNote: 'Una vez confirmada la disponibilidad, recibirás las instrucciones para coordinar tu anticipo mediante transferencia bancaria directa o acuerdo previo.',
-      minimumNote: 'Las experiencias privadas parten desde US$500 por evento e incluyen diseño de menú, ingredientes, servicio en tu villa y limpieza completa. El precio final depende del número de invitados, el menú y la ubicación.',
+      minimumNote: 'Las experiencias privadas parten desde US$500 por evento (Cena Romántica para Dos: US$320 por pareja) e incluyen diseño de menú, ingredientes, servicio en tu villa y limpieza completa. El precio final depende del número de invitados, el menú y la ubicación.',
+      // New strings (a11y form validation): standard validation copy, no repo source.
+      formErrors: {
+        required: 'Este campo es obligatorio.',
+        emailInvalid: 'Escribe un correo válido, por ejemplo nombre@correo.com.',
+        datePast: 'Elige una fecha a partir de hoy.',
+        guestsRange: 'Escribe entre 1 y 100 comensales.',
+      },
     },
     chat: {
       title: 'Franko AI',
@@ -863,7 +1053,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           },
           {
             title: 'Celebraciones Íntimas y Veladas para Dos',
-            desc: 'Menús degustación de 5 tiempos diseñados para aniversarios, cumpleaños, pedidas de mano y reuniones especiales.',
+            desc: 'Menús degustación diseñados para aniversarios, cumpleaños, pedidas de mano y reuniones especiales.',
           },
           {
             title: 'Cocina Mexicana Contemporánea y Pesca del Pacífico',
@@ -902,7 +1092,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: '¿Hay un mínimo para contratar al chef privado?',
-            a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
+            a: 'Sí. Las experiencias privadas parten desde US$500 por evento; la única excepción es la Cena Romántica para Dos, de US$320 por pareja. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
           },
           {
             q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',
@@ -941,7 +1131,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           },
           {
             title: 'Reuniones de Grupo y Cenas en Vacaciones',
-            desc: 'Propuestas para noches de vacaciones, cumpleaños y reencuentros: desde menús relajados del chef hasta degustaciones de 5 tiempos.',
+            desc: 'Propuestas para noches de vacaciones, cumpleaños y reencuentros: desde menús relajados del chef hasta menús degustación.',
           },
           {
             title: 'Mariscos del Pacífico y Sabores de México',
@@ -980,7 +1170,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqs: [
           {
             q: '¿Hay un mínimo para contratar al chef privado?',
-            a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
+            a: 'Sí. Las experiencias privadas parten desde US$500 por evento; la única excepción es la Cena Romántica para Dos, de US$320 por pareja. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
           },
           {
             q: '¿Atienden tanto Nuevo Nayarit como Nuevo Vallarta?',
@@ -997,6 +1187,84 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         finalTitle: 'Planea tu Cena Familiar o Grupal en Nuevo Nayarit',
         finalSub: 'Indícanos tu fecha, número de personas y zona residencial para enviarte una propuesta a medida.',
+      },
+      puertoVallarta: {
+        badge: 'Chef Privado en Puerto Vallarta · Bahía de Banderas',
+        h1Eyebrow: 'Cenas Privadas en Villa, Veladas Románticas y Celebraciones',
+        h1Title: 'Chef Privado en Puerto Vallarta para Cenas en Villa',
+        h1Accent: '',
+        subtitle:
+          'Reserva al Chef Franko Salgado para una cena privada en tu villa o casa vacacional en Puerto Vallarta. Elige un menú degustación de varios tiempos o una cena familiar con cocina mexicana contemporánea y mariscos frescos. Comparte tu fecha, número de invitados y necesidades alimentarias para recibir un menú personalizado.',
+        ctaPrimary: 'Solicitar reserva',
+        ctaWhatsapp: 'WhatsApp · Disponibilidad Puerto Vallarta',
+        whatsappText:
+          'Hola Chef Franko, me gustaría consultar disponibilidad y menús para una experiencia de chef privado en Puerto Vallarta.',
+        highlightsTitle: 'Cenas Privadas en Villa y Veladas Románticas en Puerto Vallarta',
+        highlightsSubtitle:
+          'Desde una cena romántica para dos en la Zona Romántica hasta un menú degustación de varios tiempos para amigos y familia, cada platillo se prepara fresco en tu residencia.',
+        highlights: [
+          {
+            title: 'Cenas Privadas en Villa y Residencia',
+            desc: 'Veladas relajadas servidas tiempo por tiempo en la cocina de tu villa, departamento o casa, con compra de insumos y limpieza completa incluidas.',
+          },
+          {
+            title: 'Cenas Románticas y Celebraciones Íntimas',
+            desc: 'Menús degustación diseñados para aniversarios, cumpleaños, pedidas de mano y veladas especiales alrededor de tu mesa privada.',
+          },
+          {
+            title: 'Mariscos Frescos del Pacífico y Cocina Mexicana Contemporánea',
+            desc: 'Productos regionales de temporada y la pesca fresca del día, preparados con técnica de cocina mexicana contemporánea.',
+          },
+        ],
+        logisticsBadge: 'Hospitalidad Integral en tu Villa',
+        logisticsTitle: 'Qué Incluye Nuestro Servicio en Puerto Vallarta',
+        logisticsIntro:
+          'Cada servicio se planea alrededor de tus invitados, preferencias de menú y espacio para que disfrutes tu velada sin preocupaciones.',
+        logisticsItems: [
+          {
+            title: 'Compra y Selección de Ingredientes',
+            desc: 'Seleccionamos y llevamos todos los insumos frescos, proteínas, mariscos y guarniciones directamente a tu residencia.',
+          },
+          {
+            title: 'Menús Personalizados y Atención a Alergias',
+            desc: 'Adaptamos los tiempos para alergias alimentarias, opciones sin gluten, sin lácteos, vegetarianas, veganas y menús para niños.',
+          },
+          {
+            title: 'Servicio en Mesa y Limpieza Total',
+            desc: 'Presentación cuidada en cada tiempo y entrega de la cocina completamente limpia al finalizar la velada.',
+          },
+        ],
+        areasTitle: 'Colonias y Residencias que Atendemos en Puerto Vallarta',
+        areasCopy:
+          'Brindamos servicio de chef privado a domicilio en Puerto Vallarta y la Bahía de Banderas:',
+        areasList: [
+          'Zona Romántica, Amapas y Conchas Chinas',
+          'Marina Vallarta y Fluvial Vallarta',
+          'Mismaloya y Villas del Sur',
+          'Centro, Versalles y Residencias de Alta Vista',
+          'Villas de Nuevo Nayarit y Punta Mita',
+        ],
+        faqTitle: 'Preguntas Frecuentes — Chef Privado en Puerto Vallarta',
+        faqs: [
+          {
+            q: '¿Puedo contratar un chef privado para cenar en mi villa en Puerto Vallarta?',
+            a: 'Sí. Comparte tu fecha, número de invitados y necesidades alimentarias por el formulario de reserva o por WhatsApp (+52 322 160 6843), y el Chef Franko te enviará un menú personalizado. Essential comienza en US$95, Signature en US$120 y Chef’s Table en US$145 por persona. La Cena Romántica para Dos cuesta US$320 por pareja y está exenta del mínimo de US$500 por servicio. Cada servicio incluye un canapé de bienvenida, y el Chef Franko llega 2 horas antes del servicio para cocinar en tu villa.',
+          },
+          {
+            q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',
+            a: 'No. Nuestro servicio incluye el 100% de las compras de ingredientes frescos, proteínas y mariscos llevados directamente a tu residencia.',
+          },
+          {
+            q: '¿Para cuántas personas cocinan en cenas en villa y celebraciones?',
+            a: 'Nuestros menús privados están diseñados para cenas románticas desde 2 personas hasta celebraciones de 20 personas, con propuestas personalizadas según tu grupo.',
+          },
+          {
+            q: '¿Pueden adaptar el menú a alergias o dietas vegetarianas y sin gluten?',
+            a: 'Sí. Diseñamos y adaptamos los tiempos para alergias alimentarias, comensales sin gluten, sin lácteos, vegetarianos o veganos.',
+          },
+        ],
+        finalTitle: 'Planea tu Cena Privada en Puerto Vallarta',
+        finalSub: 'Compártenos tu fecha, número de comensales y ubicación en Puerto Vallarta para recibir una propuesta personalizada.',
       },
     },
   },

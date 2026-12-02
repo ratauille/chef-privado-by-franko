@@ -3,6 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { HomePage } from './components/HomePage';
 import { LanguageProvider, useLanguage } from './lib/i18n';
 import { pageMetadata, siteUrl } from './lib/pageMetadata';
+import { servicePages } from './lib/servicePages';
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string) {
   if (typeof document === 'undefined') return;
@@ -19,6 +20,7 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string) {
 const Navbar = lazy(() => import('./components/Navbar').then(m => ({ default: m.Navbar })));
 const MenuPage = lazy(() => import('./components/MenuPage').then(m => ({ default: m.MenuPage })));
 const LocationLandingPage = lazy(() => import('./components/LocationLandingPage').then(m => ({ default: m.LocationLandingPage })));
+const ServiceLandingPage = lazy(() => import('./components/ServiceLandingPage').then(m => ({ default: m.ServiceLandingPage })));
 const Experiences = lazy(() => import('./components/Experiences').then(m => ({ default: m.Experiences })));
 const ChefBio = lazy(() => import('./components/ChefBio').then(m => ({ default: m.ChefBio })));
 const Footer = lazy(() => import('./components/Footer').then(m => ({ default: m.Footer })));
@@ -42,18 +44,24 @@ const normalizePathname = (path: string) => {
   return normalized || '/';
 };
 
-const SPANISH_ROUTE_ALIASES: Record<string, string> = {
-  '/es': '/',
-  '/es/chef-privado-punta-mita': '/private-chef-punta-mita',
-  '/es/chef-privado-nuevo-nayarit': '/private-chef-nuevo-nayarit',
-};
-
 const isSpanishPath = (path: string) => path === '/es' || path.startsWith('/es/');
 
-/** Maps Spanish URLs (/es, /es/menu, /es/chef-privado-punta-mita...) to the page they render. */
-const resolveRoute = (path: string) => {
-  if (!isSpanishPath(path)) return path;
-  return SPANISH_ROUTE_ALIASES[path] ?? path.slice(3);
+// Spanish URL aliases: /es/* renders the same page as its English counterpart.
+// The two location slugs differ between languages, so map them explicitly.
+const ES_ROUTE_ALIASES: Record<string, string> = {
+  '/es/chef-privado-punta-mita': '/private-chef-punta-mita',
+  '/es/chef-privado-nuevo-nayarit': '/private-chef-nuevo-nayarit',
+  '/es/chef-privado-puerto-vallarta': '/private-chef-puerto-vallarta',
+  '/es/cena-privada-en-villa': '/private-villa-dinner',
+  '/es/cena-romantica-puerto-vallarta': '/romantic-dinner-puerto-vallarta',
+  '/es/clases-de-cocina-puerto-vallarta': '/cooking-classes-puerto-vallarta',
+};
+
+const resolveRoutePath = (path: string) => {
+  if (ES_ROUTE_ALIASES[path]) return ES_ROUTE_ALIASES[path];
+  if (path === '/es') return '/';
+  if (path.startsWith('/es/')) return path.slice(3);
+  return path;
 };
 
 const FloatingFrankoAIButton: React.FC<{ onClick: () => void; hidden?: boolean }> = ({ onClick, hidden }) => {
@@ -87,7 +95,9 @@ function AppContent({ initialPath }: AppProps) {
   const [pathname, setPathname] = useState(
     normalizePathname(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
-  const route = resolveRoute(pathname);
+  // Keep the raw pathname for metadata/canonical URLs while rendering its English route alias.
+  const routePath = resolveRoutePath(pathname);
+  const route = routePath;
 
   useEffect(() => {
     const handlePopState = () => setPathname(normalizePathname(window.location.pathname));
@@ -116,6 +126,7 @@ function AppContent({ initialPath }: AppProps) {
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('name', 'twitter:title', page.title);
     setMeta('name', 'twitter:description', page.description);
+    setMeta('property', 'og:image:alt', page.ogImageAlt ?? 'Private luxury dining and catering in Puerto Vallarta and Punta Mita');
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -173,13 +184,13 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 2: /galeria
-  if (route === '/galeria') {
+  if (routePath === '/galeria') {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -199,13 +210,13 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 3: /experiencias
-  if (route === '/experiencias') {
+  if (routePath === '/experiencias') {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -225,13 +236,13 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 4: /chef-franko
-  if (route === '/chef-franko') {
+  if (routePath === '/chef-franko') {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -251,13 +262,13 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 5: /menu
-  if (route === '/menu') {
+  if (routePath === '/menu') {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -277,13 +288,13 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 6: /reservar
-  if (route === '/reservar') {
+  if (routePath === '/reservar') {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -321,7 +332,7 @@ function AppContent({ initialPath }: AppProps) {
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -340,15 +351,20 @@ function AppContent({ initialPath }: AppProps) {
     );
   }
 
-  // Routes: /private-chef-punta-mita & /private-chef-nuevo-nayarit
-  if (route === '/private-chef-punta-mita' || route === '/private-chef-nuevo-nayarit') {
-    const locationKey = route === '/private-chef-punta-mita' ? 'puntaMita' : 'nuevoNayarit';
+  // Routes: /private-chef-punta-mita, /private-chef-nuevo-nayarit & /private-chef-puerto-vallarta
+  if (routePath === '/private-chef-punta-mita' || routePath === '/private-chef-nuevo-nayarit' || routePath === '/private-chef-puerto-vallarta') {
+    const locationKey =
+      routePath === '/private-chef-punta-mita'
+        ? 'puntaMita'
+        : routePath === '/private-chef-nuevo-nayarit'
+        ? 'nuevoNayarit'
+        : 'puertoVallarta';
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}
@@ -371,14 +387,41 @@ function AppContent({ initialPath }: AppProps) {
     );
   }
 
-  // Route 7: 404 / Página no disponible
-  if (route !== '/') {
+  // Routes: /private-villa-dinner, /romantic-dinner-puerto-vallarta & /cooking-classes-puerto-vallarta
+  const servicePage = servicePages.find(page => page.route === routePath);
+  if (servicePage) {
     return (
       <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
         {skipLink}
         <Suspense fallback={null}>
           <Navbar
-            currentPath={pathname}
+            currentPath={routePath}
+            onNavigate={navigateTo}
+            onOpenQuote={() => setQuoteOpen(true)}
+            onOpenAI={() => setAiChatOpen(true)}
+          />
+        </Suspense>
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <Suspense fallback={<LoadingSpinner />}>
+            <ServiceLandingPage page={servicePage} onNavigate={navigateTo} />
+          </Suspense>
+        </main>
+        <Suspense fallback={null}>
+          <Footer onNavigate={navigateTo} />
+        </Suspense>
+        {globalOverlays}
+      </div>
+    );
+  }
+
+  // Route 7: 404 / Página no disponible
+  if (routePath !== '/') {
+    return (
+      <div className="min-h-screen bg-[#0b2a2b] text-[#eef3f1] font-sans selection:bg-[#e2c48f] selection:text-black">
+        {skipLink}
+        <Suspense fallback={null}>
+          <Navbar
+            currentPath={routePath}
             onNavigate={navigateTo}
             onOpenQuote={() => setQuoteOpen(true)}
             onOpenAI={() => setAiChatOpen(true)}

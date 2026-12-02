@@ -2,9 +2,10 @@ import React from 'react';
 import { ArrowRight, Calendar, Camera, CheckCircle2, MapPin, MessageCircle, Sparkles, Utensils } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 import { DESTINATION_IMAGES } from '../lib/destinationImages';
+import { chefWhatsAppUrl } from '../lib/leadFallback';
 
 interface LocationLandingPageProps {
-  locationKey: 'puntaMita' | 'nuevoNayarit';
+  locationKey: 'puntaMita' | 'nuevoNayarit' | 'puertoVallarta';
   onOpenQuote: () => void;
   onNavigate: (path: string) => void;
 }
@@ -18,20 +19,24 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
   const loc = t.locations[locationKey];
   const media = DESTINATION_IMAGES[locationKey];
   const heroImg = media.heroBeach;
-  const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(loc.whatsappText)}`;
+  const waHref = chefWhatsAppUrl(loc.whatsappText);
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
     onNavigate(path);
   };
 
-  const experiencesHref = '/experiencias';
-  const menuHref = '/menu';
-  const bioHref = '/chef-franko';
-  const galleryHref = '/galeria';
-  const reservarHref = '/reservar';
+  const experiencesHref = '/experiencias/';
+  const menuHref = '/menu/';
+  const bioHref = '/chef-franko/';
+  const galleryHref = '/galeria/';
+  const reservarHref = '/reservar/';
   const otherLocationHref =
-    locationKey === 'puntaMita' ? '/private-chef-nuevo-nayarit' : '/private-chef-punta-mita';
+    locationKey === 'puntaMita'
+      ? '/private-chef-nuevo-nayarit/'
+      : locationKey === 'nuevoNayarit'
+      ? '/private-chef-punta-mita/'
+      : '/private-chef-punta-mita/';
 
   return (
     <div className="bg-[#0b2a2b] text-[#eef3f1]">
@@ -104,7 +109,9 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                   <MapPin className="w-4 h-4 text-[#e04f63] shrink-0" />
                   {locationKey === 'puntaMita'
                     ? 'Punta Mita · Litibú · Kupuri · Riviera Nayarit'
-                    : 'Nuevo Nayarit · Nuevo Vallarta · Flamingos · Bucerías'}
+                    : locationKey === 'nuevoNayarit'
+                    ? 'Nuevo Nayarit · Nuevo Vallarta · Flamingos · Bucerías'
+                    : 'Puerto Vallarta · Zona Romántica · Malecón · Bahía de Banderas'}
                 </span>
                 {(heroImg.captionEn || heroImg.captionEs) && (
                   <span className="text-[11px] text-[#a9bfbc]">
@@ -118,22 +125,22 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       </section>
 
       {/* Highlights Section */}
-      <section className="py-20 bg-[#f7f8f5] text-[#102f33] border-b border-[#153f42]/10">
+      <section className="py-20 bg-[#0b2a2b] text-[#eef3f1] border-b border-[#1d4e50]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9b1b30]">
-              {locationKey === 'puntaMita'
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e04f63]">
+              {locationKey === 'nuevoNayarit'
                 ? lang === 'es'
-                  ? 'Cenas en Villa y Celebraciones'
-                  : 'Villa Dinners & Celebrations'
+                  ? 'Comidas Familiares y Grupos'
+                  : 'Family & Group Dining'
                 : lang === 'es'
-                ? 'Comidas Familiares y Grupos'
-                : 'Family & Group Dining'}
+                ? 'Cenas en Villa y Celebraciones'
+                : 'Villa Dinners & Celebrations'}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-[#153f42]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light text-white">
               {loc.highlightsTitle}
             </h2>
-            <p className="text-[#4a6466] text-base sm:text-lg font-light leading-relaxed">
+            <p className="text-[#c9d8d5] text-base sm:text-lg font-light leading-relaxed">
               {loc.highlightsSubtitle}
             </p>
           </div>
@@ -142,20 +149,20 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             {loc.highlights.map(item => (
               <article
                 key={item.title}
-                className="p-7 rounded-3xl bg-white border border-[#153f42]/10 shadow-[0_18px_50px_rgba(21,63,66,0.07)] flex flex-col justify-between space-y-4"
+                className="p-7 rounded-3xl bg-[#0f3537] border border-[#1d4e50] shadow-[0_18px_50px_rgba(0,0,0,0.4)] flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#eef3ef] border border-[#0b6668]/20 flex items-center justify-center text-[#0b6668]">
+                  <div className="w-10 h-10 rounded-xl bg-[#134143] border border-[#2b6163] flex items-center justify-center text-[#ebd6ac]">
                     <Utensils className="w-5 h-5" />
                   </div>
-                  <h3 className="font-serif text-2xl font-light text-[#153f42]">{item.title}</h3>
-                  <p className="text-[#4a6466] text-sm leading-relaxed font-light">{item.desc}</p>
+                  <h3 className="font-serif text-2xl font-light text-white">{item.title}</h3>
+                  <p className="text-[#c9d8d5] text-sm leading-relaxed font-light">{item.desc}</p>
                 </div>
                 <div className="pt-2">
                   <a
                     href={experiencesHref}
                     onClick={e => go(e, experiencesHref)}
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b6668] hover:text-[#9b1b30] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ebd6ac] hover:text-white transition-colors"
                   >
                     <span>{lang === 'es' ? 'Ver formatos de experiencia' : 'Explore experience formats'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -179,13 +186,13 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
                 </span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-light text-white">
-                {locationKey === 'puntaMita'
+                {locationKey === 'nuevoNayarit'
                   ? lang === 'es'
-                    ? 'Emplatado de Autor y Servicio en tu Villa'
-                    : 'Author Plating & In-Villa Table Service'
+                    ? 'Platos de Temporada para Compartir en Familia o Grupo'
+                    : 'Seasonal Courses for Family & Group Gatherings'
                   : lang === 'es'
-                  ? 'Platos de Temporada para Compartir en Familia o Grupo'
-                  : 'Seasonal Courses for Family & Group Gatherings'}
+                  ? 'Emplatado de Autor y Servicio en tu Villa'
+                  : 'Author Plating & In-Villa Table Service'}
               </h2>
             </div>
             <a
@@ -345,7 +352,11 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       <section className="py-20 bg-[#082528] text-center border-t border-white/10">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#cfe8e4]">
-            {locationKey === 'puntaMita' ? 'Punta Mita · Riviera Nayarit' : 'Nuevo Nayarit · Riviera Nayarit'}
+            {locationKey === 'puntaMita'
+              ? 'Punta Mita · Riviera Nayarit'
+              : locationKey === 'nuevoNayarit'
+              ? 'Nuevo Nayarit · Riviera Nayarit'
+              : 'Puerto Vallarta · Jalisco'}
           </p>
           <h2 className="font-serif text-3xl sm:text-5xl font-light text-white">
             {loc.finalTitle}

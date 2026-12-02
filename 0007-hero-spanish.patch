@@ -1,0 +1,135 @@
+From 17f56b9cf537ad6f7e6a7836592b859bb026e996 Mon Sep 17 00:00:00 2001
+From: Coco <coco@chef4youbyfranko.com>
+Date: Fri, 13 Nov 2026 04:15:41 +0000
+Subject: [PATCH 2/3] a11y(0007): Spanish hero on /es/ via translations
+ (HomePage)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Homepage hero was hardcoded in English (h1, both paragraphs, image
+  alt); only the CTAs used t.hero. Wire h1 to t.hero.badge, first
+  paragraph to t.hero.subtitle, italic line to t.hero.titleLine1 +
+  titleLine2, hero image alt to new t.hero.imageAlt.
+- Signature experience image alts move to t.home.experienceImageAlts
+  (EN = existing strings). Coastal-destination images already used
+  altEs/altEn via destinationImages; untouched.
+- NOTE: EN first paragraph changes to the dictionary subtitle
+  ('Bespoke in-villa private dining, ...') — the dictionary copy,
+  not new text. ES strings for imageAlt + experienceImageAlts are new
+  translations without a repo source, marked TODO(a11y-es) in i18n.tsx
+  for Franko to review.
+- components/Hero.tsx is dead code (not imported anywhere) and stays
+  hardcoded English; untouched by this patch.
+---
+ src/components/HomePage.tsx | 14 +++++---------
+ src/lib/i18n.tsx            | 16 ++++++++++++++++
+ 2 files changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/src/components/HomePage.tsx b/src/components/HomePage.tsx
+index 5a527f5..54c187b 100644
+--- a/src/components/HomePage.tsx
++++ b/src/components/HomePage.tsx
+@@ -74,11 +74,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
+   ];
+ 
+   const signatureExperiences = t.experiences.items.slice(0, 3);
+-  const signatureImageAlts = [
+-    'Luxury private banquet dish with edible flowers at a private dinner',
+-    'Five-course private tasting dinner in Puerto Vallarta',
+-    'Private dining experience prepared by Chef Franko with plated lamb and fish',
+-  ];
++  const signatureImageAlts = t.home.experienceImageAlts;
+ 
+   return (
+     <div className="min-h-screen overflow-hidden bg-[#f7f8f5] text-[#102f33] selection:bg-[#0e7778] selection:text-white">
+@@ -277,7 +273,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
+               src="/assets/chef_franko_team.webp"
+               srcSet="/assets/chef_franko_team_mobile.webp 640w, /assets/chef_franko_team.webp 1024w"
+               sizes="100vw"
+-              alt="Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta"
++              alt={t.hero.imageAlt}
+               width={1024}
+               height={722}
+               loading="eager"
+@@ -291,13 +287,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
+ 
+           <div className="relative mx-auto w-full max-w-[1480px] px-6 pb-16 pt-40 sm:pt-44 lg:px-12 lg:pb-24">
+             <h1 className="max-w-4xl font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight text-white">
+-              Private Chef in Puerto Vallarta &amp; Punta Mita
++              {t.hero.badge}
+             </h1>
+             <p className="mt-6 max-w-2xl text-base font-light leading-7 sm:leading-8 text-white/90 sm:text-lg">
+-              Personalized tasting menus and private villa dining with Chef Franko Salgado, serving Puerto Vallarta, Punta Mita and Nuevo Nayarit.
++              {t.hero.subtitle}
+             </p>
+             <p className="mt-3 font-serif text-base italic text-[#cfe8e4] sm:text-lg font-light tracking-wide">
+-              The art of living, served at your table.
++              {`${t.hero.titleLine1} ${t.hero.titleLine2}`}
+             </p>
+             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
+               <button
+diff --git a/src/lib/i18n.tsx b/src/lib/i18n.tsx
+index cca36e7..5edb135 100644
+--- a/src/lib/i18n.tsx
++++ b/src/lib/i18n.tsx
+@@ -62,12 +62,14 @@ export interface TranslationDictionary {
+     ctaSecondary: string;
+     locationBar: string;
+     serviceTag: string;
++    imageAlt: string;
+   };
+   home: {
+     curatedTitle: string;
+     curatedSubtitle: string;
+     curatedCopy: string;
+     signatureTag: string;
++    experienceImageAlts: string[];
+     planCta: string;
+     processBadge: string;
+     processTitle: string;
+@@ -226,6 +228,7 @@ export const translations: Record<Language, TranslationDictionary> = {
+       ctaSecondary: 'Explore the experiences',
+       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
+       serviceTag: 'Private villas · Tasting menus · Full table service',
++      imageAlt: 'Chef Franko Salgado and his culinary team preparing a private dining experience in Puerto Vallarta',
+     },
+     home: {
+       curatedTitle: 'Private Dining & Tasting Menus in Puerto Vallarta',
+@@ -233,6 +236,11 @@ export const translations: Record<Language, TranslationDictionary> = {
+       curatedCopy:
+         'Every menu begins with a conversation. Fresh local seafood, seasonal Mexican produce, pacing and table service are composed meticulously around the guests at your villa.',
+       signatureTag: 'Signature experience',
++      experienceImageAlts: [
++        'Luxury private banquet dish with edible flowers at a private dinner',
++        'Five-course private tasting dinner in Puerto Vallarta',
++        'Private dining experience prepared by Chef Franko with plated lamb and fish',
++      ],
+       planCta: 'Plan this experience',
+       processBadge: 'Effortless Villa Hospitality',
+       processTitle: 'What Is Included in Every Private Chef Experience',
+@@ -622,6 +630,8 @@ export const translations: Record<Language, TranslationDictionary> = {
+       ctaSecondary: 'Ver experiencias',
+       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
+       serviceTag: 'Villas privadas · Menús degustación · Servicio completo',
++      // TODO(a11y-es): traducción nueva del alt del hero, sin fuente en el repo — revisar con Franko.
++      imageAlt: 'El chef Franko Salgado y su equipo culinario preparando una experiencia gastronómica privada en Puerto Vallarta',
+     },
+     home: {
+       curatedTitle: 'Cenas Privadas y Menús Degustación en Puerto Vallarta',
+@@ -629,6 +639,12 @@ export const translations: Record<Language, TranslationDictionary> = {
+       curatedCopy:
+         'Cada menú comienza con una conversación. Los ingredientes frescos del Pacífico, el ritmo del servicio y el montaje en mesa se diseñan minuciosamente para tus invitados.',
+       signatureTag: 'Experiencia insignia',
++      // TODO(a11y-es): traducciones nuevas de los alts de experiencias, sin fuente en el repo — revisar con Franko.
++      experienceImageAlts: [
++        'Plato de banquete privado de lujo con flores comestibles en una cena privada',
++        'Cena degustación privada de cinco tiempos en Puerto Vallarta',
++        'Experiencia gastronómica privada preparada por el Chef Franko con cordero y pescado emplatados',
++      ],
+       planCta: 'Planear esta experiencia',
+       processBadge: 'Hospitalidad Integral en tu Villa',
+       processTitle: 'Qué Incluye Cada Experiencia de Chef Privado',
+-- 
+2.43.0
+

@@ -1,0 +1,400 @@
+From 189d58874d725aed18e621fb4775de48caafe3ef Mon Sep 17 00:00:00 2001
+From: Coco <coco@chef4youbyfranko.com>
+Date: Fri, 13 Nov 2026 05:09:58 +0000
+Subject: [PATCH] a11y(0006-v2): inline form validation with role=alert errors
+ (QuoteModal + ReservationPage)
+
+v2: helper src/lib/formValidation.ts is already committed in 18dbdcb, so this
+patch only wires the two forms to it (no file creation). Base: 18dbdcb.
+
+- noValidate + shared validateQuoteForm(): required fields, email format,
+  date not in the past (replaces native min, which noValidate disables),
+  guests 1-100.
+- Persistent inline errors: <p role=alert> under each invalid field,
+  aria-invalid + aria-describedby; errors only appear on submit or blur,
+  so no field is marked invalid before interaction.
+- Focus moves to the first invalid field on submit.
+- New i18n strings t.forms.formErrors (EN + ES): standard validation
+  copy, no repo source; review with Franko.
+---
+ src/components/QuoteModal.tsx      | 87 +++++++++++++++++++++++++++---
+ src/components/ReservationPage.tsx | 87 +++++++++++++++++++++++++++---
+ src/lib/i18n.tsx                   | 20 +++++++
+ 3 files changed, 182 insertions(+), 12 deletions(-)
+
+diff --git a/src/components/QuoteModal.tsx b/src/components/QuoteModal.tsx
+index d498f1c..bc78de2 100644
+--- a/src/components/QuoteModal.tsx
++++ b/src/components/QuoteModal.tsx
+@@ -5,6 +5,8 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
+ import { leadWhatsAppUrl } from '../lib/leadFallback';
+ import { submitLead, preloadRecaptchaEnterprise } from '../lib/leadApi';
+ import { generateLeadId } from '../lib/leadDispatcher';
++import { validateQuoteForm, QUOTE_FORM_FIELDS } from '../lib/formValidation';
++import type { QuoteFormErrors, QuoteFormField } from '../lib/formValidation';
+ 
+ interface QuoteModalProps {
+   isOpen: boolean;
+@@ -47,6 +49,24 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+   const [success, setSuccess] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+ 
++  // a11y: custom validation state. Errors are only populated on submit or when a
++  // field is blurred, so no field is marked invalid before interaction.
++  const [errors, setErrors] = useState<QuoteFormErrors>({});
++  const [touched, setTouched] = useState<Partial<Record<QuoteFormField, boolean>>>({});
++  const fieldRefs = useRef<Partial<Record<QuoteFormField, HTMLElement | null>>>({});
++
++  const handleBlur = (field: QuoteFormField) => {
++    setTouched(prev => ({ ...prev, [field]: true }));
++    setErrors(prev => {
++      const next = validateQuoteForm(formData);
++      if (next[field] === prev[field]) return prev;
++      const copy = { ...prev };
++      if (next[field]) copy[field] = next[field];
++      else delete copy[field];
++      return copy;
++    });
++  };
++
+   const resetFormWithFreshId = () => {
+     try {
+       setFormData({
+@@ -97,6 +117,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+ 
+   const handleSubmit = async (e: React.FormEvent) => {
+     e.preventDefault();
++    // Custom validation (the form is noValidate): show inline errors and move
++    // focus to the first invalid field instead of submitting.
++    const foundErrors = validateQuoteForm(formData);
++    setErrors(foundErrors);
++    setTouched({ clientName: true, email: true, phone: true, date: true, guests: true });
++    const firstInvalid = QUOTE_FORM_FIELDS.find(field => foundErrors[field]);
++    if (firstInvalid) {
++      fieldRefs.current[firstInvalid]?.focus();
++      return;
++    }
+     if (submittingRef.current || loading) return; // Protección estricta e instantánea contra doble clic
+     submittingRef.current = true;
+     setLoading(true);
+@@ -207,7 +237,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+               </div>
+             </div>
+           ) : (
+-            <form onSubmit={handleSubmit} className="space-y-4">
++            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+               <div>
+                 <label htmlFor="quote-clientName" className="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-1">
+                   {t.forms.nameLabel} *
+@@ -223,9 +253,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+                     placeholder={t.forms.namePlaceholder}
+                     value={formData.clientName}
+                     onChange={e => setFormData({ ...formData, clientName: e.target.value })}
+-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                    onBlur={() => handleBlur('clientName')}
++                    ref={el => { fieldRefs.current.clientName = el; }}
++                    aria-invalid={Boolean(touched.clientName && errors.clientName)}
++                    aria-describedby={errors.clientName ? 'quote-clientName-error' : undefined}
++                    className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.clientName ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                   />
+                 </div>
++                {errors.clientName && (
++                  <p id="quote-clientName-error" role="alert" className="mt-1 text-xs text-red-300">
++                    {t.forms.formErrors[errors.clientName]}
++                  </p>
++                )}
+               </div>
+ 
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+@@ -244,9 +283,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+                       placeholder={t.forms.emailPlaceholder}
+                       value={formData.email}
+                       onChange={e => setFormData({ ...formData, email: e.target.value })}
+-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('email')}
++                      ref={el => { fieldRefs.current.email = el; }}
++                      aria-invalid={Boolean(touched.email && errors.email)}
++                      aria-describedby={errors.email ? 'quote-email-error' : undefined}
++                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.email ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.email && (
++                    <p id="quote-email-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.email]}
++                    </p>
++                  )}
+                 </div>
+ 
+                 <div>
+@@ -264,9 +312,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+                       placeholder={t.forms.phonePlaceholder}
+                       value={formData.phone}
+                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
+-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('phone')}
++                      ref={el => { fieldRefs.current.phone = el; }}
++                      aria-invalid={Boolean(touched.phone && errors.phone)}
++                      aria-describedby={errors.phone ? 'quote-phone-error' : undefined}
++                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.phone ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.phone && (
++                    <p id="quote-phone-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.phone]}
++                    </p>
++                  )}
+                 </div>
+               </div>
+ 
+@@ -286,9 +343,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+                       required
+                       value={formData.date}
+                       onChange={e => setFormData({ ...formData, date: e.target.value })}
+-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('date')}
++                      ref={el => { fieldRefs.current.date = el; }}
++                      aria-invalid={Boolean(touched.date && errors.date)}
++                      aria-describedby={errors.date ? 'quote-date-error' : undefined}
++                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.date ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.date && (
++                    <p id="quote-date-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.date]}
++                    </p>
++                  )}
+                 </div>
+ 
+                 <div>
+@@ -307,9 +373,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
+                       required
+                       value={formData.guests}
+                       onChange={e => setFormData({ ...formData, guests: parseInt(e.target.value, 10) || 1 })}
+-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('guests')}
++                      ref={el => { fieldRefs.current.guests = el; }}
++                      aria-invalid={Boolean(touched.guests && errors.guests)}
++                      aria-describedby={errors.guests ? 'quote-guests-error' : undefined}
++                      className={`w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1c1b18] border ${errors.guests ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.guests && (
++                    <p id="quote-guests-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.guests]}
++                    </p>
++                  )}
+                 </div>
+               </div>
+ 
+diff --git a/src/components/ReservationPage.tsx b/src/components/ReservationPage.tsx
+index 38b1e7f..b4f5304 100644
+--- a/src/components/ReservationPage.tsx
++++ b/src/components/ReservationPage.tsx
+@@ -4,6 +4,8 @@ import { useLanguage } from '../lib/i18n';
+ import { leadWhatsAppUrl } from '../lib/leadFallback';
+ import { submitLead, preloadRecaptchaEnterprise } from '../lib/leadApi';
+ import { generateLeadId } from '../lib/leadDispatcher';
++import { validateQuoteForm, QUOTE_FORM_FIELDS } from '../lib/formValidation';
++import type { QuoteFormErrors, QuoteFormField } from '../lib/formValidation';
+ 
+ const DRAFT_KEY = 'chef4you_reservation_draft_v1';
+ const SMS_REMINDER_BOOKING_URL =
+@@ -46,6 +48,24 @@ export const ReservationPage: React.FC = () => {
+   const [success, setSuccess] = useState(false);
+   const [error, setError] = useState<string | null>(null);
+ 
++  // a11y: custom validation state. Errors are only populated on submit or when a
++  // field is blurred, so no field is marked invalid before interaction.
++  const [errors, setErrors] = useState<QuoteFormErrors>({});
++  const [touched, setTouched] = useState<Partial<Record<QuoteFormField, boolean>>>({});
++  const fieldRefs = useRef<Partial<Record<QuoteFormField, HTMLElement | null>>>({});
++
++  const handleBlur = (field: QuoteFormField) => {
++    setTouched(prev => ({ ...prev, [field]: true }));
++    setErrors(prev => {
++      const next = validateQuoteForm(formData);
++      if (next[field] === prev[field]) return prev;
++      const copy = { ...prev };
++      if (next[field]) copy[field] = next[field];
++      else delete copy[field];
++      return copy;
++    });
++  };
++
+   useEffect(() => {
+     preloadRecaptchaEnterprise();
+   }, []);
+@@ -79,6 +99,16 @@ export const ReservationPage: React.FC = () => {
+ 
+   const handleSubmit = async (e: React.FormEvent) => {
+     e.preventDefault();
++    // Custom validation (the form is noValidate): show inline errors and move
++    // focus to the first invalid field instead of submitting.
++    const foundErrors = validateQuoteForm(formData);
++    setErrors(foundErrors);
++    setTouched({ clientName: true, email: true, phone: true, date: true, guests: true });
++    const firstInvalid = QUOTE_FORM_FIELDS.find(field => foundErrors[field]);
++    if (firstInvalid) {
++      fieldRefs.current[firstInvalid]?.focus();
++      return;
++    }
+     if (submittingRef.current || loading) return; // Protección estricta contra doble clic
+     submittingRef.current = true;
+     setLoading(true);
+@@ -230,7 +260,7 @@ export const ReservationPage: React.FC = () => {
+               </div>
+             </div>
+           ) : (
+-            <form onSubmit={handleSubmit} className="space-y-6">
++            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+               <h2 className="sr-only">
+                 {lang === 'es' ? 'Formulario de Solicitud de Reserva' : 'Reservation Request Form'}
+               </h2>
+@@ -250,9 +280,18 @@ export const ReservationPage: React.FC = () => {
+                       placeholder={t.forms.namePlaceholder}
+                       value={formData.clientName}
+                       onChange={e => handleChange('clientName', e.target.value)}
+-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('clientName')}
++                      ref={el => { fieldRefs.current.clientName = el; }}
++                      aria-invalid={Boolean(touched.clientName && errors.clientName)}
++                      aria-describedby={errors.clientName ? 'res-clientName-error' : undefined}
++                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.clientName ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.clientName && (
++                    <p id="res-clientName-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.clientName]}
++                    </p>
++                  )}
+                 </div>
+ 
+                 <div>
+@@ -270,9 +309,18 @@ export const ReservationPage: React.FC = () => {
+                       placeholder={t.forms.emailPlaceholder}
+                       value={formData.email}
+                       onChange={e => handleChange('email', e.target.value)}
+-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('email')}
++                      ref={el => { fieldRefs.current.email = el; }}
++                      aria-invalid={Boolean(touched.email && errors.email)}
++                      aria-describedby={errors.email ? 'res-email-error' : undefined}
++                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.email ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.email && (
++                    <p id="res-email-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.email]}
++                    </p>
++                  )}
+                 </div>
+               </div>
+ 
+@@ -292,9 +340,18 @@ export const ReservationPage: React.FC = () => {
+                       placeholder={t.forms.phonePlaceholder}
+                       value={formData.phone}
+                       onChange={e => handleChange('phone', e.target.value)}
+-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('phone')}
++                      ref={el => { fieldRefs.current.phone = el; }}
++                      aria-invalid={Boolean(touched.phone && errors.phone)}
++                      aria-describedby={errors.phone ? 'res-phone-error' : undefined}
++                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.phone ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white placeholder-stone-400 text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.phone && (
++                    <p id="res-phone-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.phone]}
++                    </p>
++                  )}
+                 </div>
+ 
+                 <div>
+@@ -312,9 +369,18 @@ export const ReservationPage: React.FC = () => {
+                       required
+                       value={formData.date}
+                       onChange={e => handleChange('date', e.target.value)}
+-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('date')}
++                      ref={el => { fieldRefs.current.date = el; }}
++                      aria-invalid={Boolean(touched.date && errors.date)}
++                      aria-describedby={errors.date ? 'res-date-error' : undefined}
++                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.date ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.date && (
++                    <p id="res-date-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.date]}
++                    </p>
++                  )}
+                 </div>
+ 
+                 <div>
+@@ -333,9 +399,18 @@ export const ReservationPage: React.FC = () => {
+                       required
+                       value={formData.guests}
+                       onChange={e => handleChange('guests', parseInt(e.target.value, 10) || 1)}
+-                      className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border border-stone-700 focus:border-[#c5a059] text-white text-sm outline-none transition-colors"
++                      onBlur={() => handleBlur('guests')}
++                      ref={el => { fieldRefs.current.guests = el; }}
++                      aria-invalid={Boolean(touched.guests && errors.guests)}
++                      aria-describedby={errors.guests ? 'res-guests-error' : undefined}
++                      className={`w-full pl-11 pr-4 py-3 rounded-xl bg-[#1c1b18] border ${errors.guests ? 'border-red-500' : 'border-stone-700'} focus:border-[#c5a059] text-white text-sm outline-none transition-colors`}
+                     />
+                   </div>
++                  {errors.guests && (
++                    <p id="res-guests-error" role="alert" className="mt-1 text-xs text-red-300">
++                      {t.forms.formErrors[errors.guests]}
++                    </p>
++                  )}
+                 </div>
+               </div>
+ 
+diff --git a/src/lib/i18n.tsx b/src/lib/i18n.tsx
+index 2d7e93e..cca36e7 100644
+--- a/src/lib/i18n.tsx
++++ b/src/lib/i18n.tsx
+@@ -168,6 +168,12 @@ export interface TranslationDictionary {
+     directContactNote: string;
+     calendarBookingBtn: string;
+     paypalDepositNote: string;
++    formErrors: {
++      required: string;
++      emailInvalid: string;
++      datePast: string;
++      guestsRange: string;
++    };
+   };
+   chat: {
+     title: string;
+@@ -410,6 +416,13 @@ export const translations: Record<Language, TranslationDictionary> = {
+       directContactNote: 'Need immediate confirmation? Contact Chef Franko directly:',
+       calendarBookingBtn: 'Schedule an intro call on Calendar',
+       paypalDepositNote: 'Once availability is confirmed, you will receive instructions to coordinate your reservation deposit via bank transfer or direct arrangement.',
++      // New strings (a11y form validation): standard validation copy, no repo source.
++      formErrors: {
++        required: 'This field is required.',
++        emailInvalid: 'Enter a valid email address, e.g. name@example.com.',
++        datePast: 'Choose a date from today onward.',
++        guestsRange: 'Enter between 1 and 100 guests.',
++      },
+     },
+     chat: {
+       title: 'Franko AI',
+@@ -799,6 +812,13 @@ export const translations: Record<Language, TranslationDictionary> = {
+       directContactNote: '¿Deseas atención inmediata? Escríbenos directamente:',
+       calendarBookingBtn: 'Agendar llamada exploratoria en Calendario',
+       paypalDepositNote: 'Una vez confirmada la disponibilidad, recibirás las instrucciones para coordinar tu anticipo mediante transferencia bancaria directa o acuerdo previo.',
++      // New strings (a11y form validation): standard validation copy, no repo source.
++      formErrors: {
++        required: 'Este campo es obligatorio.',
++        emailInvalid: 'Escribe un correo válido, por ejemplo nombre@correo.com.',
++        datePast: 'Elige una fecha a partir de hoy.',
++        guestsRange: 'Escribe entre 1 y 100 comensales.',
++      },
+     },
+     chat: {
+       title: 'Franko AI',
+-- 
+2.43.0
+

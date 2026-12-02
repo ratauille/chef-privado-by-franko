@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "start": "node start-server.js"
+    "start": "node start-server.js",
+    "test": "esbuild test-quote-calculator.ts --bundle --platform=node --format=esm --outfile=.test-build/quote-test.mjs --log-level=warning && node --test .test-build/quote-test.mjs"
   },
   "dependencies": {
     "@clerk/react": "^6.15.2",

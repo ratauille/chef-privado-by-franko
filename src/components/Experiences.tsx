@@ -24,8 +24,8 @@ const experienceImages = [
     height: 1120,
   },
   {
-    src: '/assets/IMG_1937.webp',
-    srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937.webp 683w',
+    src: '/assets/IMG_1937-76b08c33.webp',
+    srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937-76b08c33.webp 683w',
     sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
     width: 683,
     height: 911,

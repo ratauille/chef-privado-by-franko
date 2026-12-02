@@ -1,31 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateQuote } from './src/lib/quoteCalculator.ts';
+import { calculateQuote, QUOTE_MINIMUM_SUBTOTAL_MXN } from './src/lib/quoteCalculator.ts';
 
-test('AI Studio formula: premium villa in Puerto Vallarta', () => {
-  const quote = calculateQuote({ guests: 4, packageType: 'premium', location: 'pv', service: 'villa' });
-  assert.equal(quote.subtotal, 720);
-  assert.equal(quote.iva, 115.2);
-  assert.equal(quote.serviceFee, 129.6);
-  assert.ok(Math.abs(quote.total - 964.8) < 1e-9);
-});
+// Tier prices (USD) x FX 18: essential 1710, signature 2160, chefsTable 2610 MXN per guest.
 
-test('AI Studio formula: location fee and service multiplier', () => {
-  const quote = calculateQuote({ guests: 10, packageType: 'standard', location: 'pm', service: 'wedding' });
-  assert.equal(quote.subtotal, 1675);
-  assert.equal(quote.total, 2244.5);
-});
-
-test('AI Studio clamps guests to the original 1..500 range', () => {
-  assert.equal(calculateQuote({ guests: 0, packageType: 'gold', location: 'pv', service: 'villa' }).guests, 1);
-  assert.equal(calculateQuote({ guests: 999, packageType: 'gold', location: 'pv', service: 'villa' }).guests, 500);
-});
-
-test('Minimum event subtotal is US$500', () => {
-  const quote = calculateQuote({ guests: 2, packageType: 'standard', location: 'pv', service: 'villa' });
+test('Minimum per service is US$500 converted to MXN', () => {
+  assert.equal(QUOTE_MINIMUM_SUBTOTAL_MXN, 9000);
+  const quote = calculateQuote({ guests: 2, packageType: 'essential', location: 'pv', service: 'villa' });
   assert.equal(quote.minimumApplied, true);
-  assert.equal(quote.subtotal, 500);
-  assert.equal(quote.total, 500 * 1.34);
-  const big = calculateQuote({ guests: 4, packageType: 'premium', location: 'pv', service: 'villa' });
-  assert.equal(big.minimumApplied, false);
+  assert.equal(quote.subtotal, 9000);
+  assert.ok(Math.abs(quote.total - 9000 * 1.34) < 1e-9);
+});
+
+test('Romantic Dinner for Two is exempt from the minimum', () => {
+  const quote = calculateQuote({ guests: 2, packageType: 'essential', location: 'pv', service: 'romantic' });
+  assert.equal(quote.minimumApplied, false);
+  assert.ok(Math.abs(quote.subtotal - 2 * 1710 * 1.1) < 1e-9);
+});
+
+test('Larger groups pay tier price with location fee and multiplier', () => {
+  const quote = calculateQuote({ guests: 10, packageType: 'signature', location: 'pm', service: 'wedding' });
+  assert.equal(quote.minimumApplied, false);
+  assert.ok(Math.abs(quote.subtotal - (10 * 2160 * 1.35 + 55)) < 1e-9);
+});
+
+test('Guests are clamped to 1..500', () => {
+  assert.equal(calculateQuote({ guests: 0, packageType: 'chefsTable', location: 'pv', service: 'villa' }).guests, 1);
+  assert.equal(calculateQuote({ guests: 999, packageType: 'chefsTable', location: 'pv', service: 'villa' }).guests, 500);
 });

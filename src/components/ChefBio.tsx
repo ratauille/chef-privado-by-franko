@@ -65,8 +65,8 @@ export const ChefBio: React.FC<ChefBioProps> = ({ onOpenQuote, isFullView }) => 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#1d4e50]/80">
             <div className="p-4 rounded-2xl bg-[#0f3537] border border-[#1d4e50]">
               <Award className="w-5 h-5 text-[#e2c48f] mb-2" />
-              <h2 className="text-white text-xs font-bold">{lang === 'es' ? 'Alta Cocina de Autor' : 'Michelin Pedigree'}</h2>
-              <p className="text-[#a9bfbc] text-[11px] mt-1">{lang === 'es' ? 'Técnica clásica & vanguardia' : 'Le Cordon Bleu legacy'}</p>
+              <h2 className="text-white text-xs font-bold">{lang === 'es' ? 'Formación Clásica' : 'Classical Training'}</h2>
+              <p className="text-[#a9bfbc] text-[11px] mt-1">Le Cordon Bleu</p>
             </div>
             <div className="p-4 rounded-2xl bg-[#0f3537] border border-[#1d4e50]">
               <Utensils className="w-5 h-5 text-[#e2c48f] mb-2" />
@@ -79,6 +79,10 @@ export const ChefBio: React.FC<ChefBioProps> = ({ onOpenQuote, isFullView }) => 
               <p className="text-[#a9bfbc] text-[11px] mt-1">{lang === 'es' ? 'Servicio impecable en villa' : 'Seamless villa service'}</p>
             </div>
           </div>
+
+          {/* TODO(Franko): credenciales reales — 1) años de experiencia. */}
+          {/* TODO(Franko): credenciales reales — 2) hoteles/restaurantes donde ha trabajado. */}
+          {/* Cuando Franko pase esos 2 datos, van aquí como 2 líneas visibles bajo los pilares. */}
 
           {onOpenQuote && (
             <div className="pt-4">

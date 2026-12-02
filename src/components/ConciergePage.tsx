@@ -20,7 +20,7 @@ const copy = {
     ctaPdf: 'Download one-pager (PDF)',
     pdf: '/concierge/chef-franko-salgado-concierge-en.pdf',
     stats: [
-      ['From US$500', 'per event · 2 to 20 guests'],
+      ['From US$500', 'per event · dinner for two US$320'],
       [COMMISSION, 'commission per confirmed event'],
       ['All-inclusive', 'menu, shopping, service, cleanup'],
     ],
@@ -28,7 +28,7 @@ const copy = {
     whyTitle: 'One recommendation, zero headaches.',
     why: [
       ['Your reputation, protected', 'Fine-dining technique, discreet service and a spotless kitchen at the end of the night. Your guests remember the evening, not the logistics.'],
-      ['Clear pricing, no surprises', 'Every guest receives a written proposal before booking. Experiences start at US$500 per event, with ingredients and service included.'],
+      ['Clear pricing, no surprises', 'Every guest receives a written proposal before booking. Experiences start at US$500 per event (Romantic Dinner for Two: US$320), with ingredients and service included.'],
       ['Bilingual, end to end', 'We coordinate menus, allergies and timing directly with your guests in English or Spanish, so you do not have to.'],
       ['Diets and allergies handled', 'Gluten-free, vegetarian, vegan, shellfish or nut allergies and children’s menus are designed in from the start.'],
     ],
@@ -85,7 +85,7 @@ const copy = {
     ctaPdf: 'Descargar presentación (PDF)',
     pdf: '/concierge/chef-franko-salgado-concierge-es.pdf',
     stats: [
-      ['Desde US$500', 'por evento · de 2 a 20 invitados'],
+      ['Desde US$500', 'por evento · cena para dos US$320'],
       [COMMISSION, 'de comisión por evento confirmado'],
       ['Todo incluido', 'menú, compras, servicio y limpieza'],
     ],
@@ -93,7 +93,7 @@ const copy = {
     whyTitle: 'Una recomendación, cero dolores de cabeza.',
     why: [
       ['Tu reputación, protegida', 'Técnica de alta cocina, servicio discreto y la cocina impecable al terminar. Tus huéspedes recuerdan la noche, no la logística.'],
-      ['Precios claros, sin sorpresas', 'Cada huésped recibe una propuesta por escrito antes de reservar. Las experiencias parten desde US$500 por evento, con ingredientes y servicio incluidos.'],
+      ['Precios claros, sin sorpresas', 'Cada huésped recibe una propuesta por escrito antes de reservar. Las experiencias parten desde US$500 por evento (Cena Romántica para Dos: US$320), con ingredientes y servicio incluidos.'],
       ['Bilingüe de principio a fin', 'Coordinamos menú, alergias y horarios directamente con tus huéspedes en inglés o español, para que tú no tengas que hacerlo.'],
       ['Dietas y alergias resueltas', 'Sin gluten, vegetariano, vegano, alergias a mariscos o nueces y menús para niños se diseñan desde el inicio.'],
     ],

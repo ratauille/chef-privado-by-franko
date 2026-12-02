@@ -15,7 +15,7 @@ export interface DestinationImageAsset {
 }
 
 export interface DestinationMediaConfig {
-  route: '/private-chef-punta-mita' | '/private-chef-nuevo-nayarit';
+  route: '/private-chef-punta-mita' | '/private-chef-nuevo-nayarit' | '/private-chef-puerto-vallarta';
   /**
    * Main beach photo used in the homepage coastal banner card and destination page hero header.
    * Replace the file in `public/assets/` or update `src` / `srcSet` below when final photography is ready.
@@ -28,33 +28,33 @@ export interface DestinationMediaConfig {
 }
 
 /**
- * Centralized image configuration for the Punta Mita and Nuevo Nayarit destination pages
- * and the homepage coastal destinations banner.
+ * Centralized image configuration for the Punta Mita, Nuevo Nayarit and
+ * Puerto Vallarta destination pages and the homepage coastal destinations banner.
  *
  * All references for each destination are grouped here so temporary photos can be replaced
  * in a single location.
  */
-export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', DestinationMediaConfig> = {
+export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit' | 'puertoVallarta', DestinationMediaConfig> = {
   puntaMita: {
     route: '/private-chef-punta-mita',
     heroBeach: {
-      src: '/assets/punta_mita_beach_placeholder-desktop.webp',
+      src: '/assets/banquete_gala_frente_al_mar-desktop.webp',
       srcSet:
-        '/assets/punta_mita_beach_placeholder-mobile.webp 640w, /assets/punta_mita_beach_placeholder-desktop.webp 1200w',
+        '/assets/banquete_gala_frente_al_mar-mobile.webp 480w, /assets/banquete_gala_frente_al_mar-desktop.webp 840w',
       sizes: '(max-width: 1024px) 92vw, 42vw',
-      width: 1200,
-      height: 800,
-      altEn: 'Sandy beach shoreline with turquoise ocean waves and distant palms at golden sunset',
-      altEs: 'Orilla de playa de arena con olas turquesa y palmeras al fondo durante el atardecer',
-      captionEn: 'Coastal sunset view · Temporary placeholder image',
-      captionEs: 'Vista costera al atardecer · Imagen temporal de referencia',
+      width: 840,
+      height: 1120,
+      altEn: 'Gala banquet table set by the sea for a private celebration by Chef Franko',
+      altEs: 'Mesa de gala frente al mar para una celebración privada del Chef Franko',
+      captionEn: 'Gala banquet by the sea · Chef Franko Salgado',
+      captionEs: 'Banquete de gala frente al mar · Chef Franko Salgado',
       sourceNote:
-        'Temporary commercial-use beach photo from Unsplash (photo-1507525428034-b723cf961d3e by Sean Oulashin, Unsplash License: https://unsplash.com/license). Original preserved at public/assets/punta_mita_beach_placeholder.webp.',
+        'Repository asset (`public/assets/banquete_gala_frente_al_mar-desktop.webp` — Chef Franko Salgado). Replaces the temporary Unsplash beach placeholder.',
     },
     gallery: [
       {
-        src: '/assets/IMG_1937.webp',
-        srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937.webp 683w',
+        src: '/assets/IMG_1937-76b08c33.webp',
+        srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937-76b08c33.webp 683w',
         sizes: '(max-width: 768px) 92vw, 31vw',
         width: 683,
         height: 911,
@@ -62,7 +62,7 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         altEs: 'Plato de autor con cordero, pescado y emulsiones delicadas preparado por el Chef Franko',
         captionEn: 'Author plating for private villa dinners',
         captionEs: 'Emplatado de autor para cenas privadas en villa',
-        sourceNote: 'Repository asset (`public/assets/IMG_1937.webp` — Chef Franko Salgado).',
+        sourceNote: 'Repository asset (`public/assets/IMG_1937-76b08c33.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_1823.webp',
@@ -142,6 +142,61 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit', Destinatio
         captionEn: 'In-residence preparation and full kitchen cleanup',
         captionEs: 'Preparación en tu residencia y limpieza total de cocina',
         sourceNote: 'Repository asset (`public/assets/IMG_0493.webp` — Chef Franko Salgado).',
+      },
+    ],
+  },
+  puertoVallarta: {
+    route: '/private-chef-puerto-vallarta',
+    heroBeach: {
+      src: '/assets/puerto_vallarta_muelle-desktop.webp',
+      srcSet:
+        '/assets/puerto_vallarta_muelle-mobile.webp 480w, /assets/puerto_vallarta_muelle-desktop.webp 512w',
+      sizes: '(max-width: 1024px) 92vw, 42vw',
+      width: 512,
+      height: 640,
+      altEn: 'Los Muertos Pier at sunset over the Bay of Banderas in Puerto Vallarta',
+      altEs: 'El Muelle de Los Muertos al atardecer sobre la Bahía de Banderas en Puerto Vallarta',
+      captionEn: 'Los Muertos Pier at sunset · Puerto Vallarta',
+      captionEs: 'El Muelle de Los Muertos al atardecer · Puerto Vallarta',
+      sourceNote:
+        'Photo provided by Chef Franko Salgado (Puerto Vallarta, Muelle de Los Muertos).',
+    },
+    gallery: [
+      {
+        src: '/assets/img_0849.webp',
+        srcSet: '/assets/img_0849-mobile.webp 480w, /assets/img_0849.webp 683w',
+        sizes: '(max-width: 768px) 92vw, 31vw',
+        width: 683,
+        height: 911,
+        altEn: 'Plated shrimp course with golden sauce and coastal garnish',
+        altEs: 'Tiempo de camarón emplatado con salsa dorada y guarnición costera',
+        captionEn: 'Fresh Pacific seafood, plated course by course',
+        captionEs: 'Mariscos frescos del Pacífico, servidos tiempo por tiempo',
+        sourceNote: 'Repository asset (`public/assets/img_0849.webp` — Chef Franko Salgado).',
+      },
+      {
+        src: '/assets/paleta_de_chivo.webp',
+        srcSet: '/assets/paleta_de_chivo-mobile.webp 480w, /assets/paleta_de_chivo.webp 683w',
+        sizes: '(max-width: 768px) 92vw, 31vw',
+        width: 683,
+        height: 911,
+        altEn: 'Sliced roasted meat with mushrooms and greens, plated for a private dinner',
+        altEs: 'Corte de carne asada rebanada con hongos y verdes, emplatado para una cena privada',
+        captionEn: 'Author mains for villa tables and celebrations',
+        captionEs: 'Platos fuertes de autor para mesas en villa y celebraciones',
+        sourceNote: 'Repository asset (`public/assets/paleta_de_chivo.webp` — Chef Franko Salgado).',
+      },
+      {
+        src: '/assets/postre_patrio.webp',
+        srcSet: '/assets/postre_patrio-mobile.webp 480w, /assets/postre_patrio.webp 683w',
+        sizes: '(max-width: 768px) 92vw, 31vw',
+        width: 683,
+        height: 911,
+        altEn: 'Elegant white dessert with green pearls and red sauce, plated for a celebration',
+        altEs: 'Postre blanco elegante con perlas verdes y salsa roja, emplatado para una celebración',
+        captionEn: 'Bespoke pastry to close the evening',
+        captionEs: 'Pastelería de autor para cerrar la velada',
+        sourceNote: 'Repository asset (`public/assets/postre_patrio.webp` — Chef Franko Salgado).',
       },
     ],
   },

@@ -18,7 +18,7 @@ Para preparar tu propuesta, compártenos:
 2. Número de invitados
 3. Zona o nombre de la villa
 
-Nuestras experiencias privadas parten desde US$500 por evento e incluyen menú a medida, ingredientes, servicio en tu villa y limpieza completa.
+Nuestras experiencias privadas parten desde US$500 por evento (la Cena Romántica para Dos cuesta US$320) e incluyen menú a medida, ingredientes, servicio en tu villa y limpieza completa.
 ```
 
 **English**
@@ -31,7 +31,7 @@ To prepare your proposal, please share:
 2. Number of guests
 3. Area or villa name
 
-Our private experiences start at US$500 per event and include a bespoke menu, ingredients, in-villa service and full cleanup.
+Our private experiences start at US$500 per event (Romantic Dinner for Two: US$320) and include a bespoke menu, ingredients, in-villa service and full cleanup.
 ```
 
 ### Mensaje de ausencia · `/ausencia`
@@ -67,7 +67,7 @@ _La pregunta más común. Da el mínimo con valor y pide los datos para cotizar.
 **Español**
 
 ```
-Con gusto. Cada experiencia se diseña a medida, y parten desde US$500 por evento.
+Con gusto. Nuestros menús van desde US$95 por persona (Essential), US$120 (Signature) y US$145 (Chef’s Table), con un mínimo de US$500 por evento. La Cena Romántica para Dos cuesta US$320 por pareja.
 
 Incluye:
 · Menú creado para tus invitados (alergias y dietas incluidas)
@@ -81,7 +81,7 @@ Compárteme la fecha, el número de invitados y la zona de tu villa, y te envío
 **English**
 
 ```
-Of course. Every experience is designed for you, starting at US$500 per event.
+Of course. Our menus start at US$95 per person (Essential), US$120 (Signature) and US$145 (Chef’s Table), with a US$500 minimum per event. The Romantic Dinner for Two is US$320 per couple.
 
 It includes:
 · A menu created for your guests (allergies and diets included)

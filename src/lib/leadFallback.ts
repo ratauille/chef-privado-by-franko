@@ -8,13 +8,15 @@ export interface LeadDraft {
   notes: string;
 }
 
-// Canonical commercial number documented by the main site and secondary source.
-export const CHEF_WHATSAPP_NUMBER = '5213221606843';
+import { contactConfig } from './contactConfig';
+
+// Número de WhatsApp: fuente única en lib/contactConfig (CHEF_WHATSAPP_NUMBER).
+// Este archivo lo re-exporta para no romper los imports existentes.
+export const CHEF_WHATSAPP_NUMBER = contactConfig.whatsappNumber;
 export const CHEF_WA_NUMBER = CHEF_WHATSAPP_NUMBER;
 
 export function chefWhatsAppUrl(customMessage?: string): string {
-  const defaultMsg =
-    'Hola Chef Franko, quisiera información para una experiencia de chef privado.';
+  const defaultMsg = contactConfig.whatsappDefaultMessage;
   const text = (customMessage || defaultMsg).trim();
   return `https://wa.me/${CHEF_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
