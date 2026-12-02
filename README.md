@@ -6,7 +6,7 @@ Documentación técnica oficial, arquitectura de producción y guía de segurida
 
 - **Repositorio de Producción:** [ratauille/chef-privado-by-franko](https://github.com/ratauille/chef-privado-by-franko)
 - **Rama de Producción:** `live-2026-11-04` (nunca usar `master`)
-- **Rama de trabajo actual:** `integracion-rediseno-menus` (une el rediseño Chef Franko Salgado con los menús y precios aprobados). Cuando se apruebe en el preview, se fusiona en `live-2026-11-04` y se vuelve a trabajar solo en esa rama.
+- **Rama única de trabajo:** `live-2026-11-04`. Incluye el rediseño Chef Franko Salgado y los menús y precios aprobados (antes en `integracion-rediseno-menus` y `update-menus-precios`, ya integradas; no usarlas).
 
 ## 🔁 Flujo de trabajo (una sola rama)
 
