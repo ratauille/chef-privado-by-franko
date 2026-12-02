@@ -57,7 +57,7 @@ const menus: Menu[] = [
     cuisines: ['mediterranean', 'local', 'seafood'],
     cuisineLabels: ['Mediterránea', 'Local', 'Mariscos'],
     image: '/assets/menu-temporada-real-9c9c6bb2.webp',
-    imageSrcSet: '/assets/menu-temporada-real-mobile-93762f0e.webp 480w, /assets/menu-temporada-real-9c9c6bb2.webp 840w',
+    imageSrcSet: '/assets/menu-temporada-real-mobile-93762f0e.webp 480w, /assets/menu-temporada-real-640-fa154a83.webp 640w, /assets/menu-temporada-real-9c9c6bb2.webp 840w',
     imageAlt: 'Flor de calabaza rellena sobre mole negro, emplatada por el Chef Franko',
     imageAltEn: 'Stuffed squash blossom over black mole, plated by Chef Franko',
   },
@@ -71,7 +71,7 @@ const menus: Menu[] = [
     cuisines: ['chefs-special', 'mediterranean'],
     cuisineLabels: ['Especial del Chef', 'Mediterránea'],
     image: '/assets/creme_brulee_cangrejo_real-desktop.webp',
-    imageSrcSet: '/assets/creme_brulee_cangrejo_real-mobile.webp 480w, /assets/creme_brulee_cangrejo_real-desktop.webp 800w',
+    imageSrcSet: '/assets/creme_brulee_cangrejo_real-mobile.webp 480w, /assets/creme_brulee_cangrejo_real-640-2f54e146.webp 640w, /assets/creme_brulee_cangrejo_real-desktop.webp 800w',
     imageAlt: 'Crème brûlée de cangrejo real con anís estrellado, muselina de hinojo y hinojo ahumado',
   },
   {
@@ -84,7 +84,7 @@ const menus: Menu[] = [
     cuisines: ['italian', 'chefs-special', 'mediterranean'],
     cuisineLabels: ['Italiana', 'Especial del Chef', 'Mediterránea'],
     image: '/assets/menu-banquete-real-dc1b563c.webp',
-    imageSrcSet: '/assets/menu-banquete-real-mobile-eafe0943.webp 480w, /assets/menu-banquete-real-dc1b563c.webp 840w',
+    imageSrcSet: '/assets/menu-banquete-real-mobile-eafe0943.webp 480w, /assets/menu-banquete-real-640-1ea3ffba.webp 640w, /assets/menu-banquete-real-dc1b563c.webp 840w',
     imageAlt: 'Platos de carne con cebolla encurtida y elote asado listos para servir',
     imageAltEn: 'Plates of grilled meat with pickled onion and charred corn ready to serve',
   },
@@ -98,7 +98,7 @@ const menus: Menu[] = [
     cuisines: ['chefs-special'],
     cuisineLabels: ['Especial del Chef'],
     image: '/assets/menu-vegano-gourmet-7b2d60ab.webp',
-    imageSrcSet: '/assets/menu-vegano-gourmet-mobile-e4774c63.webp 480w, /assets/menu-vegano-gourmet-7b2d60ab.webp 840w',
+    imageSrcSet: '/assets/menu-vegano-gourmet-mobile-e4774c63.webp 480w, /assets/menu-vegano-gourmet-640-5a95e1b4.webp 640w, /assets/menu-vegano-gourmet-7b2d60ab.webp 840w',
     imageAlt: 'Plato vegano gourmet con aguacate, pepino enrollado y cebolla morada',
   },
   {
@@ -111,7 +111,7 @@ const menus: Menu[] = [
     cuisines: ['chefs-special', 'local', 'seafood'],
     cuisineLabels: ['Especial del Chef', 'Local'],
     image: '/assets/menu-molcajetes-real-9afaed27.webp',
-    imageSrcSet: '/assets/menu-molcajetes-real-mobile-31cd8109.webp 480w, /assets/menu-molcajetes-real-9afaed27.webp 840w',
+    imageSrcSet: '/assets/menu-molcajetes-real-mobile-31cd8109.webp 480w, /assets/menu-molcajetes-real-640-c51fa843.webp 640w, /assets/menu-molcajetes-real-9afaed27.webp 840w',
     imageAlt: 'Caldo cremoso de mariscos con elote, cilantro y flores comestibles',
     imageAltEn: 'Creamy seafood broth with corn, cilantro and edible flowers',
   },
@@ -125,7 +125,7 @@ const menus: Menu[] = [
     cuisines: ['french', 'chefs-special', 'seafood'],
     cuisineLabels: ['Francesa', 'Especial del Chef', 'Mariscos'],
     image: '/assets/menu-signature-tasting-2de9da85.webp',
-    imageSrcSet: '/assets/menu-signature-tasting-mobile-6a792c37.webp 480w, /assets/menu-signature-tasting-2de9da85.webp 840w',
+    imageSrcSet: '/assets/menu-signature-tasting-mobile-6a792c37.webp 480w, /assets/menu-signature-tasting-640-1f87e1d2.webp 640w, /assets/menu-signature-tasting-2de9da85.webp 840w',
     imageAlt: 'Crema emplatada con espuma durante un servicio de degustación',
   },
   {
@@ -138,7 +138,7 @@ const menus: Menu[] = [
     cuisines: ['chefs-special', 'local', 'fusion'],
     cuisineLabels: ['Especial del Chef', 'Local', 'Fusión'],
     image: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
-    imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-640-4326afb3.webp 640w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
     imageAlt: 'Res con puré de cebolla tatemada, mousse de aguacate y pico de gallo',
   },
   {
@@ -165,7 +165,7 @@ const menus: Menu[] = [
     cuisines: ['seafood'],
     cuisineLabels: ['Mariscos'],
     image: '/assets/menu-molcajetes-video-535846de.webp',
-    imageSrcSet: '/assets/menu-molcajetes-video-mobile-3f6c3b8e.webp 480w, /assets/menu-molcajetes-video-535846de.webp 720w',
+    imageSrcSet: '/assets/menu-molcajetes-video-mobile-3f6c3b8e.webp 480w, /assets/menu-molcajetes-video-640-0bc854d8.webp 640w, /assets/menu-molcajetes-video-535846de.webp 720w',
     imageAlt: 'Caldo de mariscos con mejillones y hierbas frescas servido en tazón',
     imageAltEn: 'Seafood broth with mussels and fresh herbs served in a bowl',
   },
@@ -179,7 +179,7 @@ const menus: Menu[] = [
     cuisines: ['seafood'],
     cuisineLabels: ['Mariscos/Pescados'],
     image: '/assets/menu-mar-y-mar-real-bd2aba83.webp',
-    imageSrcSet: '/assets/menu-mar-y-mar-real-mobile-b98ef094.webp 480w, /assets/menu-mar-y-mar-real-bd2aba83.webp 840w',
+    imageSrcSet: '/assets/menu-mar-y-mar-real-mobile-b98ef094.webp 480w, /assets/menu-mar-y-mar-real-640-3bada806.webp 640w, /assets/menu-mar-y-mar-real-bd2aba83.webp 840w',
     imageAlt: 'Camarones con elote, zanahoria baby y flor comestible en plato pincelado',
     imageAltEn: 'Shrimp with corn, baby carrot and an edible flower on a brushstroke plate',
   },
@@ -193,7 +193,7 @@ const menus: Menu[] = [
     cuisines: ['fusion'],
     cuisineLabels: ['Fusión'],
     image: '/assets/menu-fusion-f5891922.webp',
-    imageSrcSet: '/assets/menu-fusion-mobile-333341be.webp 480w, /assets/menu-fusion-f5891922.webp 840w',
+    imageSrcSet: '/assets/menu-fusion-mobile-333341be.webp 480w, /assets/menu-fusion-640-796d0671.webp 640w, /assets/menu-fusion-f5891922.webp 840w',
     imageAlt: 'Rollo vegetal en caldo con chícharos, elote y palmito',
   },
   {
@@ -206,7 +206,7 @@ const menus: Menu[] = [
     cuisines: ['seafood', 'fusion'],
     cuisineLabels: ['Mariscos', 'Fusión'],
     image: '/assets/menu-tataki-real-639c6c0b.webp',
-    imageSrcSet: '/assets/menu-tataki-real-mobile-1ead2b5d.webp 480w, /assets/menu-tataki-real-639c6c0b.webp 840w',
+    imageSrcSet: '/assets/menu-tataki-real-mobile-1ead2b5d.webp 480w, /assets/menu-tataki-real-640-e25ce9fd.webp 640w, /assets/menu-tataki-real-639c6c0b.webp 840w',
     imageAlt: 'Pulpo con espuma ligera y brotes frescos',
     imageAltEn: 'Octopus with a light foam and fresh microgreens',
   },
@@ -418,7 +418,7 @@ export const MenuPage: React.FC = () => {
                           <img
                             src={menu.image}
                             srcSet={menu.imageSrcSet}
-                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px"
                             alt={isEn ? menu.imageAltEn ?? menu.descriptionEn : menu.imageAlt ?? menu.description}
                             width={800}
                             height={600}

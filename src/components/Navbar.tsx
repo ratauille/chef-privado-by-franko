@@ -44,7 +44,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-[#0b2a2b]/95 backdrop-blur-md border-b border-[#1d4e50]/80 text-[#eef3f1]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="/" onClick={e => go(e, '/')} className="group inline-flex shrink-0 flex-col whitespace-nowrap leading-none text-white" aria-label="Chef Franko Salgado">
+        <a href="/" onClick={e => go(e, '/')} className="group inline-flex shrink-0 flex-col whitespace-nowrap leading-none text-white">
           <span className="font-serif text-[22px] sm:text-[27px]">Franko Salgado</span>
           <span className="mt-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.32em] text-[#e2c48f] transition-colors group-hover:text-[#ebd6ac]">
             {lang === 'es' ? 'Chef Privado' : 'Private Chef'}
@@ -84,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setLang('en')}
-              aria-label="Switch language to English"
+              aria-label="EN · English"
               className={`px-2 py-0.5 rounded-full transition-all ${
                 lang === 'en'
                   ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold shadow-sm'
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setLang('es')}
-              aria-label="Cambiar idioma a Español"
+              aria-label="ES · Español"
               className={`px-2 py-0.5 rounded-full transition-all ${
                 lang === 'es'
                   ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold shadow-sm'

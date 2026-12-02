@@ -30,7 +30,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '1',
     src: '/assets/pescado-costra-zucchini-48191be0.webp',
     srcSet: '/assets/pescado-costra-zucchini-mobile-669cacea.webp 480w, /assets/pescado-costra-zucchini-48191be0.webp 616w',
-    sizes: '(max-width: 768px) 92vw, 48vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 620px',
     alt: 'Fish with a mini zucchini crust, romanesco and heirloom tomatoes by Chef Franko',
     titleEn: 'The Landscape Plate',
     titleEs: 'El Plato como Paisaje',
@@ -45,7 +45,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '2',
     src: '/assets/IMG_1389.webp',
     srcSet: '/assets/IMG_1389-mobile.webp 480w, /assets/IMG_1389.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Glazed roasted meat with vegetable purees and edible flowers on a white plate',
     titleEn: 'Product, Technique & Color',
     titleEs: 'Producto, Técnica & Color',
@@ -59,7 +59,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '3',
     src: '/assets/IMG_0305-desktop.webp',
     srcSet: '/assets/IMG_0305-mobile.webp 480w, /assets/IMG_0305-desktop.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Chef Franko carefully plating a dish in a professional kitchen',
     titleEn: 'Chef Franko in Action',
     titleEs: 'Chef Franko en Acción',
@@ -72,8 +72,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '4',
     src: '/assets/IMG_1823.webp',
-    srcSet: '/assets/IMG_1823-mobile.webp 540w, /assets/IMG_1823.webp 1215w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/IMG_1823-mobile.webp 540w, /assets/IMG_1823-640-483bdf14.webp 640w, /assets/IMG_1823.webp 1215w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Elegant table setting prepared for a private villa dinner',
     titleEn: 'The Ritual of Table Hospitality',
     titleEs: 'El Ritual del Servicio',
@@ -87,7 +87,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '5',
     src: '/assets/IMG_1767.webp',
     srcSet: '/assets/IMG_1767-mobile.webp 480w, /assets/IMG_1767.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 48vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 620px',
     alt: 'Seasonal plated dish decorated with peas, edible flowers and delicate foam',
     titleEn: 'A Story in Every Course',
     titleEs: 'Una Historia en Cada Tiempo',
@@ -102,7 +102,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '6',
     src: '/assets/IMG_8021.webp',
     srcSet: '/assets/IMG_8021-mobile.webp 640w, /assets/IMG_8021.webp 1376w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Artistic dessert presented inside a blown sugar sphere',
     titleEn: 'Moments of Wonder',
     titleEs: 'El Momento de Asombro',
@@ -115,8 +115,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '7',
     src: '/assets/IMG_0488-desktop.webp',
-    srcSet: '/assets/IMG_0488-mobile.webp 540w, /assets/IMG_0488-desktop.webp 960w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/IMG_0488-mobile.webp 540w, /assets/IMG_0488-640-203f6157.webp 640w, /assets/IMG_0488-desktop.webp 960w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Chef preparing fresh Pacific seafood with precise cutting technique',
     titleEn: 'Culinary Precision',
     titleEs: 'Precisión Culinaria',
@@ -129,8 +129,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '8',
     src: '/assets/IMG_0489-desktop.webp',
-    srcSet: '/assets/IMG_0489-mobile.webp 480w, /assets/IMG_0489-desktop.webp 783w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/IMG_0489-mobile.webp 480w, /assets/IMG_0489-640-b7e797c7.webp 640w, /assets/IMG_0489-desktop.webp 783w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Close-up of a plated dish finished with organic microgreens',
     titleEn: 'Microgreens & Equilibrium',
     titleEs: 'Microgreens & Equilibrio',
@@ -143,8 +143,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '9',
     src: '/assets/IMG_0493.webp',
-    srcSet: '/assets/IMG_0493-mobile.webp 480w, /assets/IMG_0493.webp 783w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/IMG_0493-mobile.webp 480w, /assets/IMG_0493-640-57c86009.webp 640w, /assets/IMG_0493.webp 783w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Chef carefully arranging sauces and modern culinary garnishes on a plate',
     titleEn: 'Geometry of Flavor',
     titleEs: 'Geometría del Sabor',
@@ -157,8 +157,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '10',
     src: '/assets/IMG_0495.webp',
-    srcSet: '/assets/IMG_0495-mobile.webp 480w, /assets/IMG_0495.webp 765w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/IMG_0495-mobile.webp 480w, /assets/IMG_0495-640-60495c43.webp 640w, /assets/IMG_0495.webp 765w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Chef searing ingredients in a hot pan over open flame',
     titleEn: 'Fire & Searing Technique',
     titleEs: 'Fuego & Temperatura',
@@ -171,8 +171,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '12',
     src: '/assets/private_chef_flatlay-desktop.webp',
-    srcSet: '/assets/private_chef_flatlay-mobile.webp 480w, /assets/private_chef_flatlay-desktop.webp 960w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/private_chef_flatlay-mobile.webp 480w, /assets/private_chef_flatlay-640-b63d77b0.webp 640w, /assets/private_chef_flatlay-desktop.webp 960w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Overhead view of a curated private dining table with plated dishes',
     titleEn: 'Complete Dining Experience',
     titleEs: 'Experiencia Culinaria Completa',
@@ -186,7 +186,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '13',
     src: '/assets/img_0849.webp',
     srcSet: '/assets/img_0849-mobile.webp 480w, /assets/img_0849.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Seared seafood plated with citrus puree, vanilla and a delicate sauce',
     titleEn: 'Citrus & Sea',
     titleEs: 'Cítricos y Mar',
@@ -199,8 +199,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '14',
     src: '/assets/dessert_mint_sphere-desktop.webp',
-    srcSet: '/assets/dessert_mint_sphere-mobile.webp 540w, /assets/dessert_mint_sphere-desktop.webp 1024w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/dessert_mint_sphere-mobile.webp 540w, /assets/dessert_mint_sphere-640-3147de21.webp 640w, /assets/dessert_mint_sphere-desktop.webp 1024w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Mint ice cream sphere with delicate dessert garnishes and fresh herbs',
     titleEn: 'Mint Garden',
     titleEs: 'Jardín de Menta',
@@ -213,8 +213,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '15',
     src: '/assets/dessert_chocolate_cone-desktop.webp',
-    srcSet: '/assets/dessert_chocolate_cone-mobile.webp 540w, /assets/dessert_chocolate_cone-desktop.webp 1024w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    srcSet: '/assets/dessert_chocolate_cone-mobile.webp 540w, /assets/dessert_chocolate_cone-640-1dfc232a.webp 640w, /assets/dessert_chocolate_cone-desktop.webp 1024w',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Modern dessert with a chocolate cone, fruit and crisp garnishes',
     titleEn: 'Cacao & Texture',
     titleEs: 'Cacao y Textura',
@@ -228,7 +228,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '16',
     src: '/assets/postre_patrio.webp',
     srcSet: '/assets/postre_patrio-mobile.webp 480w, /assets/postre_patrio.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Mexican-inspired signature dessert by Chef Franko with cream, berries and herbs',
     titleEn: 'Seasonal Celebration',
     titleEs: 'Celebración de Temporada',
@@ -242,7 +242,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: '17',
     src: '/assets/paleta_de_chivo.webp',
     srcSet: '/assets/paleta_de_chivo-mobile.webp 480w, /assets/paleta_de_chivo.webp 683w',
-    sizes: '(max-width: 768px) 92vw, 24vw',
+    sizes: '(max-width: 639px) 92vw, (max-width: 767px) 46vw, 310px',
     alt: 'Roasted goat shoulder prepared by Chef Franko with seasonal garnish',
     titleEn: 'Slow-Roasted Goat',
     titleEs: 'Paleta de Chivo',
@@ -371,7 +371,6 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  aria-label={`${itemTitle} - ${itemSubtitle}. ${lang === 'es' ? 'Abrir imagen ampliada' : 'Open enlarged view'}`}
                   className="w-full h-full text-left relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c48f] rounded-2xl overflow-hidden"
                 >
                   <figure className="h-full w-full">
@@ -391,13 +390,14 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
 
                     <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                       <div>
-                        <span className="text-[11px] font-mono text-[#e2c48f] uppercase tracking-wider block">
+                        <span className="text-xs font-mono text-[#e2c48f] uppercase tracking-wider block">
                           {itemSubtitle}
                         </span>
                         <h2 className="font-serif text-lg sm:text-xl text-white font-medium">{itemTitle}</h2>
                       </div>
                       <div className="p-2 rounded-lg bg-[#1a1917] border border-[#e2c48f]/40 text-[#ebd6ac] shrink-0 group-hover:bg-[#e2c48f] group-hover:text-[#0b2a2b] transition-colors">
-                        <ArrowUpRight className="h-4 w-4" />
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <span className="sr-only">{lang === 'es' ? 'Abrir imagen ampliada' : 'Open enlarged view'}</span>
                       </div>
                     </figcaption>
                   </figure>
@@ -425,7 +425,7 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
             </p>
             <div className="flex items-center gap-4">
               <a
-                href="/galeria"
+                href="/galeria/"
                 className="px-5 py-3 rounded-xl bg-[#0f3537] border border-[#2b6163] text-[#dce6e4] hover:text-white text-xs font-semibold transition-colors"
               >
                 {lang === 'es'

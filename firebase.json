@@ -134,7 +134,7 @@
         ]
       },
       {
-        "regex": "^/(assets|media)/[^/]+-[0-9a-f]{8}\\.(jpg|jpeg|png|webp|avif|mp4|webm)$",
+        "regex": "^/(assets|media)/[^/]+-[A-Za-z0-9_-]{8}\\.(js|css|woff2?|jpg|jpeg|png|webp|avif|svg|mp4|webm)$",
         "headers": [
           {
             "key": "Cache-Control",

@@ -202,7 +202,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
               <button
                 type="button"
                 onClick={() => setLang('es')}
-                aria-label="Cambiar idioma a Español"
+                aria-label="ES · Español"
                 className={`px-2 py-0.5 rounded-full transition-colors ${
                   lang === 'es' ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold' : 'text-[#a9bfbc] hover:text-white'
                 }`}
@@ -212,7 +212,7 @@ export const FrankoAIChatModal: React.FC<FrankoAIChatModalProps> = ({
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                aria-label="Switch language to English"
+                aria-label="EN · English"
                 className={`px-2 py-0.5 rounded-full transition-colors ${
                   lang === 'en' ? 'bg-[#e2c48f] text-[#0b2a2b] font-bold' : 'text-[#a9bfbc] hover:text-white'
                 }`}

@@ -248,7 +248,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
       {/* Floating booking bar */}
       <div className={`cfs-float${floatVisible ? ' show' : ''}`} aria-hidden={!floatVisible}>
-        <a href="/" onClick={event => go(event, '/')} tabIndex={floatVisible ? 0 : -1} aria-label="Chef Franko Salgado">
+        <a href="/" onClick={event => go(event, '/')} tabIndex={floatVisible ? 0 : -1}>
           <Logo />
         </a>
         <nav aria-label={lang === 'es' ? 'Atajos' : 'Shortcuts'}>
@@ -279,12 +279,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           </picture>
 
           <header className="cfs-nav">
-            <a href="/" onClick={event => go(event, '/')} aria-label="Chef Franko Salgado">
+            <a href="/" onClick={event => go(event, '/')}>
               <Logo />
             </a>
             <nav className="cfs-links" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
               {navLinks.map(([path, label]) => (
-                <a key={path} href={path} onClick={event => go(event, path)}>
+                <a key={path} href={`${path}/`} onClick={event => go(event, path)}>
                   {label}
                 </a>
               ))}
@@ -318,11 +318,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           {menuOpen && (
             <div id="cfs-mobile-nav" className="cfs-mobile">
               {navLinks.map(([path, label]) => (
-                <a key={path} href={path} onClick={event => go(event, path)}>
+                <a key={path} href={`${path}/`} onClick={event => go(event, path)}>
                   {label}
                 </a>
               ))}
-              <a href="/reservar" onClick={event => go(event, '/reservar')}>{c.reservar}</a>
+              <a href="/reservar/" onClick={event => go(event, '/reservar')}>{c.reservar}</a>
               {onOpenAI && (
                 <button
                   type="button"
@@ -465,7 +465,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
                 <span className="tag">{dest.tag}</span>
                 <h3>{dest.name}</h3>
                 <p>{dest.desc}</p>
-                <a href={dest.href} onClick={event => go(event, dest.href)}>
+                <a href={`${dest.href}/`} onClick={event => go(event, dest.href)}>
                   {dest.cta} →
                 </a>
               </div>
@@ -492,7 +492,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               {t.home.testimonialQuote}
               <cite>{t.home.testimonialAuthor}</cite>
             </blockquote>
-            <a className="cfs-link" href="/chef-franko" onClick={event => go(event, '/chef-franko')}>
+            <a className="cfs-link" href="/chef-franko/" onClick={event => go(event, '/chef-franko')}>
               {c.chefLink}
             </a>
           </div>
@@ -543,11 +543,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           </div>
           <nav aria-label="Footer">
             {navLinks.map(([path, label]) => (
-              <a key={path} href={path} onClick={event => go(event, path)}>
+              <a key={path} href={`${path}/`} onClick={event => go(event, path)}>
                 {label}
               </a>
             ))}
-            <a href="/privacy" onClick={event => go(event, '/privacy')}>{c.privacy}</a>
+            <a href="/privacy/" onClick={event => go(event, '/privacy')}>{c.privacy}</a>
           </nav>
           <div>
             <a href={waHref} target="_blank" rel="noopener noreferrer">+52 322 160 6843</a>

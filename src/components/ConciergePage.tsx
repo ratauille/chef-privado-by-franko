@@ -276,7 +276,7 @@ export const ConciergePage: React.FC<ConciergePageProps> = ({ onNavigate }) => {
   return (
     <div className="cfs cp" ref={rootRef}>
       <header className="cp-head cfs-wrap">
-        <a href="/" onClick={event => go(event, '/')} aria-label="Chef Franko Salgado" className="cfs-logo cp-logo">
+        <a href="/" onClick={event => go(event, '/')} className="cfs-logo cp-logo">
           <b>Franko Salgado</b>
           <small>{c.tagline}</small>
         </a>
