@@ -53,16 +53,16 @@ export const DESTINATION_IMAGES: Record<'puntaMita' | 'nuevoNayarit' | 'puertoVa
     },
     gallery: [
       {
-        src: '/assets/IMG_1937-76b08c33.webp',
-        srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937-76b08c33.webp 683w',
+        src: '/assets/pescado-costra-zucchini-48191be0.webp',
+        srcSet: '/assets/pescado-costra-zucchini-mobile-669cacea.webp 480w, /assets/pescado-costra-zucchini-48191be0.webp 616w',
         sizes: '(max-width: 768px) 92vw, 31vw',
-        width: 683,
-        height: 911,
-        altEn: 'Plated private dinner course with roasted lamb, fish and delicate emulsions by Chef Franko',
-        altEs: 'Plato de autor con cordero, pescado y emulsiones delicadas preparado por el Chef Franko',
+        width: 616,
+        height: 665,
+        altEn: 'Fish with a mini zucchini crust, romanesco and heirloom tomatoes by Chef Franko',
+        altEs: 'Pescado con costra de mini zucchini, romanesco y jitomates de colores del Chef Franko',
         captionEn: 'Author plating for private villa dinners',
         captionEs: 'Emplatado de autor para cenas privadas en villa',
-        sourceNote: 'Repository asset (`public/assets/IMG_1937-76b08c33.webp` — Chef Franko Salgado).',
+        sourceNote: 'Repository asset (`public/assets/pescado-costra-zucchini-48191be0.webp` — Chef Franko Salgado).',
       },
       {
         src: '/assets/IMG_1823.webp',

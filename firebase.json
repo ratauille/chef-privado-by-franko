@@ -134,7 +134,7 @@
         ]
       },
       {
-        "regex": "^/assets/(chef_franko_team-18ee1a3e|chef_franko_team_mobile-6b160e8c|banquete_gala_frente_al_mar-2832ebfe|cena_degustacion_5_tiempos-d94a2d96|IMG_1937-76b08c33)\\.(jpg|webp)$",
+        "regex": "^/(assets|media)/[^/]+-[0-9a-f]{8}\\.(jpg|jpeg|png|webp|avif|mp4|webm)$",
         "headers": [
           {
             "key": "Cache-Control",

@@ -25,7 +25,7 @@ Usa primero los archivos existentes en `public/assets` y conserva sus nombres re
 - `cena_degustacion_5_tiempos-d94a2d96.webp` y sus variantes desktop/mobile: experiencia de degustación.
 - `belli_pure_cebolla_tatemada.webp`, `creme_brulee_cangrejo_real.webp`, `private_chef_flatlay.jpg`: platos y preparación.
 - `nuevo_nayarit_beach_placeholder-desktop.webp`, `nuevo_nayarit_beach_placeholder-mobile.webp`, `punta_mita_beach_placeholder-desktop.webp`, `punta_mita_beach_placeholder-mobile.webp`: destinos.
-- `IMG_1937-76b08c33.webp`, `IMG_1937-mobile.webp` y otros `IMG_*.webp`: galería y ambiente.
+- `pescado-costra-zucchini-*.webp` y otros `IMG_*.webp`: galería y ambiente.
 
 Si un video necesita movimiento y solo existe una foto, propone zoom lento, paneo, recorte vertical, overlays y cortes por ritmo. No inventes que existe material de video que no está confirmado.
 

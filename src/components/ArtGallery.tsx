@@ -28,18 +28,18 @@ export interface GalleryItem {
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: '1',
-    src: '/assets/IMG_1937-76b08c33.webp',
-    srcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937-76b08c33.webp 683w',
+    src: '/assets/pescado-costra-zucchini-48191be0.webp',
+    srcSet: '/assets/pescado-costra-zucchini-mobile-669cacea.webp 480w, /assets/pescado-costra-zucchini-48191be0.webp 616w',
     sizes: '(max-width: 768px) 92vw, 48vw',
-    alt: 'Private dining experience prepared by Chef Franko with plated lamb and fish',
+    alt: 'Fish with a mini zucchini crust, romanesco and heirloom tomatoes by Chef Franko',
     titleEn: 'The Landscape Plate',
     titleEs: 'El Plato como Paisaje',
     subtitleEn: 'Author composition with heritage proteins and delicate emulsions',
     subtitleEs: 'Composición de autor con proteínas de origen y emulsiones',
     category: 'platos',
     aspect: 'md:col-span-2 md:row-span-2',
-    width: 683,
-    height: 911,
+    width: 616,
+    height: 665,
   },
   {
     id: '2',

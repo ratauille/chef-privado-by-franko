@@ -30,7 +30,7 @@ Chef privado y catering de lujo en Puerto Vallarta, Punta Mita, Nuevo Nayarit y 
 - Platos: `belli_pure_cebolla_tatemada*`, `creme_brulee_cangrejo_real*`, `cena_degustacion_5_tiempos*`.
 - Banquete y mesa: `banquete_gala_frente_al_mar*`, `private_chef_flatlay*`.
 - Destinos: `punta_mita_beach_placeholder*`, `nuevo_nayarit_beach_placeholder*`.
-- Galería: `IMG_1937*`, `IMG_0488*`, `IMG_0489*`, `IMG_0493*`, `IMG_0495*`, `IMG_1767*`, `IMG_1770*`, `IMG_1823*`, `IMG_8021*`.
+- Galería: `pescado-costra-zucchini*`, `IMG_0488*`, `IMG_0489*`, `IMG_0493*`, `IMG_0495*`, `IMG_1767*`, `IMG_1770*`, `IMG_1823*`, `IMG_8021*`.
 
 ## Formato de entrega
 
