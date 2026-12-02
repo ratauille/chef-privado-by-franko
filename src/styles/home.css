@@ -123,6 +123,17 @@
 .cfs-link { font-size: 15px; font-weight: 600; color: var(--cfs-sea); border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 .cfs-link:hover { color: var(--cfs-bronze); }
 
+.cfs-reviews { padding-top: 0; }
+.cfs-reviews-head { max-width: 720px; }
+.cfs-reviews-head p { color: var(--cfs-muted); margin: 14px 0 0; }
+.cfs-stars { color: var(--cfs-bronze); letter-spacing: .12em; }
+.cfs-reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px; align-items: start; }
+.cfs-review { margin: 0; background: var(--cfs-surface); border: 1px solid var(--cfs-line); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 16px; }
+.cfs-review blockquote { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; line-height: 1.4; color: var(--cfs-ink); }
+.cfs-review figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--cfs-muted); border-top: 1px solid var(--cfs-line); padding-top: 14px; }
+.cfs-review figcaption b { color: var(--cfs-ink); font-size: 16px; }
+.cfs-review-src { font-size: 12px; }
+.cfs-reviews-link { margin: 28px 0 0; }
 .cfs-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 80px; padding-bottom: 120px; }
 .cfs-faq details { border-bottom: 1px solid var(--cfs-line); padding: 22px 0; }
 .cfs-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1.25; }
@@ -203,6 +214,7 @@ html.js .cfs:not(.cfs-ready) [data-reveal] { animation: cfsReveal .6s ease 3s fo
   .cfs-inc { margin: 0 10px; padding: 80px 0; border-radius: 22px; }
   .cfs-inc ul { grid-template-columns: minmax(0, 1fr); }
   .cfs-areas { grid-template-columns: minmax(0, 1fr); }
+  .cfs-reviews-grid { grid-template-columns: minmax(0, 1fr); }
   .cfs-chef, .cfs-faq { padding-bottom: 80px; }
   .cfs-cta { margin: 0 10px 10px; padding: 100px 0; border-radius: 22px; }
   .cfs-float nav { display: none; }

@@ -51,6 +51,12 @@ const copy = {
     chefP1: 'With classical training at Le Cordon Bleu and years leading luxury hospitality kitchens, Chef Franko Salgado brings fine-dining standards into private residences.',
     chefP2: 'Every event is carried out with discretion: we arrive, cook, serve and leave without you having to think about a thing.',
     chefLink: 'Meet Chef Franko',
+    reviewsEyebrow: 'Guest reviews',
+    reviewsTitle: 'What our guests say.',
+    reviewsSummary: '5.0 · verified Airbnb reviews',
+    reviewsStarsLabel: '5 out of 5 stars',
+    reviewsSource: 'Airbnb review',
+    reviewsLink: 'See all reviews on Airbnb →',
     faqEyebrow: 'Questions',
     ctaEyebrow: 'Reservations',
     ctaTitle: 'Book the evening',
@@ -105,6 +111,12 @@ const copy = {
     chefP1: 'Con formación clásica en Le Cordon Bleu y años al frente de cocinas de hospitalidad de lujo, el Chef Franko Salgado lleva estándares de alta cocina a residencias privadas.',
     chefP2: 'Cada evento se ejecuta con discreción: llegamos, cocinamos, servimos y nos retiramos sin que tengas que pensar en nada.',
     chefLink: 'Conocer al Chef Franko',
+    reviewsEyebrow: 'Reseñas',
+    reviewsTitle: 'Lo que dicen nuestros invitados.',
+    reviewsSummary: '5.0 · reseñas verificadas de Airbnb',
+    reviewsStarsLabel: '5 de 5 estrellas',
+    reviewsSource: 'Reseña de Airbnb · traducción de Airbnb del inglés',
+    reviewsLink: 'Ver todas las reseñas en Airbnb →',
     faqEyebrow: 'Preguntas',
     ctaEyebrow: 'Reservaciones',
     ctaTitle: 'Reserva la noche',
@@ -488,14 +500,42 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             <h2 id="cfs-chef-title" className="cfs-h2">{c.chefTitle}</h2>
             <p>{c.chefP1}</p>
             <p>{c.chefP2}</p>
-            <blockquote className="cfs-quote">
-              {t.home.testimonialQuote}
-              <cite>{t.home.testimonialAuthor}</cite>
-            </blockquote>
             <a className="cfs-link" href="/chef-franko/" onClick={event => go(event, '/chef-franko')}>
               {c.chefLink}
             </a>
           </div>
+        </section>
+
+        <section className="cfs-wrap cfs-section cfs-reviews" aria-labelledby="cfs-reviews-title">
+          <div data-reveal className="cfs-reviews-head">
+            <span className="cfs-eyebrow">{c.reviewsEyebrow}</span>
+            <h2 id="cfs-reviews-title" className="cfs-h2">{c.reviewsTitle}</h2>
+            <p>
+              <span className="cfs-stars" aria-hidden="true">★★★★★</span> {c.reviewsSummary}
+            </p>
+          </div>
+          <div className="cfs-reviews-grid">
+            {[
+              [t.home.testimonialQuote3, t.home.testimonialAuthor3, t.home.testimonialOrigin3, t.home.testimonialDate3],
+              [t.home.testimonialQuote2, t.home.testimonialAuthor2, t.home.testimonialOrigin2, t.home.testimonialDate2],
+              [t.home.testimonialQuote, t.home.testimonialAuthor, t.home.testimonialOrigin, t.home.testimonialDate],
+            ].map(([quote, author, origin, date], index) => (
+              <figure key={author} className="cfs-review" data-reveal style={{ '--d': `${index * 0.1}s` } as React.CSSProperties}>
+                <span className="cfs-stars" role="img" aria-label={c.reviewsStarsLabel}>★★★★★</span>
+                <blockquote>{quote}</blockquote>
+                <figcaption>
+                  <b>{author}</b>
+                  <span>{origin} · {date}</span>
+                  <span className="cfs-review-src">{c.reviewsSource}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="cfs-reviews-link" data-reveal>
+            <a className="cfs-link" href="https://www.airbnb.com/services/7091185" target="_blank" rel="noopener noreferrer">
+              {c.reviewsLink}
+            </a>
+          </p>
         </section>
 
         <section className="cfs-wrap cfs-faq" aria-labelledby="cfs-faq-title">
