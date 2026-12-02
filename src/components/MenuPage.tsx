@@ -42,6 +42,7 @@ type Menu = {
   cuisineLabels: string[];
   image: string;
   imageSrcSet?: string;
+  imageAltEn?: string;
   imageAlt: string;
 };
 
@@ -55,9 +56,10 @@ const menus: Menu[] = [
     descriptionEn: 'Pacific catch and seasonal produce with black mole and fresh vegetables.',
     cuisines: ['mediterranean', 'local', 'seafood'],
     cuisineLabels: ['Mediterránea', 'Local', 'Mariscos'],
-    image: '/assets/menu-temporada-d184e4e0.webp',
-    imageSrcSet: '/assets/menu-temporada-mobile-4eabc97e.webp 480w, /assets/menu-temporada-d184e4e0.webp 840w',
-    imageAlt: 'Camarón con mole negro, nopales y ensalada de betabel',
+    image: '/assets/menu-temporada-real-9c9c6bb2.webp',
+    imageSrcSet: '/assets/menu-temporada-real-mobile-93762f0e.webp 480w, /assets/menu-temporada-real-9c9c6bb2.webp 840w',
+    imageAlt: 'Flor de calabaza rellena sobre mole negro, emplatada por el Chef Franko',
+    imageAltEn: 'Stuffed squash blossom over black mole, plated by Chef Franko',
   },
   {
     id: 'chef-casual',
@@ -81,9 +83,10 @@ const menus: Menu[] = [
     descriptionEn: 'Stuffed pork loin and apple salad for a festive celebration.',
     cuisines: ['italian', 'chefs-special', 'mediterranean'],
     cuisineLabels: ['Italiana', 'Especial del Chef', 'Mediterránea'],
-    image: '/assets/menu-birthday-chef-2a5d720d.webp',
-    imageSrcSet: '/assets/menu-birthday-chef-mobile-07790283.webp 480w, /assets/menu-birthday-chef-2a5d720d.webp 840w',
-    imageAlt: 'Mesa festiva con lomo relleno, ensalada de manzana y copas de vino',
+    image: '/assets/menu-banquete-real-dc1b563c.webp',
+    imageSrcSet: '/assets/menu-banquete-real-mobile-eafe0943.webp 480w, /assets/menu-banquete-real-dc1b563c.webp 840w',
+    imageAlt: 'Platos de carne con cebolla encurtida y elote asado listos para servir',
+    imageAltEn: 'Plates of grilled meat with pickled onion and charred corn ready to serve',
   },
   {
     id: 'vegano-gourmet',
@@ -107,9 +110,10 @@ const menus: Menu[] = [
     descriptionEn: 'Shrimp, mussels and octopus served in a hot molcajete.',
     cuisines: ['chefs-special', 'local', 'seafood'],
     cuisineLabels: ['Especial del Chef', 'Local'],
-    image: '/assets/menu-molcajetes-bc5a03d4.webp',
-    imageSrcSet: '/assets/menu-molcajetes-mobile-866be9f3.webp 480w, /assets/menu-molcajetes-bc5a03d4.webp 720w',
-    imageAlt: 'Molcajete de mariscos con camarón, mejillón y pulpo',
+    image: '/assets/menu-molcajetes-video-535846de.webp',
+    imageSrcSet: '/assets/menu-molcajetes-video-mobile-3f6c3b8e.webp 480w, /assets/menu-molcajetes-video-535846de.webp 720w',
+    imageAlt: 'Caldo de mariscos con mejillones, camarón y hierbas frescas, emplatado por el Chef Franko',
+    imageAltEn: 'Seafood broth with mussels, shrimp and fresh herbs, plated by Chef Franko',
   },
   {
     id: 'signature-tasting',
@@ -146,9 +150,10 @@ const menus: Menu[] = [
     descriptionEn: 'Grilled lobster with edible flowers and lemon.',
     cuisines: ['seafood'],
     cuisineLabels: ['Mariscos/Pescados'],
-    image: '/assets/menu-mar-y-mar-5e581dc2.webp',
-    imageSrcSet: '/assets/menu-mar-y-mar-mobile-7b363502.webp 480w, /assets/menu-mar-y-mar-5e581dc2.webp 840w',
-    imageAlt: 'Cola de langosta a la parrilla con flores comestibles y limón',
+    image: '/assets/menu-mar-y-mar-real-bd2aba83.webp',
+    imageSrcSet: '/assets/menu-mar-y-mar-real-mobile-b98ef094.webp 480w, /assets/menu-mar-y-mar-real-bd2aba83.webp 840w',
+    imageAlt: 'Camarones con elote, zanahoria baby y flor comestible en plato pincelado',
+    imageAltEn: 'Shrimp with corn, baby carrot and an edible flower on a brushstroke plate',
   },
   {
     id: 'menu-fusion',
@@ -172,9 +177,10 @@ const menus: Menu[] = [
     descriptionEn: 'Seared tuna with beet sauce and microgreens.',
     cuisines: ['japanese', 'seafood', 'fusion'],
     cuisineLabels: ['Japonesa', 'Mariscos', 'Fusión'],
-    image: '/assets/menu-patasalada-7a9b535d.webp',
-    imageSrcSet: '/assets/menu-patasalada-mobile-5decfd68.webp 480w, /assets/menu-patasalada-7a9b535d.webp 766w',
-    imageAlt: 'Tataki de atún con costra de ajonjolí, salsa de betabel y microgreens',
+    image: '/assets/menu-tataki-real-639c6c0b.webp',
+    imageSrcSet: '/assets/menu-tataki-real-mobile-1ead2b5d.webp 480w, /assets/menu-tataki-real-639c6c0b.webp 840w',
+    imageAlt: 'Pulpo con espuma ligera y brotes frescos',
+    imageAltEn: 'Octopus with a light foam and fresh microgreens',
   },
 ];
 
@@ -374,7 +380,7 @@ export const MenuPage: React.FC = () => {
                           src={menu.image}
                           srcSet={menu.imageSrcSet}
                           sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                          alt={isEn ? menu.descriptionEn : menu.imageAlt}
+                          alt={isEn ? menu.imageAltEn ?? menu.descriptionEn : menu.imageAlt}
                           width={800}
                           height={600}
                           loading={index === 0 ? 'eager' : 'lazy'}
@@ -442,7 +448,19 @@ export const MenuPage: React.FC = () => {
           </div>
         )}
 
-        <section id="romantic-dinner" className="mt-14 rounded-2xl border border-[#e2c48f]/40 bg-[#0f3537] p-6 sm:p-8">
+        <section id="romantic-dinner" className="mt-14 grid overflow-hidden rounded-2xl border border-[#e2c48f]/40 bg-[#0f3537] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <img
+            src="/assets/cena-romantica-villa-500ae517.webp"
+            srcSet="/assets/cena-romantica-villa-mobile-c7e5e2f8.webp 480w, /assets/cena-romantica-villa-500ae517.webp 840w"
+            sizes="(max-width: 768px) 92vw, 45vw"
+            alt={isEn ? 'Table for two by the sea with roses, candles and a plated first course by Chef Franko' : 'Mesa para dos frente al mar con rosas, velas y un primer tiempo del Chef Franko'}
+            width={840}
+            height={829}
+            loading="lazy"
+            decoding="async"
+            className="h-64 w-full object-cover md:h-full"
+          />
+          <div className="p-6 sm:p-8">
           <h2 className="font-serif text-3xl text-white">{isEn ? ROMANTIC_DINNER.title : ROMANTIC_DINNER.titleEs}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[#c9d8d5]">
             {isEn ? ROMANTIC_DINNER.descriptionEn : ROMANTIC_DINNER.description}
@@ -465,6 +483,7 @@ export const MenuPage: React.FC = () => {
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">{isEn ? 'on WhatsApp about the Romantic Dinner for Two' : 'por WhatsApp sobre la cena romántica para dos'}</span>
           </a>
+          </div>
         </section>
       </div>
     </section>

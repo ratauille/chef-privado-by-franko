@@ -28,6 +28,8 @@ const copy = {
     introAccent: 'at the table.',
     introP1: 'An evening at your villa with a menu designed only for your guests: Pacific seafood, fine-dining technique and service you feel without noticing.',
     introP2: 'You choose the date and the occasion. We take care of everything else.',
+    videoCaption: 'Plating a Pacific seafood course for a private dinner',
+    videoAlt: 'Chef Franko plating bowls of seafood broth with mussels for a private dinner',
     exp: [
       { tag: '01 · Signature dinner', title: 'Private Mexican Tasting Dinner', desc: 'Five courses of contemporary Mexican cuisine, plated and served course by course.', go: 'Request this dinner' },
       { tag: '02 · From the Pacific', title: 'Pacific Seafood Tasting', desc: 'The catch of the day from Banderas Bay, turned into a tasting menu.', go: 'Request this dinner' },
@@ -80,6 +82,8 @@ const copy = {
     introAccent: 'en la mesa.',
     introP1: 'Una noche en tu villa con un menú pensado solo para tus invitados: producto del Pacífico, técnica de alta cocina y un servicio que se nota sin hacerse notar.',
     introP2: 'Tú eliges la fecha y la ocasión. Nosotros nos ocupamos de todo lo demás.',
+    videoCaption: 'Emplatado de un tiempo de mariscos del Pacífico para una cena privada',
+    videoAlt: 'El Chef Franko emplatando caldo de mariscos con mejillones para una cena privada',
     exp: [
       { tag: '01 · Cena de autor', title: 'Private Mexican Tasting Dinner', desc: 'Cinco tiempos de cocina mexicana contemporánea, emplatados y servidos tiempo por tiempo.', go: 'Solicitar esta cena' },
       { tag: '02 · Del Pacífico', title: 'Pacific Seafood Tasting', desc: 'La pesca del día de la bahía de Banderas en un menú degustación.', go: 'Solicitar esta cena' },
@@ -145,6 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const heroRef = React.useRef<HTMLElement>(null);
   const ctaRef = React.useRef<HTMLElement>(null);
   const ctaImgRef = React.useRef<HTMLImageElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
 
   const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
 
@@ -160,6 +165,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
     if (!root) return;
     root.classList.add('cfs-ready');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const video = videoRef.current;
+    let videoObserver: IntersectionObserver | null = null;
+    if (video) {
+      if (reduce) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      } else if ('IntersectionObserver' in window) {
+        // Only play while on screen, to save battery and data.
+        videoObserver = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) void video.play().catch(() => undefined);
+          else video.pause();
+        }, { threshold: 0.2 });
+        videoObserver.observe(video);
+      }
+    }
     const items = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
 
     let revealObserver: IntersectionObserver | null = null;
@@ -204,6 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
     return () => {
       revealObserver?.disconnect();
+      videoObserver?.disconnect();
       window.removeEventListener('scroll', requestTick);
     };
   }, []);
@@ -370,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
       <main id="main-content" tabIndex={-1} className="outline-none">
         <div className="cfs-wrap cfs-section cfs-intro">
-          <div data-reveal>
+          <div data-reveal className="cfs-intro-head">
             <span className="cfs-eyebrow">{c.introEyebrow}</span>
             <h2 className="cfs-h2">
               {c.introTitle} <em>{c.introAccent}</em>
@@ -380,6 +401,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             <p>{c.introP1}</p>
             <p>{c.introP2}</p>
           </div>
+          <figure className="cfs-video" data-reveal style={{ '--d': '.25s' } as React.CSSProperties}>
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="metadata"
+              poster="/assets/emplatado-mariscos-poster-5ff28136.webp"
+              aria-label={c.videoAlt}
+              width={540}
+              height={960}
+            >
+              <source src="/media/emplatado-mariscos-fa766b11.webm" type="video/webm" />
+              <source src="/media/emplatado-mariscos-8f20e035.mp4" type="video/mp4" />
+            </video>
+            <figcaption>{c.videoCaption}</figcaption>
+          </figure>
         </div>
 
         <div className="cfs-wrap cfs-exp" id="experiences">

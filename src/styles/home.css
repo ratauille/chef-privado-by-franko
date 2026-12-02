@@ -75,7 +75,10 @@
 .cfs-section { padding: 120px 0; }
 .cfs-h2 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -.015em; margin: 14px 0 0; text-wrap: balance; }
 .cfs-h2 em { font-style: italic; color: var(--cfs-bronze); }
-.cfs-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
+.cfs-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .8fr); gap: 56px; align-items: center; }
+.cfs-video { margin: 0; }
+.cfs-video video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 620px; object-fit: cover; border-radius: 22px; background: #0d3133; box-shadow: 0 30px 60px rgba(18, 43, 44, .18); }
+.cfs-video figcaption { margin-top: 12px; font-size: 13px; color: var(--cfs-muted); }
 .cfs-intro p { color: var(--cfs-muted); font-size: 18px; margin: 0 0 18px; }
 
 .cfs-exp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding-bottom: 120px; }
@@ -193,6 +196,7 @@ html.js .cfs:not(.cfs-ready) [data-reveal] { animation: cfsReveal .6s ease 3s fo
   .cfs-badge { position: relative; right: auto; bottom: auto; margin: 0 14px 14px; width: auto; }
   .cfs-section { padding: 80px 0; }
   .cfs-intro, .cfs-inc .grid, .cfs-chef, .cfs-faq { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cfs-video video { max-height: 72vh; }
   .cfs-exp { grid-template-columns: minmax(0, 1fr); padding-bottom: 80px; }
   .cfs-card.big { grid-row: auto; min-height: 520px; }
   .cfs-card h3 { font-size: 32px; }
