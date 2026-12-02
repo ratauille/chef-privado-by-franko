@@ -47,7 +47,7 @@ const routes = {
   '/menu': {
     title: 'Private Chef Menus & Prices | Chef 4 You by Franko',
     description:
-      'Ten private chef menus: Essential from US$95, Signature from US$120 and Chef’s Table from US$145 per person. Romantic Dinner for Two is US$320 per couple. US$500 minimum per service, exempt for dinner for two.',
+      'Twelve private chef menus: Essential from US$95, Signature from US$120 and Chef’s Table from US$145 per person. Romantic Dinner for Two is US$320 per couple. US$500 minimum per service, exempt for dinner for two.',
   },
   '/galeria': {
     title: 'Private Chef Gallery | Chef 4 You by Franko',
@@ -119,7 +119,7 @@ const routes = {
   '/es/menu': {
     title: 'Menús de chef privado | Chef4You by Franko',
     description:
-      'Diez menús de chef privado: Essential desde US$95, Signature desde US$120 y Chef’s Table desde US$145 por persona. Cena Romántica para Dos por US$320 la pareja. Mínimo de US$500 por servicio, excepto la cena para dos.',
+      'Doce menús de chef privado: Essential desde US$95, Signature desde US$120 y Chef’s Table desde US$145 por persona. Cena Romántica para Dos por US$320 la pareja. Mínimo de US$500 por servicio, excepto la cena para dos.',
     lang: 'es',
   },
   '/es/galeria': {

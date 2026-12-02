@@ -40,9 +40,9 @@ type Menu = {
   descriptionEn: string;
   cuisines: string[];
   cuisineLabels: string[];
-  image: string;
+  image?: string;
   imageSrcSet?: string;
-  imageAlt: string;
+  imageAlt?: string;
 };
 
 const menus: Menu[] = [
@@ -136,6 +136,29 @@ const menus: Menu[] = [
     image: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
     imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
     imageAlt: 'Res con puré de cebolla tatemada, mousse de aguacate y pico de gallo',
+  },
+  {
+    id: 'costilla-oaxaquena',
+    title: 'Costilla Oaxaqueña',
+    titleEn: 'Oaxacan Short Rib',
+    tier: 'signature',
+    description: 'Costilla de res braseada con mole negro oaxaqueño y plátano macho machacado.',
+    descriptionEn: 'Slow-braised short rib with Oaxacan black mole and mashed ripe plantains.',
+    cuisines: ['chefs-special', 'local'],
+    cuisineLabels: ['Especial del Chef', 'Local'],
+    // TODO: Add a clean short-rib photo without burned-in captions when available.
+    imageAlt: '',
+  },
+  {
+    id: 'bouillabaisse-mariscos',
+    title: 'Bouillabaisse de Mariscos',
+    titleEn: 'Seafood Bouillabaisse',
+    tier: 'signature',
+    description: 'Caldo de mariscos con mejillones y hierbas frescas, servido en tazón.',
+    descriptionEn: 'Seafood broth with mussels and fresh herbs, served in a bowl.',
+    cuisines: ['seafood'],
+    cuisineLabels: ['Mariscos'],
+    imageAlt: 'Caldo de mariscos con mejillones y hierbas frescas servido en tazón',
   },
   {
     id: 'mar-y-mar',
@@ -287,8 +310,8 @@ export const MenuPage: React.FC = () => {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-stone-300 sm:text-lg">
             {isEn
-              ? 'Ten menus in three tiers, plus a romantic dinner for two. Service for groups of 2 to 20 guests.'
-              : 'Diez menús en tres niveles, más una cena romántica para dos. Servicio para grupos de 2 a 20 personas.'}
+              ? 'Twelve menus in three tiers, plus a romantic dinner for two. Service for groups of 2 to 20 guests.'
+              : 'Doce menús en tres niveles, más una cena romántica para dos. Servicio para grupos de 2 a 20 personas.'}
           </p>
           <p className="mt-3 text-sm text-stone-400">
             {isEn
@@ -374,20 +397,22 @@ export const MenuPage: React.FC = () => {
                 <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {tierMenus.map((menu, index) => (
                     <article key={menu.id} className="flex flex-col overflow-hidden rounded-2xl border border-stone-800 bg-[#121110]">
-                      <div className="relative h-52 overflow-hidden bg-stone-900">
-                        <img
-                          src={menu.image}
-                          srcSet={menu.imageSrcSet ?? getUnsplashSrcSet(menu.image)}
-                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                          alt={isEn ? menu.descriptionEn : menu.imageAlt}
-                          width={800}
-                          height={600}
-                          loading={index === 0 ? 'eager' : 'lazy'}
-                          fetchPriority={index === 0 ? 'high' : undefined}
-                          decoding="async"
-                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                        />
-                      </div>
+                      {menu.image && (
+                        <div className="relative h-52 overflow-hidden bg-stone-900">
+                          <img
+                            src={menu.image}
+                            srcSet={menu.imageSrcSet ?? getUnsplashSrcSet(menu.image)}
+                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                            alt={isEn ? menu.descriptionEn : menu.imageAlt ?? menu.description}
+                            width={800}
+                            height={600}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={index === 0 ? 'high' : undefined}
+                            decoding="async"
+                            className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                          />
+                        </div>
+                      )}
                       <div className="flex flex-1 flex-col p-5">
                         <div className="mb-3 flex flex-wrap gap-2">
                           <span className="rounded-full border border-[#c5a059]/30 bg-[#c5a059]/10 px-2.5 py-1 text-xs text-[#e2c987]">
