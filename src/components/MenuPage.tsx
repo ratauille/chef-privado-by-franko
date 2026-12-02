@@ -10,6 +10,8 @@ type Menu = {
   cuisines: string[];
   cuisineLabels: string[];
   image: string;
+  imageSrcSet?: string;
+  imagePosition?: string;
   imageAlt: string;
 };
 
@@ -21,8 +23,10 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['chefs-special', 'local', 'seafood'],
     cuisineLabels: ['Especial del Chef', 'Local'],
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Molcajete tradicional de mariscos y salsas regionales',
+    image: '/assets/img_0849.webp',
+    imageSrcSet: '/assets/img_0849-mobile.webp 480w, /assets/img_0849.webp 683w',
+    imagePosition: 'center',
+    imageAlt: 'Camarón del Pacífico emplatado por el Chef Franko Salgado',
   },
   {
     id: 'menu-temporada',
@@ -31,8 +35,10 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['mediterranean', 'local', 'seafood'],
     cuisineLabels: ['Mediterránea', 'Local', 'Mariscos'],
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Platillo fresco de temporada con ingredientes regionales',
+    image: '/assets/banquete_gala_frente_al_mar-desktop.webp',
+    imageSrcSet: '/assets/banquete_gala_frente_al_mar-mobile.webp 480w, /assets/banquete_gala_frente_al_mar-desktop.webp 840w',
+    imagePosition: 'center 55%',
+    imageAlt: 'Plato de temporada con flores comestibles y salsas del Chef Franko',
   },
   {
     id: 'vegano-gourmet',
@@ -41,8 +47,10 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['chefs-special'],
     cuisineLabels: ['Especial del Chef'],
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Ensalada y vegetales frescos de alta cocina vegana',
+    image: '/assets/IMG_1767.webp',
+    imageSrcSet: '/assets/IMG_1767-mobile.webp 480w, /assets/IMG_1767.webp 683w',
+    imagePosition: 'center',
+    imageAlt: 'Plato de vegetales de temporada con espuma, de alta cocina',
   },
   {
     id: 'birthday-chef',
@@ -51,8 +59,10 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['italian', 'chefs-special', 'mediterranean'],
     cuisineLabels: ['Italiana', 'Especial del Chef', 'Mediterránea'],
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Mesa festiva de cumpleaños con pasta y copas de vino',
+    image: '/assets/dessert_chocolate_cone-desktop.webp',
+    imageSrcSet: '/assets/dessert_chocolate_cone-mobile.webp 480w, /assets/dessert_chocolate_cone-desktop.webp 840w',
+    imagePosition: 'center',
+    imageAlt: 'Postre de autor con cono de chocolate para celebración',
   },
   {
     id: 'menu-adelaida',
@@ -61,8 +71,10 @@ const menus: Menu[] = [
     price: 999,
     cuisines: ['chefs-special', 'local', 'fusion'],
     cuisineLabels: ['Especial del Chef', 'Local', 'Fusión'],
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Emplatado elegante de cocina de autor local y fusión',
+    image: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
+    imageSrcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    imagePosition: 'center 60%',
+    imageAlt: 'Plato de autor con puré de cebolla tatemada y zanahoria glaseada',
   },
   {
     id: 'chef-casual',
@@ -71,8 +83,10 @@ const menus: Menu[] = [
     price: 970,
     cuisines: ['chefs-special', 'mediterranean'],
     cuisineLabels: ['Especial del Chef', 'Mediterránea'],
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Platillo estilo chef relajado con corte o ingrediente mediterráneo',
+    image: '/assets/IMG_1937.webp',
+    imageSrcSet: '/assets/IMG_1937-mobile.webp 480w, /assets/IMG_1937.webp 683w',
+    imagePosition: 'center',
+    imageAlt: 'Pescado con costra de calabacita y vegetales de temporada',
   },
   {
     id: 'signature-tasting',
@@ -81,8 +95,10 @@ const menus: Menu[] = [
     price: 1000,
     cuisines: ['french', 'chefs-special', 'seafood'],
     cuisineLabels: ['Francesa', 'Especial del Chef', 'Mariscos'],
-    image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Degustación gourmet estilo francés',
+    image: '/assets/IMG_1389.webp',
+    imageSrcSet: '/assets/IMG_1389-mobile.webp 480w, /assets/IMG_1389.webp 683w',
+    imagePosition: 'center',
+    imageAlt: 'Tiempo de menú degustación con roulade y vegetales glaseados',
   },
   {
     id: 'mar-y-mar',
@@ -91,8 +107,10 @@ const menus: Menu[] = [
     price: 1200,
     cuisines: ['seafood'],
     cuisineLabels: ['Mariscos/Pescados'],
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Pescados y mariscos exclusivos preparados a la parrilla',
+    image: '/assets/IMG_1823.webp',
+    imageSrcSet: '/assets/IMG_1823-mobile.webp 480w, /assets/IMG_1823.webp 1215w',
+    imagePosition: 'center',
+    imageAlt: 'Servicio de un tiempo emplatado durante una cena privada',
   },
   {
     id: 'menu-fusion',
@@ -101,8 +119,10 @@ const menus: Menu[] = [
     price: 1200,
     cuisines: ['fusion'],
     cuisineLabels: ['Fusión'],
-    image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Presentación gastronómica de cocina fusión',
+    image: '/assets/paleta_de_chivo.webp',
+    imageSrcSet: '/assets/paleta_de_chivo-mobile.webp 480w, /assets/paleta_de_chivo.webp 683w',
+    imagePosition: 'center',
+    imageAlt: 'Paleta de chivo cocinada a punto por el Chef Franko',
   },
   {
     id: 'el-patasalada',
@@ -111,8 +131,10 @@ const menus: Menu[] = [
     price: 1350,
     cuisines: ['japanese', 'seafood', 'fusion'],
     cuisineLabels: ['Japonesa', 'Mariscos', 'Fusión'],
-    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Experiencia japonesa con pesca fresca del día y toques fusión',
+    image: '/assets/creme_brulee_cangrejo_real-desktop.webp',
+    imageSrcSet: '/assets/creme_brulee_cangrejo_real-mobile.webp 480w, /assets/creme_brulee_cangrejo_real-desktop.webp 800w',
+    imagePosition: 'center 80%',
+    imageAlt: 'Crème brûlée de cangrejo real con hinojo y anís estrella',
   },
 ];
 
@@ -133,11 +155,6 @@ const whatsappNumber = CHEF_WHATSAPP_NUMBER;
 function getWhatsAppLink(menu: Menu) {
   const message = `Hola Chef Franko, me interesa reservar el menú ${menu.title} ($${priceFormatter.format(menu.price)} MXN por persona, de 2 a 20 personas; entiendo que el mínimo por evento es de US$500). ¿Tienen disponibilidad?`;
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
-
-function getUnsplashSrcSet(url: string) {
-  const base = url.split('?')[0];
-  return `${base}?auto=format&fit=crop&w=480&fm=webp&q=75 480w, ${base}?auto=format&fit=crop&w=800&fm=webp&q=80 800w`;
 }
 
 export const MenuPage: React.FC = () => {
@@ -242,7 +259,8 @@ export const MenuPage: React.FC = () => {
                 <div className="relative h-52 overflow-hidden bg-[#0f3537]">
                   <img
                     src={menu.image}
-                    srcSet={getUnsplashSrcSet(menu.image)}
+                    srcSet={menu.imageSrcSet}
+                    style={{ objectPosition: menu.imagePosition }}
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
                     alt={menu.imageAlt}
                     width={800}
