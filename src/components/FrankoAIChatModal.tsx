@@ -36,7 +36,7 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
 
   if (lang === 'en') {
     if (/(price|cost|rate|how much|budget|quote|package|tarifa|precio|costo|cuanto)/.test(q)) {
-      return "Every experience with Chef Franko Salgado is custom-designed around your guest count, villa location, and menu style (from 5-course author tasting menus to contemporary Mexican tables or group celebrations). As a reference, bespoke private dining experiences start around $120–$260 USD per guest depending on the menu and wine pairing. Tap 'Request Quote' below or message us on WhatsApp with your date and guest count for an exact proposal.";
+      return "Every experience with Chef Franko Salgado is custom-designed around your guest count, villa location, and menu style (from 5-course author tasting menus to contemporary Mexican tables or group celebrations). Private experiences start at US$500 per event (ingredients, in-villa service and full cleanup included); for larger groups, menus typically range from US$120–$260 per guest depending on the courses and pairing. Tap 'Request Quote' below or message us on WhatsApp with your date and guest count for an exact proposal.";
     }
     if (/(where|location|area|zone|punta mita|sayulita|vallarta|nayarit|villa|yacht|yate)/.test(q)) {
       return 'Chef Franko Salgado and his culinary brigade serve private villas, oceanfront residences, penthouses, and luxury yachts across Puerto Vallarta (Marina, Romantic Zone, Conchas Chinas, Mismaloya), Nuevo Nayarit / Nuevo Vallarta, Bucerías, Punta Mita, Litibú, and Sayulita.';
@@ -55,7 +55,7 @@ function buildLocalFrankoReply(query: string, lang: Language): string {
 
   // Español
   if (/(precio|costo|cuanto|cuánto|tarifa|cotiza|presupuesto|paquete|valor|cost)/.test(q)) {
-    return 'Cada experiencia con el Chef Franko Salgado se diseña a medida según el número de comensales, la ubicación de tu villa y el menú elegido (desde cenas degustación de 5 y 6 tiempos hasta mesa mexicana contemporánea o banquetes). Como referencia orientativa, las experiencias privadas parten desde ~$120 a $260 USD por comensal según los tiempos e ingredientes. Puedes tocar el botón "Cotizar Experiencia" aquí abajo o escribirnos por WhatsApp con tu fecha y número de invitados para darte tu cotización exacta.';
+    return 'Cada experiencia con el Chef Franko Salgado se diseña a medida según el número de comensales, la ubicación de tu villa y el menú elegido (desde cenas degustación de 5 y 6 tiempos hasta mesa mexicana contemporánea o banquetes). Las experiencias privadas parten desde US$500 por evento (ingredientes, servicio en villa y limpieza incluidos); para grupos más grandes, los menús suelen ir de US$120 a US$260 por comensal según los tiempos y el maridaje. Puedes tocar el botón "Cotizar Experiencia" aquí abajo o escribirnos por WhatsApp con tu fecha y número de invitados para darte tu cotización exacta.';
   }
   if (/(donde|dónde|zona|ubicaci|cobertura|punta mita|sayulita|vallarta|nayarit|villa|yate|domicilio)/.test(q)) {
     return 'El Chef Franko Salgado y su brigada atienden directamente en villas privadas, residencias, penthouses y yates en todo Puerto Vallarta (Marina, Zona Romántica, Conchas Chinas, Mismaloya), Nuevo Nayarit / Nuevo Vallarta, Bucerías, Punta Mita, Litibú y Sayulita.';

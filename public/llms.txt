@@ -4,6 +4,11 @@
 
 Chef 4 You by Franko offers personalized private dining services for villas, private residences, and vacation properties in the Banderas Bay region (Puerto Vallarta, Nuevo Nayarit, Bucerías, Punta Mita, and Sayulita). Each service includes menu planning, ingredient sourcing, on-site preparation, plated table service, and kitchen cleanup. Menus are adapted to dietary preferences and food allergies, including gluten-free, dairy-free, vegetarian, and vegan requests.
 
+## Pricing
+
+- Private chef experiences start at **US$500 per event** (minimum), including menu design, ingredients, in-villa preparation, plated service and full kitchen cleanup.
+- Final pricing depends on guest count, menu and villa location. A reservation deposit is requested once availability is confirmed.
+
 ## Core Culinary Services
 
 - **Private Villa Tasting Menus**: Multi-course plated tasting dinners prepared in the guest's residence or villa.

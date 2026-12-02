@@ -149,7 +149,39 @@
       },
       {
         "source": "/es",
-        "destination": "/index.html"
+        "destination": "/es/index.html"
+      },
+      {
+        "source": "/es/chef-privado-punta-mita",
+        "destination": "/es/chef-privado-punta-mita/index.html"
+      },
+      {
+        "source": "/es/chef-privado-nuevo-nayarit",
+        "destination": "/es/chef-privado-nuevo-nayarit/index.html"
+      },
+      {
+        "source": "/es/menu",
+        "destination": "/es/menu/index.html"
+      },
+      {
+        "source": "/es/galeria",
+        "destination": "/es/galeria/index.html"
+      },
+      {
+        "source": "/es/experiencias",
+        "destination": "/es/experiencias/index.html"
+      },
+      {
+        "source": "/es/chef-franko",
+        "destination": "/es/chef-franko/index.html"
+      },
+      {
+        "source": "/es/reservar",
+        "destination": "/es/reservar/index.html"
+      },
+      {
+        "source": "/es/privacy",
+        "destination": "/es/privacy/index.html"
       },
       {
         "source": "/admin",

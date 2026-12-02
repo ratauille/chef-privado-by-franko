@@ -172,6 +172,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
               ? 'Complete your details to check availability and receive your personalized menu.'
               : 'Completa tus datos para consultar disponibilidad y recibir tu menú personalizado.'}
           </p>
+          <p className="text-xs text-[#d8b96d] mt-2 font-semibold">{t.forms.minimumNote}</p>
         </div>
 
         {/* Body Form */}

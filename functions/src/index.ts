@@ -611,8 +611,9 @@ Información clave sobre Chef Franko:
 - Zonas de cobertura: Puerto Vallarta, Punta Mita, Sayulita, Nuevo Vallarta, Riviera Nayarit.
 - Formación: Le Cordon Bleu París, ex Chef Ejecutivo Four Seasons.
 - Contacto WhatsApp: +52 322 160 6843.
+- Precio: las experiencias privadas parten desde US$500 por evento (incluye diseño de menú, ingredientes, servicio en villa y limpieza). Es el único precio que puedes mencionar; la cotización final la envía el Chef.
 - Invita amablemente al cliente a cotizar su evento usando el formulario del sitio o enviando un mensaje directo por WhatsApp.
-Responde directamente en ${responseLanguage} en máximo 3 párrafos cortos. No inventes precios ni confirmes disponibilidad.
+Responde directamente en ${responseLanguage} en máximo 3 párrafos cortos. No inventes otros precios ni confirmes disponibilidad.
 `;
 
     const response = await ai.models.generateContent({

@@ -62,6 +62,7 @@ export interface TranslationDictionary {
     ctaSecondary: string;
     locationBar: string;
     serviceTag: string;
+    priceFrom: string;
   };
   home: {
     curatedTitle: string;
@@ -168,6 +169,7 @@ export interface TranslationDictionary {
     directContactNote: string;
     calendarBookingBtn: string;
     paypalDepositNote: string;
+    minimumNote: string;
   };
   chat: {
     title: string;
@@ -220,6 +222,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Explore the experiences',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Private villas · Tasting menus · Full table service',
+      priceFrom: 'Private experiences from US$500 per event',
     },
     home: {
       curatedTitle: 'Private Dining & Tasting Menus in Puerto Vallarta',
@@ -301,6 +304,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         {
           q: 'How far in advance should we reserve our date?',
           a: 'For peak season dates, holidays and large villa celebrations in Puerto Vallarta or Punta Mita, we recommend inquiring 2 to 6 weeks in advance. For last-minute stays, message us directly on WhatsApp to check immediate availability.',
+        },
+        {
+          q: 'Is there a minimum for a private chef experience?',
+          a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
         },
       ],
     },
@@ -410,6 +417,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       directContactNote: 'Need immediate confirmation? Contact Chef Franko directly:',
       calendarBookingBtn: 'Schedule an intro call on Calendar',
       paypalDepositNote: 'Once availability is confirmed, you will receive instructions to coordinate your reservation deposit via bank transfer or direct arrangement.',
+      minimumNote: 'Private experiences start at US$500 per event, including menu design, ingredients, in-villa service and full cleanup. Final pricing depends on guest count, menu and location.',
     },
     chat: {
       title: 'Franko AI',
@@ -490,6 +498,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqTitle: 'Frequently Asked Questions — Private Chef in Punta Mita',
         faqs: [
           {
+            q: 'Is there a minimum for a private chef experience?',
+            a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
+          },
+          {
             q: 'Do we need to shop for any ingredients before Chef Franko arrives?',
             a: 'No. Every experience includes complete ingredient shopping and market sourcing, brought directly to your villa.',
           },
@@ -564,6 +576,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqTitle: 'Frequently Asked Questions — Private Chef in Nuevo Nayarit',
         faqs: [
           {
+            q: 'Is there a minimum for a private chef experience?',
+            a: 'Yes. Private experiences start at US$500 per event. This includes bespoke menu design, all ingredients, in-villa preparation, plated service and full kitchen cleanup. Your final proposal depends on guest count, menu and villa location.',
+          },
+          {
             q: 'Do you serve both Nuevo Nayarit and Nuevo Vallarta?',
             a: 'Yes—Nuevo Nayarit and Nuevo Vallarta refer to the same destination in Riviera Nayarit, and we serve residences across the beach, marina and golf areas.',
           },
@@ -609,6 +625,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       ctaSecondary: 'Ver experiencias',
       locationBar: 'Puerto Vallarta · Punta Mita · Nuevo Nayarit · Riviera Nayarit',
       serviceTag: 'Villas privadas · Menús degustación · Servicio completo',
+      priceFrom: 'Experiencias privadas desde US$500 por evento',
     },
     home: {
       curatedTitle: 'Cenas Privadas y Menús Degustación en Puerto Vallarta',
@@ -690,6 +707,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         {
           q: '¿Con cuánta anticipación se recomienda reservar?',
           a: 'Para fechas de temporada alta, puentes o celebraciones grupales en Puerto Vallarta y Punta Mita recomendamos cotizar con 2 a 6 semanas de anticipación. Si tu viaje es próximo, contáctanos por WhatsApp para revisar disponibilidad inmediata.',
+        },
+        {
+          q: '¿Hay un mínimo para contratar al chef privado?',
+          a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
         },
       ],
     },
@@ -799,6 +820,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       directContactNote: '¿Deseas atención inmediata? Escríbenos directamente:',
       calendarBookingBtn: 'Agendar llamada exploratoria en Calendario',
       paypalDepositNote: 'Una vez confirmada la disponibilidad, recibirás las instrucciones para coordinar tu anticipo mediante transferencia bancaria directa o acuerdo previo.',
+      minimumNote: 'Las experiencias privadas parten desde US$500 por evento e incluyen diseño de menú, ingredientes, servicio en tu villa y limpieza completa. El precio final depende del número de invitados, el menú y la ubicación.',
     },
     chat: {
       title: 'Franko AI',
@@ -879,6 +901,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         faqTitle: 'Preguntas Frecuentes — Chef Privado en Punta Mita',
         faqs: [
           {
+            q: '¿Hay un mínimo para contratar al chef privado?',
+            a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
+          },
+          {
             q: '¿Debemos comprar algún ingrediente antes de la llegada del Chef?',
             a: 'No. Nuestro servicio incluye el 100% de las compras de ingredientes frescos, proteínas y mariscos llevados directamente a tu villa.',
           },
@@ -952,6 +978,10 @@ export const translations: Record<Language, TranslationDictionary> = {
         ],
         faqTitle: 'Preguntas Frecuentes — Chef Privado en Nuevo Nayarit',
         faqs: [
+          {
+            q: '¿Hay un mínimo para contratar al chef privado?',
+            a: 'Sí. Las experiencias privadas parten desde US$500 por evento. Incluyen diseño de menú a medida, todos los ingredientes, preparación en tu villa, servicio emplatado y limpieza completa de la cocina. La propuesta final depende del número de invitados, el menú y la ubicación.',
+          },
           {
             q: '¿Atienden tanto Nuevo Nayarit como Nuevo Vallarta?',
             a: 'Sí. Nuevo Nayarit y Nuevo Vallarta son el mismo destino en Riviera Nayarit y atendemos todas sus zonas residenciales, de playa y marina.',

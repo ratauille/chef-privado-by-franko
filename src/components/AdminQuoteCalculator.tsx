@@ -27,7 +27,7 @@ export const AdminQuoteCalculator: React.FC = () => {
         <label className="text-xs font-semibold text-stone-600">Servicio<select value={service} onChange={e => setService(e.target.value as QuoteService)} className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"><option value="villa">Villa · ×1.00</option><option value="romantic">Romántico · ×1.10</option><option value="wedding">Boda · ×1.35</option><option value="class">Clase · ×0.95</option><option value="yacht">Yate · ×1.25</option></select></label>
       </div>
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-        <div className="rounded-xl bg-stone-50 p-3"><div className="text-[10px] uppercase text-stone-500">Subtotal</div><strong>{currency.format(quote.subtotal)}</strong></div>
+        <div className="rounded-xl bg-stone-50 p-3"><div className="text-[10px] uppercase text-stone-500">Subtotal{quote.minimumApplied ? ' · mínimo US$500' : ''}</div><strong>{currency.format(quote.subtotal)}</strong></div>
         <div className="rounded-xl bg-stone-50 p-3"><div className="text-[10px] uppercase text-stone-500">IVA 16%</div><strong>{currency.format(quote.iva)}</strong></div>
         <div className="rounded-xl bg-stone-50 p-3"><div className="text-[10px] uppercase text-stone-500">Servicio 18%</div><strong>{currency.format(quote.serviceFee)}</strong></div>
         <div className="rounded-xl bg-[#1c2a1e] text-emerald-800 border border-emerald-200 p-3"><div className="text-[10px] uppercase">Total estimado</div><strong>{currency.format(quote.total)}</strong></div>

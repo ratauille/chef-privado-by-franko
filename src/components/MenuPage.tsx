@@ -131,7 +131,7 @@ const priceFormatter = new Intl.NumberFormat('es-MX');
 const whatsappNumber = CHEF_WHATSAPP_NUMBER;
 
 function getWhatsAppLink(menu: Menu) {
-  const message = `Hola Chef Franko, me interesa reservar el menú ${menu.title} ($${priceFormatter.format(menu.price)} MXN por persona, de 2 a 20 personas). ¿Tienen disponibilidad?`;
+  const message = `Hola Chef Franko, me interesa reservar el menú ${menu.title} ($${priceFormatter.format(menu.price)} MXN por persona, de 2 a 20 personas; entiendo que el mínimo por evento es de US$500). ¿Tienen disponibilidad?`;
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -175,6 +175,9 @@ export const MenuPage: React.FC = () => {
             Servicio para grupos de 2 a 20 personas.
           </p>
           <p className="mt-3 text-sm text-stone-400">Precios por persona en pesos mexicanos (MXN).</p>
+          <p className="mt-2 text-sm font-semibold text-[#d8b96d]">
+            Mínimo por evento: US$500 (ingredientes, servicio en tu villa y limpieza incluidos).
+          </p>
         </header>
 
         <div className="mt-10 grid gap-4 rounded-2xl border border-stone-800 bg-[#121110] p-5 sm:grid-cols-2 lg:grid-cols-4">

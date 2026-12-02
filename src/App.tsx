@@ -41,6 +41,20 @@ const normalizePathname = (path: string) => {
   return normalized || '/';
 };
 
+const SPANISH_ROUTE_ALIASES: Record<string, string> = {
+  '/es': '/',
+  '/es/chef-privado-punta-mita': '/private-chef-punta-mita',
+  '/es/chef-privado-nuevo-nayarit': '/private-chef-nuevo-nayarit',
+};
+
+const isSpanishPath = (path: string) => path === '/es' || path.startsWith('/es/');
+
+/** Maps Spanish URLs (/es, /es/menu, /es/chef-privado-punta-mita...) to the page they render. */
+const resolveRoute = (path: string) => {
+  if (!isSpanishPath(path)) return path;
+  return SPANISH_ROUTE_ALIASES[path] ?? path.slice(3);
+};
+
 const FloatingFrankoAIButton: React.FC<{ onClick: () => void; hidden?: boolean }> = ({ onClick, hidden }) => {
   const { lang } = useLanguage();
   return (
@@ -72,6 +86,7 @@ function AppContent({ initialPath }: AppProps) {
   const [pathname, setPathname] = useState(
     normalizePathname(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
+  const route = resolveRoute(pathname);
 
   useEffect(() => {
     const handlePopState = () => setPathname(normalizePathname(window.location.pathname));
@@ -81,6 +96,8 @@ function AppContent({ initialPath }: AppProps) {
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
+    // Spanish pages carry their own prerendered <head>; don't overwrite it with the English metadata.
+    if (!pageMetadata[pathname] && isSpanishPath(pathname)) return;
     const page = pageMetadata[pathname] ?? (pathname === '/' ? pageMetadata['/'] : {
       title: 'Página no disponible | Chef4You by Franko',
       description: 'La página solicitada no está disponible en Chef4You by Franko.',
@@ -146,7 +163,7 @@ function AppContent({ initialPath }: AppProps) {
   );
 
   // Route 1: /admin
-  if (pathname === '/admin' || pathname.startsWith('/admin')) {
+  if (route === '/admin' || route.startsWith('/admin')) {
     return (
       <Suspense fallback={<LoadingSpinner />}>
         <AdminDashboard />
@@ -155,7 +172,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 2: /galeria
-  if (pathname === '/galeria') {
+  if (route === '/galeria') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -181,7 +198,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 3: /experiencias
-  if (pathname === '/experiencias') {
+  if (route === '/experiencias') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -207,7 +224,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 4: /chef-franko
-  if (pathname === '/chef-franko') {
+  if (route === '/chef-franko') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -233,7 +250,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 5: /menu
-  if (pathname === '/menu') {
+  if (route === '/menu') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -259,7 +276,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 6: /reservar
-  if (pathname === '/reservar') {
+  if (route === '/reservar') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -285,7 +302,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route: /privacy
-  if (pathname === '/privacy') {
+  if (route === '/privacy') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -311,8 +328,8 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Routes: /private-chef-punta-mita & /private-chef-nuevo-nayarit
-  if (pathname === '/private-chef-punta-mita' || pathname === '/private-chef-nuevo-nayarit') {
-    const locationKey = pathname === '/private-chef-punta-mita' ? 'puntaMita' : 'nuevoNayarit';
+  if (route === '/private-chef-punta-mita' || route === '/private-chef-nuevo-nayarit') {
+    const locationKey = route === '/private-chef-punta-mita' ? 'puntaMita' : 'nuevoNayarit';
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -342,7 +359,7 @@ function AppContent({ initialPath }: AppProps) {
   }
 
   // Route 7: 404 / Página no disponible
-  if (pathname !== '/') {
+  if (route !== '/') {
     return (
       <div className="min-h-screen bg-[#0a0a0a] text-stone-100 font-sans selection:bg-[#c5a059] selection:text-black">
         {skipLink}
@@ -405,8 +422,9 @@ function AppContent({ initialPath }: AppProps) {
 }
 
 export function App({ initialPath }: AppProps) {
+  const startPath = normalizePathname(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'));
   return (
-    <LanguageProvider>
+    <LanguageProvider initialLang={isSpanishPath(startPath) ? 'es' : 'en'}>
       <AppContent initialPath={initialPath} />
     </LanguageProvider>
   );

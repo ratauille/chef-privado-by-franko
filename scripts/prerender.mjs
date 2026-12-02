@@ -118,6 +118,10 @@ function replaceMeta(html, route, meta) {
     [/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonical}" />`],
   ];
 
+  if (route === '/es' || route.startsWith('/es/')) {
+    replacements.push([/<html\s+lang="[^"]*"/i, '<html lang="es-MX"']);
+  }
+
   if (meta.noIndex) {
     replacements.push([
       /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,

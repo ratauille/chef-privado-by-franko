@@ -20,3 +20,12 @@ test('AI Studio clamps guests to the original 1..500 range', () => {
   assert.equal(calculateQuote({ guests: 0, packageType: 'gold', location: 'pv', service: 'villa' }).guests, 1);
   assert.equal(calculateQuote({ guests: 999, packageType: 'gold', location: 'pv', service: 'villa' }).guests, 500);
 });
+
+test('Minimum event subtotal is US$500', () => {
+  const quote = calculateQuote({ guests: 2, packageType: 'standard', location: 'pv', service: 'villa' });
+  assert.equal(quote.minimumApplied, true);
+  assert.equal(quote.subtotal, 500);
+  assert.equal(quote.total, 500 * 1.34);
+  const big = calculateQuote({ guests: 4, packageType: 'premium', location: 'pv', service: 'villa' });
+  assert.equal(big.minimumApplied, false);
+});

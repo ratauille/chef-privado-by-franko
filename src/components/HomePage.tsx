@@ -291,13 +291,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
 
           <div className="relative mx-auto w-full max-w-[1480px] px-6 pb-16 pt-40 sm:pt-44 lg:px-12 lg:pb-24">
             <h1 className="max-w-4xl font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight text-white">
-              Private Chef in Puerto Vallarta &amp; Punta Mita
+              {lang === 'es' ? 'Chef Privado en Puerto Vallarta y Punta Mita' : 'Private Chef in Puerto Vallarta & Punta Mita'}
             </h1>
             <p className="mt-6 max-w-2xl text-base font-light leading-7 sm:leading-8 text-white/90 sm:text-lg">
-              Personalized tasting menus and private villa dining with Chef Franko Salgado, serving Puerto Vallarta, Punta Mita and Nuevo Nayarit.
+              {lang === 'es'
+                ? 'Menús degustación a medida y cenas privadas en tu villa con el Chef Franko Salgado, en Puerto Vallarta, Punta Mita y Nuevo Nayarit.'
+                : 'Personalized tasting menus and private villa dining with Chef Franko Salgado, serving Puerto Vallarta, Punta Mita and Nuevo Nayarit.'}
             </p>
             <p className="mt-3 font-serif text-base italic text-[#cfe8e4] sm:text-lg font-light tracking-wide">
-              The art of living, served at your table.
+              {t.hero.titleLine1} {t.hero.titleLine2}
+            </p>
+            <p className="mt-4 inline-flex items-center rounded-full border border-[#d8b96d]/60 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1dfae] backdrop-blur-sm">
+              {t.hero.priceFrom}
             </p>
             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
               <button

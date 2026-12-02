@@ -5,7 +5,7 @@ Documentación técnica oficial, arquitectura de producción y guía de segurida
 ## 📌 Especificaciones del Proyecto de Producción
 
 - **Repositorio de Producción:** [ratauille/chef-privado-by-franko](https://github.com/ratauille/chef-privado-by-franko)
-- **Rama de Producción:** `master`
+- **Rama de Producción:** `live-2026-11-04` (nunca usar `master`)
 - **Proyecto Firebase:** `chef-privado`
 - **Hosting Autorizado:** Firebase Hosting clásico (`public: "dist"`)
 - **Dominio Principal:** [chef4youbyfranko.com](https://chef4youbyfranko.com)
@@ -44,7 +44,7 @@ npm --prefix functions run build
 ## 🚀 Procedimiento de Despliegue Manual (Firebase Hosting Clásico)
 
 > [!IMPORTANT]
-> El despliegue a producción se realiza exclusivamente mediante Firebase CLI hacia **Firebase Hosting clásico**, usando la rama `master`.
+> El despliegue a producción se realiza exclusivamente mediante Firebase CLI hacia **Firebase Hosting clásico**, usando la rama `live-2026-11-04` (nunca `master`).
 
 ### Despliegue de Hosting (Estático)
 ```powershell
@@ -86,7 +86,7 @@ Para generar y comprobar el HTML de las rutas, ejecuta `npm ci` y `npm run build
 - `npm audit` sigue reportando **11 vulnerabilidades transitivas (6 moderadas y 5 altas)** en el árbol de frontend, propagadas por Firebase `10.14.1` y sus dependencias (`undici` `6.19.7`, `@grpc/grpc-js` `1.9.16`). El arreglo automático que npm propone baja Firebase a `9.14.0` (cambio mayor y potencialmente incompatible); no se aplicó. Antes de actualizar, valida una versión compatible de Firebase y sus requisitos con el uso actual de Auth, Firestore y Functions, actualiza el lockfile y repite build/auditoría.
 - Auditoría adicional tras instalar con el lockfile de `functions`: **19 vulnerabilidades transitivas (13 moderadas y 6 altas)** en las dependencias de Cloud Functions. No se ejecutó `npm audit fix` ni se cambiaron versiones; programa una actualización compatible revisando los cambios de Firebase Admin, Firebase Functions y Google APIs junto con el código y el CI.
 - El único smoke test general encontrado (`test-chef.js`) imprime un mensaje; no hay script `test` de frontend. `functions/test-verification.mjs` escribe reservas y consulta el proyecto `chef-privado`, así que no se ejecuta contra producción como prueba. El workflow de CI compila frontend y Functions en PR/push a `master`.
-- Aunque el proyecto y el sitio Hosting predeterminados están identificados, la política de publicación de este README exige publicar desde `master`. Este trabajo permanece en una rama de función y no se hizo deploy; publicar después de integrar los cambios siguiendo el flujo de PR hacia `master`.
+- Aunque el proyecto y el sitio Hosting predeterminados están identificados, la política de publicación de este README exige publicar desde `live-2026-11-04` (nunca desde `master`).
 
 ---
 

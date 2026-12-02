@@ -378,9 +378,10 @@ export const ReservationPage: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-[#181715] border border-[#c5a059]/30 text-stone-300 text-xs sm:text-sm flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#c5a059] shrink-0 mt-0.5" />
-                <p className="leading-relaxed">
-                  {t.forms.paypalDepositNote}
-                </p>
+                <div className="space-y-2 leading-relaxed">
+                  <p className="font-semibold text-[#e6cf93]">{t.forms.minimumNote}</p>
+                  <p>{t.forms.paypalDepositNote}</p>
+                </div>
               </div>
 
               {error && (

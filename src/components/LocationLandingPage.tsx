@@ -58,6 +58,9 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
             <p className="text-stone-200 text-base sm:text-lg leading-relaxed font-light max-w-2xl">
               {loc.subtitle}
             </p>
+            <p className="inline-flex items-center rounded-full border border-[#d8b96d]/60 bg-black/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#f1dfae]">
+              {t.hero.priceFrom}
+            </p>
 
             <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-4">
               <button
