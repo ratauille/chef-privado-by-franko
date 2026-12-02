@@ -6,6 +6,21 @@ Documentación técnica oficial, arquitectura de producción y guía de segurida
 
 - **Repositorio de Producción:** [ratauille/chef-privado-by-franko](https://github.com/ratauille/chef-privado-by-franko)
 - **Rama de Producción:** `live-2026-11-04` (nunca usar `master`)
+- **Rama de trabajo actual:** `integracion-rediseno-menus` (une el rediseño Chef Franko Salgado con los menús y precios aprobados). Cuando se apruebe en el preview, se fusiona en `live-2026-11-04` y se vuelve a trabajar solo en esa rama.
+
+## 🔁 Flujo de trabajo (una sola rama)
+
+Para evitar ramas divergentes entre agentes o computadoras:
+
+1. Antes de cualquier cambio: `git fetch origin` y `git pull` en la rama de trabajo.
+2. Hacer cambios pequeños y subirlos en cuanto funcionen: `git push`.
+3. No crear ramas nuevas para cambios de contenido; si alguna es necesaria, integrarla el mismo día.
+4. Antes de publicar: `npm test` y `npm run build`, revisar en el canal `preview` de Firebase y luego pasar a producción.
+
+```powershell
+npx firebase-tools hosting:channel:deploy preview --project chef-privado
+npx firebase-tools hosting:clone chef-privado:preview chef-privado:live
+```
 - **Proyecto Firebase:** `chef-privado`
 - **Hosting Autorizado:** Firebase Hosting clásico (`public: "dist"`)
 - **Dominio Principal:** [chef4youbyfranko.com](https://chef4youbyfranko.com)
