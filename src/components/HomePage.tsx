@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Menu, Sparkles, X } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
+import { ShaderBackground } from './ShaderBackground';
 import '../styles/home.css';
 
 const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
@@ -147,8 +148,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
   const [floatVisible, setFloatVisible] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const heroRef = React.useRef<HTMLElement>(null);
-  const ctaRef = React.useRef<HTMLElement>(null);
-  const ctaImgRef = React.useRef<HTMLImageElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   const waHref = `https://wa.me/5213221606843?text=${encodeURIComponent(t.nav.whatsappMessage)}`;
@@ -205,13 +204,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
       ticking = false;
       const hero = heroRef.current;
       if (hero) setFloatVisible(hero.getBoundingClientRect().bottom < 80);
-      const cta = ctaRef.current;
-      const img = ctaImgRef.current;
-      if (!reduce && cta && img) {
-        const r = cta.getBoundingClientRect();
-        const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        img.style.transform = `translateY(${(p * 60).toFixed(1)}px)`;
-      }
     };
     const requestTick = () => {
       if (!ticking) {
@@ -521,8 +513,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
           </div>
         </section>
 
-        <section className="cfs-cta" ref={ctaRef} aria-labelledby="cfs-cta-title">
-          <img ref={ctaImgRef} src="/assets/IMG_1823.webp" alt="" loading="lazy" decoding="async" />
+        <section className="cfs-cta" aria-labelledby="cfs-cta-title">
+          <ShaderBackground className="cfs-cta-shader" />
           <div className="cfs-wrap" data-reveal>
             <span className="cfs-eyebrow">{c.ctaEyebrow}</span>
             <h2 id="cfs-cta-title" className="cfs-h2">
