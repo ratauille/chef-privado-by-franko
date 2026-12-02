@@ -19,7 +19,8 @@
   line-height: 1.65;
   overflow-x: clip;
 }
-.cfs a { color: inherit; text-decoration: none; }
+.cfs a { text-decoration: none; }
+.cfs a:not(.cfs-btn) { color: inherit; }
 .cfs img { display: block; max-width: 100%; }
 .cfs :focus-visible { outline: 2px solid #2f5d8a; outline-offset: 3px; }
 .cfs .serif, .cfs h1, .cfs h2, .cfs h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-synthesis: none; }

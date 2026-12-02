@@ -25,6 +25,7 @@ const Footer = lazy(() => import('./components/Footer').then(m => ({ default: m.
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
 const ArtGallery = lazy(() => import('./components/ArtGallery').then(m => ({ default: m.ArtGallery })));
 const ReservationPage = lazy(() => import('./components/ReservationPage').then(m => ({ default: m.ReservationPage })));
+const ConciergePage = lazy(() => import('./components/ConciergePage').then(m => ({ default: m.ConciergePage })));
 const PrivacyPage = lazy(() => import('./components/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const QuoteModal = lazy(() => import('./components/QuoteModal').then(m => ({ default: m.QuoteModal })));
 const FrankoAIChatModal = lazy(() => import('./components/FrankoAIChatModal').then(m => ({ default: m.FrankoAIChatModal })));
@@ -148,7 +149,7 @@ function AppContent({ initialPath }: AppProps) {
 
   const globalOverlays = (
     <>
-      <FloatingFrankoAIButton hidden={aiChatOpen || route === '/'} onClick={() => setAiChatOpen(true)} />
+      <FloatingFrankoAIButton hidden={aiChatOpen || route === '/' || route === '/concierge'} onClick={() => setAiChatOpen(true)} />
       <Suspense fallback={null}>
         {quoteOpen && <QuoteModal isOpen={quoteOpen} onClose={() => setQuoteOpen(false)} />}
         {aiChatOpen && (
@@ -298,6 +299,18 @@ function AppContent({ initialPath }: AppProps) {
         </Suspense>
         {globalOverlays}
       </div>
+    );
+  }
+
+  // Route: /concierge (partner program for villa concierges)
+  if (route === '/concierge') {
+    return (
+      <>
+        <Suspense fallback={<LoadingSpinner />}>
+          <ConciergePage onNavigate={navigateTo} />
+        </Suspense>
+        {globalOverlays}
+      </>
     );
   }
 

@@ -116,7 +116,7 @@
         ]
       },
       {
-        "regex": "^/(menu|galeria|experiencias|chef-franko|reservar|privacy|private-chef-punta-mita|private-chef-nuevo-nayarit|admin)/?$",
+        "regex": "^/(menu|galeria|experiencias|chef-franko|reservar|privacy|concierge|private-chef-punta-mita|private-chef-nuevo-nayarit|admin)/?$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -222,6 +222,14 @@
       {
         "source": "/privacy",
         "destination": "/privacy/index.html"
+      },
+      {
+        "source": "/concierge",
+        "destination": "/concierge/index.html"
+      },
+      {
+        "source": "/es/concierge",
+        "destination": "/es/concierge/index.html"
       }
     ]
   },

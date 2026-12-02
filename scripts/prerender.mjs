@@ -44,6 +44,11 @@ const routes = {
     description:
       'Meet Chef Franko Salgado and discover refined private dining shaped around your guests, setting and celebration.',
   },
+  '/concierge': {
+    title: 'Concierge & Villa Partner Program | Chef Franko Salgado',
+    description:
+      'Recommend Chef Franko Salgado to your villa guests in Punta Mita, Puerto Vallarta and Nuevo Nayarit. Private dining from US$500 per event and a 10% partner commission.',
+  },
   '/privacy': {
     title: 'Aviso de Privacidad | Chef Franko Salgado',
     description:
@@ -88,6 +93,11 @@ const routes = {
     title: 'Chef Franko Salgado | Chef privado en Puerto Vallarta',
     description:
       'Conoce al Chef Franko Salgado y su propuesta de cocina personalizada, ingredientes de temporada y hospitalidad en Puerto Vallarta y Riviera Nayarit.',
+  },
+  '/es/concierge': {
+    title: 'Programa para concierges y villas | Chef Franko Salgado',
+    description:
+      'Recomienda al Chef Franko Salgado a los huéspedes de tus villas en Punta Mita, Puerto Vallarta y Nuevo Nayarit. Cenas privadas desde US$500 por evento y 10% de comisión.',
   },
   '/es/privacy': {
     title: 'Aviso de Privacidad | Chef Franko Salgado',
