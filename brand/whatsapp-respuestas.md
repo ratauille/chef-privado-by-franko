@@ -286,7 +286,7 @@ If anything changes with guests or allergies, let me know today so we can adjust
 
 ### Gracias y reseña · `/gracias`
 
-_La mañana siguiente al evento. Es tu mejor momento para pedir reseña._
+_La mañana siguiente al evento, por WhatsApp. No lo envíes por los mensajes de Airbnb._
 
 **Español**
 
@@ -294,7 +294,7 @@ _La mañana siguiente al evento. Es tu mejor momento para pedir reseña._
 Buenos días, [NOMBRE]. Gracias por recibirnos anoche en su villa; fue un placer cocinar para ustedes.
 
 Si disfrutaron la experiencia, nos ayudaría muchísimo una reseña breve en Google:
-[ENLACE DE RESEÑAS]
+https://g.page/r/CYuA3jWlm9zMEBM/review
 
 Y si vuelven a la Riviera Nayarit, aquí estaremos para su próxima mesa.
 ```
@@ -305,7 +305,7 @@ Y si vuelven a la Riviera Nayarit, aquí estaremos para su próxima mesa.
 Good morning, [NAME]. Thank you for welcoming us to your villa last night; it was a pleasure cooking for you.
 
 If you enjoyed the experience, a short Google review would mean a lot to us:
-[REVIEW LINK]
+https://g.page/r/CYuA3jWlm9zMEBM/review
 
 And whenever you return to Riviera Nayarit, we will be here for your next table.
 ```

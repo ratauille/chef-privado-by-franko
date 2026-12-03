@@ -20,6 +20,8 @@ Chef privado en Punta Mita, Puerto Vallarta y Riviera Nayarit. El Chef Franko Sa
 **Descripción (EN):**
 Private chef in Punta Mita, Puerto Vallarta and Riviera Nayarit. Chef Franko Salgado designs and serves signature dinners in your villa: tasting menus, Pacific seafood, a romantic dinner for two and a Himalayan salt block rib-eye. Includes a bespoke menu, market shopping, plated service and full kitchen cleanup. Bilingual service, with options for allergies, vegetarian and gluten-free diets. Menus from US$95 per person, with a US$500 minimum per event. Book your date on WhatsApp or at chef4youbyfranko.com.
 
+**Enlace para pedir reseñas:** https://g.page/r/CYuA3jWlm9zMEBM/review
+
 **Primera publicación:**
 Nuevo: Rib-eye en piedra de sal del Himalaya, cortado al momento en tu villa. Elige Choice, Black Angus o Wagyu; precio según peso y grado del corte. Escríbenos por WhatsApp para tu fecha.
 

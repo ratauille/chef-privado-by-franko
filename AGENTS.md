@@ -89,6 +89,8 @@ npx firebase-tools hosting:channel:deploy preview --project chef-privado
 | Hosting, rutas y caché | `firebase.json` |
 | Mapa del sitio | `public/sitemap.xml` |
 | Mensajes de WhatsApp y textos de perfiles | `brand/whatsapp-respuestas.md`, `brand/textos-perfiles.md` |
+| Fotos y video para Google Business | `brand/google-business/` (ver `LEEME.md`) |
+| Enlace para pedir reseñas en Google | https://g.page/r/CYuA3jWlm9zMEBM/review |
 
 **Página nueva** = ruta en `src/App.tsx` + metadatos en `pageMetadata.ts` y `prerender.mjs` (EN y ES, más su par en `alternates` para hreflang) + rewrite en `firebase.json` + URL en `public/sitemap.xml`.
 
