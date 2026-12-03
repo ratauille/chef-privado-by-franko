@@ -67,7 +67,7 @@ const copy = {
     privacy: 'Privacy notice',
     alts: {
       hero: 'Chef Franko Salgado with his culinary brigade',
-      exp: ['Signature plate with charred onion purée', 'Pacific shrimp plated in citrus sauce', 'Signature dessert with chocolate cone'],
+      exp: ['Mexican plates with braised meat, mole, pickled onion and charred corn', 'Pacific shrimp plated in citrus sauce', 'Signature dessert with chocolate cone'],
       chef: 'Chef Franko Salgado cooking',
     },
   },
@@ -127,7 +127,7 @@ const copy = {
     privacy: 'Aviso de privacidad',
     alts: {
       hero: 'El Chef Franko Salgado con su brigada culinaria',
-      exp: ['Plato de autor con puré de cebolla tatemada', 'Camarón del Pacífico en salsa de cítricos', 'Postre de autor con cono de chocolate'],
+      exp: ['Platos mexicanos con carne braseada, mole, cebolla encurtida y elote asado', 'Camarón del Pacífico en salsa de cítricos', 'Postre de autor con cono de chocolate'],
       chef: 'El Chef Franko Salgado cocinando',
     },
   },
@@ -135,8 +135,8 @@ const copy = {
 
 const EXP_IMAGES = [
   {
-    src: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
-    srcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    src: '/assets/menu-banquete-real-dc1b563c.webp',
+    srcSet: '/assets/menu-banquete-real-mobile-eafe0943.webp 480w, /assets/menu-banquete-real-640-1ea3ffba.webp 640w, /assets/menu-banquete-real-dc1b563c.webp 840w',
     sizes: '(max-width: 900px) 92vw, 52vw',
   },
   { src: '/assets/img_0849.webp', srcSet: undefined, sizes: undefined },

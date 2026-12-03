@@ -17,32 +17,32 @@ const experienceImages = [
     height: 1120,
   },
   {
-    src: '/assets/cena_degustacion_5_tiempos-desktop.webp',
-    srcSet: '/assets/cena_degustacion_5_tiempos-mobile.webp 480w, /assets/cena_degustacion_5_tiempos-desktop.webp 840w',
+    src: '/assets/menu-banquete-real-dc1b563c.webp',
+    srcSet: '/assets/menu-banquete-real-mobile-eafe0943.webp 480w, /assets/menu-banquete-real-640-1ea3ffba.webp 640w, /assets/menu-banquete-real-dc1b563c.webp 840w',
     sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
     width: 840,
-    height: 1120,
+    height: 938,
   },
   {
-    src: '/assets/pescado-costra-zucchini-48191be0.webp',
-    srcSet: '/assets/pescado-costra-zucchini-mobile-669cacea.webp 480w, /assets/pescado-costra-zucchini-48191be0.webp 616w',
-    sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
-    width: 616,
-    height: 665,
-  },
-  {
-    src: '/assets/belli_pure_cebolla_tatemada-desktop.webp',
-    srcSet: '/assets/belli_pure_cebolla_tatemada-mobile.webp 480w, /assets/belli_pure_cebolla_tatemada-desktop.webp 840w',
+    src: '/assets/cena-romantica-villa-500ae517.webp',
+    srcSet: '/assets/cena-romantica-villa-mobile-c7e5e2f8.webp 480w, /assets/cena-romantica-villa-500ae517.webp 840w',
     sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
     width: 840,
-    height: 1120,
+    height: 829,
   },
   {
-    src: '/assets/creme_brulee_cangrejo_real-desktop.webp',
-    srcSet: '/assets/creme_brulee_cangrejo_real-mobile.webp 480w, /assets/creme_brulee_cangrejo_real-desktop.webp 800w',
+    src: '/assets/ensalada-betabel-grupo-38b3ef44.webp',
+    srcSet: '/assets/ensalada-betabel-grupo-mobile-634e6de2.webp 480w, /assets/ensalada-betabel-grupo-640-51e65d7d.webp 640w, /assets/ensalada-betabel-grupo-38b3ef44.webp 840w',
     sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
-    width: 800,
-    height: 1200,
+    width: 840,
+    height: 992,
+  },
+  {
+    src: '/assets/menu-mar-y-mar-real-bd2aba83.webp',
+    srcSet: '/assets/menu-mar-y-mar-real-mobile-b98ef094.webp 480w, /assets/menu-mar-y-mar-real-640-3bada806.webp 640w, /assets/menu-mar-y-mar-real-bd2aba83.webp 840w',
+    sizes: '(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw',
+    width: 840,
+    height: 903,
   },
   {
     src: '/assets/IMG_1389.webp',
@@ -55,11 +55,11 @@ const experienceImages = [
 
 const experienceImageAlts = [
   'Luxury private banquet dish with edible flowers at a private dinner',
-  'Five-course private tasting dinner in Puerto Vallarta',
-  'Private dining experience prepared by Chef Franko with plated lamb and fish',
-  'Beef tenderloin with avocado mousse, black garlic and roasted carrot',
-  'Crab crème brûlée with smoked fennel and star anise garnish',
-  'Roasted meat with colorful vegetable purees and edible flowers',
+  'Contemporary Mexican plates with braised meat, mole, pickled onion and charred corn',
+  'Table for two by the sea with roses, candles and a plated first course',
+  'Heirloom beet salads with goat cheese plated for a group celebration',
+  'Grilled Pacific shrimp with corn, baby carrot and edible flowers',
+  'Plated course prepared during a private cooking session with Chef Franko',
 ];
 
 export const Experiences: React.FC<ExperiencesProps> = ({ onOpenQuote, isFullView }) => {
