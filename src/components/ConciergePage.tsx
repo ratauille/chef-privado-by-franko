@@ -4,7 +4,6 @@ import { useLanguage } from '../lib/i18n';
 import { submitLead, preloadRecaptchaEnterprise } from '../lib/leadApi';
 import { validateQuoteForm, QUOTE_FORM_FIELDS, type QuoteFormErrors } from '../lib/formValidation';
 import '../styles/home.css';
-import '../styles/concierge.css';
 
 const COMMISSION = '10%';
 

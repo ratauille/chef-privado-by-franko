@@ -88,10 +88,14 @@ export const Experiences: React.FC<ExperiencesProps> = ({ onOpenQuote, isFullVie
               <motion.article
                 key={exp.title}
                 className="rounded-3xl overflow-hidden bg-[#0f3537] border border-[#1d4e50]/90 flex flex-col hover:border-[#e2c48f]/40 transition-all shadow-xl group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
+                {...(i < 3
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 20 },
+                      whileInView: { opacity: 1, y: 0 },
+                      viewport: { once: true },
+                      transition: { delay: (i - 3) * 0.06 },
+                    })}
               >
                 <div className="h-64 overflow-hidden relative">
                   <img

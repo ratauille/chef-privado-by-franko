@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         videoObserver = new IntersectionObserver(([entry]) => {
           if (entry.isIntersecting) void video.play().catch(() => undefined);
           else video.pause();
-        }, { threshold: 0.2 });
+        }, { threshold: 0.01, rootMargin: '300px 0px' });
         videoObserver.observe(video);
       }
     }
@@ -276,10 +276,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
       <div className="cfs-top">
         <section className="cfs-hero" ref={heroRef}>
           <picture>
-            <source media="(max-width: 640px)" srcSet="/assets/chef_franko_team_mobile.webp 640w" sizes="100vw" type="image/webp" />
+            <source media="(max-width: 640px)" srcSet="/assets/chef_franko_team_mobile-c25861aa.webp 640w" sizes="100vw" type="image/webp" />
             <img
-              src="/assets/chef_franko_team.webp"
-              srcSet="/assets/chef_franko_team_mobile.webp 640w, /assets/chef_franko_team.webp 1024w"
+              src="/assets/chef_franko_team-18ee1a3e.webp"
+              srcSet="/assets/chef_franko_team-18ee1a3e.webp 1024w, /assets/chef_franko_team-ab7bbda0.webp 1920w"
               sizes="100vw"
               alt={c.alts.hero}
               width={1024}
@@ -411,8 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               muted
               loop
               playsInline
-              autoPlay
-              preload="metadata"
+              preload="none"
               poster="/assets/tomahawk-villa-poster-b3c90279.webp"
               aria-label={c.videoAlt}
               width={540}

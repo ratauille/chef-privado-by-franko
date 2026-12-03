@@ -106,7 +106,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
               />
               <figcaption className="p-4 sm:p-5 bg-[#0a272a] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#dce6e4]">
                 <span className="inline-flex items-center gap-2 font-semibold text-[#cfe8e4]">
-                  <MapPin className="w-4 h-4 text-[#e04f63] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#f08a99] shrink-0" />
                   {locationKey === 'puntaMita'
                     ? 'Punta Mita · Litibú · Kupuri · Riviera Nayarit'
                     : locationKey === 'nuevoNayarit'
@@ -128,7 +128,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
       <section className="py-20 bg-[#0b2a2b] text-[#eef3f1] border-b border-[#1d4e50]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e04f63]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#f08a99]">
               {locationKey === 'nuevoNayarit'
                 ? lang === 'es'
                   ? 'Comidas Familiares y Grupos'
@@ -180,7 +180,7 @@ export const LocationLandingPage: React.FC<LocationLandingPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#cfe8e4]">
-                <Camera className="w-4 h-4 text-[#e04f63]" />
+                <Camera className="w-4 h-4 text-[#f08a99]" />
                 <span>
                   {lang === 'es' ? 'Galería de la Experiencia' : 'Culinary & Table Gallery'}
                 </span>

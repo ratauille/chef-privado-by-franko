@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, dirname, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import Beasties from 'beasties';
 
 const root = resolve(import.meta.dirname, '..');
 const distDir = join(root, 'dist');
@@ -262,10 +263,21 @@ async function main() {
 
   const serverModule = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
   const template = await readFile(join(distDir, 'index.html'), 'utf8');
+  // Inline the CSS each page needs to paint above the fold; the full stylesheet
+  // then loads without blocking rendering.
+  const beasties = new Beasties({
+    path: distDir,
+    publicPath: '/',
+    preload: 'media',
+    pruneSource: false,
+    reduceInlineStyles: false,
+    logLevel: 'warn',
+  });
 
   for (const [route, meta] of Object.entries(routes)) {
     const rendered = await serverModule.render(route);
-    const document = replaceMeta(template.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`), route, meta);
+    const page = replaceMeta(template.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`), route, meta);
+    const document = await beasties.process(page);
     const outputPath = route === '/' ? join(distDir, 'index.html') : join(distDir, route.slice(1), 'index.html');
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, document, 'utf8');

@@ -1,6 +1,8 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Sparkles } from 'lucide-react';
 import { HomePage } from './components/HomePage';
+// Concierge styles ship with the main stylesheet so the prerendered page paints styled (no layout shift).
+import './styles/concierge.css';
 import { LanguageProvider, useLanguage } from './lib/i18n';
 import { pageMetadata, siteUrl } from './lib/pageMetadata';
 import { servicePages } from './lib/servicePages';

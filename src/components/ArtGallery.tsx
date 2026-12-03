@@ -304,10 +304,6 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           className="mb-12 text-center md:text-left max-w-3xl"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#e2c48f]/40 bg-[#0f3537] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#ebd6ac]">
             <Camera className="h-3.5 w-3.5 text-[#e2c48f]" />
@@ -362,10 +358,14 @@ export const ArtGallery: React.FC<ArtGalleryProps> = ({ onOpenQuote, isFullView 
                 className={`group relative overflow-hidden rounded-2xl border border-[#1d4e50]/90 bg-[#0f3537] ${
                   item.aspect || ''
                 }`}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
+                {...(index < 4
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 24 },
+                      whileInView: { opacity: 1, y: 0 },
+                      viewport: { once: true },
+                      transition: { duration: 0.5, delay: (index - 4) * 0.05 },
+                    })}
                 whileHover={{ scale: 1.01 }}
               >
                 <button

@@ -20,10 +20,6 @@ export const ChefBio: React.FC<ChefBioProps> = ({ onOpenQuote, isFullView }) => 
         {/* Chef Portrait Image */}
         <motion.div
           className="lg:col-span-5"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
         >
           <img
             src="/assets/chef_franko_portrait-desktop.webp"
@@ -42,10 +38,6 @@ export const ChefBio: React.FC<ChefBioProps> = ({ onOpenQuote, isFullView }) => 
         {/* Narrative & Pillars */}
         <motion.div
           className="lg:col-span-7 space-y-6"
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0f3537] border border-[#e2c48f]/40 text-[#ebd6ac] text-xs font-semibold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-[#e2c48f]" />
