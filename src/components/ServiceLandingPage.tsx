@@ -26,7 +26,7 @@ export function ServiceLandingPage({ page, onNavigate }: ServiceLandingPageProps
           <h1 className="font-serif text-4xl font-light text-white sm:text-6xl">{title}</h1>
           <p className="max-w-2xl text-lg leading-relaxed text-[#c9d8d5]">{intro}</p>
           <a
-            href={href('/reservar')}
+            href={`${href('/reservar')}/`}
             onClick={e => go(e, href('/reservar'))}
             className="inline-block rounded-xl bg-gradient-to-r from-[#e2c48f] to-[#b89263] px-6 py-3 font-bold text-sm text-[#0b2a2b] shadow-md hover:brightness-110 transition-all"
           >
@@ -42,8 +42,8 @@ export function ServiceLandingPage({ page, onNavigate }: ServiceLandingPageProps
           ))}
         </div>
         <div className="flex flex-wrap gap-6">
-          <a href={href('/menu')} onClick={e => go(e, href('/menu'))} className="text-[#ebd6ac] underline hover:text-white transition-colors">{lang === 'en' ? 'Explore private chef menus' : 'Explorar menús de chef privado'}</a>
-          <a href={href('/experiencias')} onClick={e => go(e, href('/experiencias'))} className="text-[#ebd6ac] underline hover:text-white transition-colors">{lang === 'en' ? 'Explore all experiences' : 'Explorar todas las experiencias'}</a>
+          <a href={`${href('/menu')}/`} onClick={e => go(e, href('/menu'))} className="text-[#ebd6ac] underline hover:text-white transition-colors">{lang === 'en' ? 'Explore private chef menus' : 'Explorar menús de chef privado'}</a>
+          <a href={`${href('/experiencias')}/`} onClick={e => go(e, href('/experiencias'))} className="text-[#ebd6ac] underline hover:text-white transition-colors">{lang === 'en' ? 'Explore all experiences' : 'Explorar todas las experiencias'}</a>
         </div>
       </article>
     </div>

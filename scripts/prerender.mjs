@@ -277,7 +277,11 @@ async function main() {
   for (const [route, meta] of Object.entries(routes)) {
     const rendered = await serverModule.render(route);
     const page = replaceMeta(template.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`), route, meta);
-    const document = await beasties.process(page);
+    // React 18 streaming can emit a stray NUL byte when a multi-byte character
+    // lands on its 2 KB chunk boundary; the character itself stays intact.
+    const nulCount = (page.match(/\u0000/g) || []).length;
+    if (nulCount) console.warn(`[prerender] removed ${nulCount} stray NUL byte(s) in ${route}`);
+    const document = await beasties.process(page.replace(/\u0000/g, ''));
     const outputPath = route === '/' ? join(distDir, 'index.html') : join(distDir, route.slice(1), 'index.html');
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, document, 'utf8');

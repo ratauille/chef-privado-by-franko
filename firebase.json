@@ -143,6 +143,148 @@
         ]
       }
     ],
+    "redirects": [
+      {
+        "regex": "^/chef-franko(\\.html)?$",
+        "destination": "/chef-franko/",
+        "type": 301
+      },
+      {
+        "regex": "^/concierge(\\.html)?$",
+        "destination": "/concierge/",
+        "type": 301
+      },
+      {
+        "regex": "^/cooking-classes-puerto-vallarta(\\.html)?$",
+        "destination": "/cooking-classes-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/es(\\.html)?$",
+        "destination": "/es/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/cena-privada-en-villa(\\.html)?$",
+        "destination": "/es/cena-privada-en-villa/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/cena-romantica-puerto-vallarta(\\.html)?$",
+        "destination": "/es/cena-romantica-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/chef-franko(\\.html)?$",
+        "destination": "/es/chef-franko/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/chef-privado-nuevo-nayarit(\\.html)?$",
+        "destination": "/es/chef-privado-nuevo-nayarit/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/chef-privado-puerto-vallarta(\\.html)?$",
+        "destination": "/es/chef-privado-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/chef-privado-punta-mita(\\.html)?$",
+        "destination": "/es/chef-privado-punta-mita/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/clases-de-cocina-puerto-vallarta(\\.html)?$",
+        "destination": "/es/clases-de-cocina-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/concierge(\\.html)?$",
+        "destination": "/es/concierge/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/experiencias(\\.html)?$",
+        "destination": "/es/experiencias/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/galeria(\\.html)?$",
+        "destination": "/es/galeria/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/menu(\\.html)?$",
+        "destination": "/es/menu/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/privacy(\\.html)?$",
+        "destination": "/es/privacy/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/reservar(\\.html)?$",
+        "destination": "/es/reservar/",
+        "type": 301
+      },
+      {
+        "regex": "^/experiencias(\\.html)?$",
+        "destination": "/experiencias/",
+        "type": 301
+      },
+      {
+        "regex": "^/galeria(\\.html)?$",
+        "destination": "/galeria/",
+        "type": 301
+      },
+      {
+        "regex": "^/menu(\\.html)?$",
+        "destination": "/menu/",
+        "type": 301
+      },
+      {
+        "regex": "^/privacy(\\.html)?$",
+        "destination": "/privacy/",
+        "type": 301
+      },
+      {
+        "regex": "^/private-chef-nuevo-nayarit(\\.html)?$",
+        "destination": "/private-chef-nuevo-nayarit/",
+        "type": 301
+      },
+      {
+        "regex": "^/private-chef-puerto-vallarta(\\.html)?$",
+        "destination": "/private-chef-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/private-chef-punta-mita(\\.html)?$",
+        "destination": "/private-chef-punta-mita/",
+        "type": 301
+      },
+      {
+        "regex": "^/private-villa-dinner(\\.html)?$",
+        "destination": "/private-villa-dinner/",
+        "type": 301
+      },
+      {
+        "regex": "^/reservar(\\.html)?$",
+        "destination": "/reservar/",
+        "type": 301
+      },
+      {
+        "regex": "^/romantic-dinner-puerto-vallarta(\\.html)?$",
+        "destination": "/romantic-dinner-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/index\\.html$",
+        "destination": "/",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "/api/lead",
@@ -157,92 +299,12 @@
         "destination": "/ai-catalog.json"
       },
       {
-        "source": "/es",
-        "destination": "/es/index.html"
-      },
-      {
-        "source": "/es/chef-privado-punta-mita",
-        "destination": "/es/chef-privado-punta-mita/index.html"
-      },
-      {
-        "source": "/es/chef-privado-nuevo-nayarit",
-        "destination": "/es/chef-privado-nuevo-nayarit/index.html"
-      },
-      {
-        "source": "/es/menu",
-        "destination": "/es/menu/index.html"
-      },
-      {
-        "source": "/es/galeria",
-        "destination": "/es/galeria/index.html"
-      },
-      {
-        "source": "/es/experiencias",
-        "destination": "/es/experiencias/index.html"
-      },
-      {
-        "source": "/es/chef-franko",
-        "destination": "/es/chef-franko/index.html"
-      },
-      {
-        "source": "/es/reservar",
-        "destination": "/es/reservar/index.html"
-      },
-      {
-        "source": "/es/privacy",
-        "destination": "/es/privacy/index.html"
-      },
-      {
         "source": "/admin",
         "destination": "/index.html"
       },
       {
         "source": "/admin/**",
         "destination": "/index.html"
-      },
-      {
-        "source": "/private-chef-punta-mita",
-        "destination": "/private-chef-punta-mita/index.html"
-      },
-      {
-        "source": "/private-chef-nuevo-nayarit",
-        "destination": "/private-chef-nuevo-nayarit/index.html"
-      },
-      {
-        "source": "/private-chef-puerto-vallarta",
-        "destination": "/private-chef-puerto-vallarta/index.html"
-      },
-      {
-        "source": "/menu",
-        "destination": "/menu/index.html"
-      },
-      {
-        "source": "/galeria",
-        "destination": "/galeria/index.html"
-      },
-      {
-        "source": "/experiencias",
-        "destination": "/experiencias/index.html"
-      },
-      {
-        "source": "/chef-franko",
-        "destination": "/chef-franko/index.html"
-      },
-      {
-        "source": "/reservar",
-        "destination": "/reservar/index.html"
-      },
-      {
-        "source": "/privacy",
-        "destination": "/privacy/index.html"
-      },
-      {
-        "source": "/concierge",
-        "destination": "/concierge/index.html"
-      },
-      {
-        "source": "/es/concierge",
-        "destination": "/es/concierge/index.html"
       }
     ]
   },
