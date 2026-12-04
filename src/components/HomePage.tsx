@@ -38,6 +38,9 @@ const copy = {
     ],
     incEyebrow: 'What is included',
     incTitle: 'You simply arrive at the table.',
+    incLead: 'From the morning market to the last glass, Chef Franko and his brigade take care of everything, so you and your guests only enjoy the evening.',
+    incPrice: 'Menus from US$95 per person · US$500 minimum per event',
+    incCta: 'See the menus →',
     inc: [
       ['Bespoke menu', 'Built around each guest’s tastes, allergies and diets.'],
       ['Market of the day', 'Local catch, prime cuts and regional produce.'],
@@ -100,6 +103,9 @@ const copy = {
     ],
     incEyebrow: 'Qué incluye',
     incTitle: 'Tú solo llegas a la mesa.',
+    incLead: 'Del mercado de la mañana a la última copa, el Chef Franko y su brigada se encargan de todo para que tú y tus invitados solo disfruten la noche.',
+    incPrice: 'Menús desde US$95 por persona · mínimo US$500 por evento',
+    incCta: 'Ver los menús →',
     inc: [
       ['Menú a medida', 'Según gustos, alergias y dietas de cada invitado.'],
       ['Mercado del día', 'Pesca local, cortes selectos y producto regional.'],
@@ -457,6 +463,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             <div data-reveal>
               <span className="cfs-eyebrow">{c.incEyebrow}</span>
               <h2 id="cfs-inc-title" className="cfs-h2">{c.incTitle}</h2>
+              <p className="cfs-inc-lead">{c.incLead}</p>
+              <p className="cfs-inc-price">{c.incPrice}</p>
+              <a className="cfs-inc-link" href="/menu/" onClick={event => go(event, '/menu')}>{c.incCta}</a>
             </div>
             <ul>
               {c.inc.map(([title, desc], index) => (

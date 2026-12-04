@@ -97,9 +97,13 @@
 @media (hover: none) { .cfs-card .go { opacity: 1; transform: none; } }
 
 .cfs-inc { background: var(--cfs-sea); color: #eaf0ee; border-radius: 28px; margin: 0 18px; padding: 110px 0; }
-.cfs-inc .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 80px; }
+.cfs-inc .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 80px; align-items: center; }
 .cfs-inc .cfs-eyebrow { color: var(--cfs-sand); }
 .cfs-inc .cfs-h2 { color: #fff; }
+.cfs-inc-lead { color: #bfd0cd; font-size: 17px; margin: 22px 0 0; max-width: 380px; }
+.cfs-inc-price { color: var(--cfs-sand); font-size: 14px; letter-spacing: .02em; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(234, 240, 238, .2); max-width: 380px; }
+.cfs .cfs-inc-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(233, 211, 168, .5); }
+.cfs .cfs-inc-link:hover { color: var(--cfs-sand); }
 .cfs-inc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; }
 .cfs-inc li { padding: 26px 0; border-bottom: 1px solid rgba(234, 240, 238, .2); }
 .cfs-inc li b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; color: #fff; margin-bottom: 6px; }
