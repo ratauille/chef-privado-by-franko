@@ -159,12 +159,12 @@ const EXP_IMAGES = [
   },
   {
     src: '/assets/camarones-mesa-640-bed7346a.webp',
-    srcSet: '/assets/camarones-mesa-480-3ce94825.webp 480w, /assets/camarones-mesa-640-bed7346a.webp 640w, /assets/img_0849.webp 683w',
+    srcSet: '/assets/camarones-mesa-480-3ce94825.webp 480w, /assets/camarones-mesa-640-bed7346a.webp 640w',
     sizes: '(max-width: 900px) calc(100vw - 44px), min(40vw, 560px)',
   },
   {
     src: '/assets/dessert_chocolate_cone-640-f5fbb875.webp',
-    srcSet: '/assets/dessert_chocolate_cone-mobile.webp 480w, /assets/dessert_chocolate_cone-640-f5fbb875.webp 640w, /assets/dessert_chocolate_cone-desktop.webp 1024w',
+    srcSet: '/assets/dessert_chocolate_cone-mobile.webp 480w, /assets/dessert_chocolate_cone-640-f5fbb875.webp 640w, /assets/dessert_chocolate_cone-720-64c649e8.webp 720w, /assets/dessert_chocolate_cone-desktop.webp 1024w',
     sizes: '(max-width: 900px) calc(100vw - 44px), min(40vw, 560px)',
   },
 ];
