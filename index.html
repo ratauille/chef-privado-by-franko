@@ -133,6 +133,20 @@
         // Most visitors interact with the page; passive visitors still get
         // measurement after a long idle delay without competing with LCP/TBT.
         window.setTimeout(loadAnalytics, 10000);
+
+        // WhatsApp is the main conversion: measure every click on a wa.me /
+        // api.whatsapp.com link (GA4 + Google Ads, and Meta Pixel once installed).
+        document.addEventListener('click', function(e) {
+          var link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
+          if (!link) return;
+          loadAnalytics();
+          window.trackGA4Event('contact_whatsapp', {
+            link_id: link.id || '',
+            page_path: location.pathname,
+            transport_type: 'beacon'
+          });
+          if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+        }, { capture: true });
       })();
     </script>
   </head>
