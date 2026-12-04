@@ -94,7 +94,12 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Meta Pixel stub: queues calls until fbevents.js loads (deferred below).
+      !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+      fbq('init', '2595513537587839');
+      fbq('track', 'PageView');
       window.trackGA4Event = function(eventName, params) {
+        if (eventName === 'generate_lead') fbq('track', 'Lead');
         if (typeof gtag === 'function') {
           gtag('event', eventName, Object.assign({
             send_to: ['G-X4T0SBCQVF', 'G-8HG2KGJPEB', 'AW-18238345793']
@@ -123,6 +128,11 @@
           gtmScript.async = true;
           gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TRBSB34P';
           document.head.appendChild(gtmScript);
+
+          var fbScript = document.createElement('script');
+          fbScript.async = true;
+          fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+          document.head.appendChild(fbScript);
         }
 
         var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
@@ -145,7 +155,7 @@
             page_path: location.pathname,
             transport_type: 'beacon'
           });
-          if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+          window.fbq('track', 'Contact');
         }, { capture: true });
       })();
     </script>

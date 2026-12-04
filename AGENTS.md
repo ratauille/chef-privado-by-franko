@@ -91,6 +91,7 @@ npx firebase-tools hosting:channel:deploy preview --project chef-privado
 | Mensajes de WhatsApp y textos de perfiles | `brand/whatsapp-respuestas.md`, `brand/textos-perfiles.md` |
 | Fotos y video para Google Business | `brand/google-business/` (ver `LEEME.md`) |
 | Enlace para pedir reseñas en Google | https://g.page/r/CYuA3jWlm9zMEBM/review |
+| Analítica y píxeles | `index.html`: GA4, Google Ads `AW-18238345793`, GTM y Meta Pixel `2595513537587839` (carga diferida). Eventos: `contact_whatsapp`/`Contact` (clic a WhatsApp), `generate_lead`/`Lead` (formularios) |
 
 **Página nueva** = ruta en `src/App.tsx` + metadatos en `pageMetadata.ts` y `prerender.mjs` (EN y ES, más su par en `alternates` para hreflang) + rewrite en `firebase.json` + URL en `public/sitemap.xml`.
 
