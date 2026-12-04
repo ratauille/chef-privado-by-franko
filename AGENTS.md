@@ -107,3 +107,4 @@ npx firebase-tools hosting:channel:deploy preview --project chef-privado
 - Enviar `https://chef4youbyfranko.com/sitemap.xml` en Google Search Console.
 - Crear/actualizar Google Business con el nombre **Chef Franko Salgado**.
 - Aviso de privacidad: faltan datos legales (responsable y domicilio).
+- **Después del 1 de enero:** quitar la franja de temporada `cfs-holiday` de `src/components/HomePage.tsx` (la página de Navidad/Año Nuevo puede quedarse para la próxima temporada).

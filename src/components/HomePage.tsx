@@ -37,6 +37,10 @@ const copy = {
       { tag: '03 · Mornings by the sea', title: 'Villa Brunch by Franko', desc: 'A signature brunch served on your terrace, unhurried.', go: 'Request this brunch' },
     ],
     incEyebrow: 'What is included',
+    holidayTag: 'Season 2026',
+    holidayText: 'Christmas Eve & New Year’s Eve in your villa · Limited dates',
+    holidayCta: 'See holiday dinners →',
+    holidayHref: '/christmas-new-year-private-chef-puerto-vallarta',
     incTitle: 'You simply arrive at the table.',
     incLead: 'From the morning market to the last glass, Chef Franko and his brigade take care of everything, so you and your guests only enjoy the evening.',
     incPrice: 'Menus from US$95 per person · US$500 minimum per event',
@@ -102,6 +106,10 @@ const copy = {
       { tag: '03 · Mañanas frente al mar', title: 'Villa Brunch by Franko', desc: 'Brunch de autor servido en tu terraza, sin prisas.', go: 'Solicitar este brunch' },
     ],
     incEyebrow: 'Qué incluye',
+    holidayTag: 'Temporada 2026',
+    holidayText: 'Nochebuena y Año Nuevo en tu villa · Fechas limitadas',
+    holidayCta: 'Ver cenas de fiestas →',
+    holidayHref: '/es/chef-privado-navidad-ano-nuevo-puerto-vallarta',
     incTitle: 'Tú solo llegas a la mesa.',
     incLead: 'Del mercado de la mañana a la última copa, el Chef Franko y su brigada se encargan de todo para que tú y tus invitados solo disfruten la noche.',
     incPrice: 'Menús desde US$95 por persona · mínimo US$500 por evento',
@@ -457,6 +465,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             );
           })}
         </div>
+
+        {/* Seasonal banner: remove after January 1 (see AGENTS.md). */}
+        <aside className="cfs-wrap cfs-holiday" aria-label={c.holidayText}>
+          <a href={`${c.holidayHref}/`} onClick={event => go(event, c.holidayHref)}>
+            <span className="tag">{c.holidayTag}</span>
+            <span className="txt">{c.holidayText}</span>
+            <span className="go">{c.holidayCta}</span>
+          </a>
+        </aside>
 
         <section className="cfs-inc" aria-labelledby="cfs-inc-title">
           <div className="cfs-wrap grid">

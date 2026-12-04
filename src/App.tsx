@@ -57,6 +57,7 @@ const ES_ROUTE_ALIASES: Record<string, string> = {
   '/es/cena-privada-en-villa': '/private-villa-dinner',
   '/es/cena-romantica-puerto-vallarta': '/romantic-dinner-puerto-vallarta',
   '/es/clases-de-cocina-puerto-vallarta': '/cooking-classes-puerto-vallarta',
+  '/es/chef-privado-navidad-ano-nuevo-puerto-vallarta': '/christmas-new-year-private-chef-puerto-vallarta',
 };
 
 const resolveRoutePath = (path: string) => {

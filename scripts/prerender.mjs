@@ -40,6 +40,11 @@ const routes = {
     description:
       'Celebrate an anniversary or special evening with a chef-prepared dinner for two at your Puerto Vallarta villa or condo.',
   },
+  '/christmas-new-year-private-chef-puerto-vallarta': {
+    title: 'Christmas & New Year’s Eve Private Chef in Puerto Vallarta | Chef Franko Salgado',
+    description:
+      'Christmas Eve or New Year’s Eve dinner cooked and served in your villa in Puerto Vallarta, Punta Mita and Riviera Nayarit. Menus from US$95 per person. Limited dates.',
+  },
   '/cooking-classes-puerto-vallarta': {
     title: 'Private Cooking Classes in Puerto Vallarta',
     description:
@@ -116,6 +121,12 @@ const routes = {
       'Celebra un aniversario o una noche especial con una cena para dos preparada por Chef Franko en tu villa o departamento en Puerto Vallarta.',
     lang: 'es',
   },
+  '/es/chef-privado-navidad-ano-nuevo-puerto-vallarta': {
+    title: 'Chef privado para Navidad y Año Nuevo en Puerto Vallarta | Chef Franko Salgado',
+    description:
+      'Cena de Nochebuena o Año Nuevo preparada y servida en tu villa en Puerto Vallarta, Punta Mita y Riviera Nayarit. Menús desde US$95 por persona. Fechas limitadas.',
+    lang: 'es',
+  },
   '/es/clases-de-cocina-puerto-vallarta': {
     title: 'Clases privadas de cocina en Puerto Vallarta',
     description:
@@ -183,6 +194,7 @@ function replaceMeta(html, route, meta) {
     '/private-villa-dinner': '/es/cena-privada-en-villa',
     '/romantic-dinner-puerto-vallarta': '/es/cena-romantica-puerto-vallarta',
     '/cooking-classes-puerto-vallarta': '/es/clases-de-cocina-puerto-vallarta',
+    '/christmas-new-year-private-chef-puerto-vallarta': '/es/chef-privado-navidad-ano-nuevo-puerto-vallarta',
     '/menu': '/es/menu',
     '/galeria': '/es/galeria',
     '/experiencias': '/es/experiencias',

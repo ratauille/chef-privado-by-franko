@@ -170,6 +170,16 @@
         "type": 301
       },
       {
+        "regex": "^/christmas-new-year-private-chef-puerto-vallarta(\\.html)?$",
+        "destination": "/christmas-new-year-private-chef-puerto-vallarta/",
+        "type": 301
+      },
+      {
+        "regex": "^/es/chef-privado-navidad-ano-nuevo-puerto-vallarta(\\.html)?$",
+        "destination": "/es/chef-privado-navidad-ano-nuevo-puerto-vallarta/",
+        "type": 301
+      },
+      {
         "regex": "^/es/cena-romantica-puerto-vallarta(\\.html)?$",
         "destination": "/es/cena-romantica-puerto-vallarta/",
         "type": 301
