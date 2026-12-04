@@ -46,6 +46,8 @@ const copy = {
     ],
     areasEyebrow: 'Destinations',
     areasTitle: 'We cook where you stay.',
+    areasLead: 'Your villa becomes the restaurant. We bring the brigade, the market produce and the full service anywhere in Banderas Bay, from Mismaloya to Punta Mita.',
+    areasCta: 'Ask about your area on WhatsApp →',
     chefEyebrow: 'The Chef',
     chefTitle: 'Fine dining with the warmth of someone welcoming you home.',
     chefP1: 'With classical training at Le Cordon Bleu and years leading luxury hospitality kitchens, Chef Franko Salgado brings fine-dining standards into private residences.',
@@ -106,6 +108,8 @@ const copy = {
     ],
     areasEyebrow: 'Destinos',
     areasTitle: 'Cocinamos donde te hospedas.',
+    areasLead: 'Tu villa se convierte en el restaurante. Llevamos la brigada, el producto del mercado y el servicio completo a toda la Bahía de Banderas, de Mismaloya a Punta Mita.',
+    areasCta: 'Pregunta por tu zona en WhatsApp →',
     chefEyebrow: 'El Chef',
     chefTitle: 'Alta cocina con la calidez de quien te recibe en casa.',
     chefP1: 'Con formación clásica en Le Cordon Bleu y años al frente de cocinas de hospitalidad de lujo, el Chef Franko Salgado lleva estándares de alta cocina a residencias privadas.',
@@ -466,9 +470,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
         </section>
 
         <section className="cfs-wrap cfs-section" id="destinations" aria-labelledby="cfs-areas-title">
-          <div data-reveal>
-            <span className="cfs-eyebrow">{c.areasEyebrow}</span>
-            <h2 id="cfs-areas-title" className="cfs-h2">{c.areasTitle}</h2>
+          <div className="cfs-areas-head">
+            <div data-reveal>
+              <span className="cfs-eyebrow">{c.areasEyebrow}</span>
+              <h2 id="cfs-areas-title" className="cfs-h2">{c.areasTitle}</h2>
+            </div>
+            <div data-reveal style={{ '--d': '.12s' } as React.CSSProperties}>
+              <p>{c.areasLead}</p>
+              <a id="areas-whatsapp-link" href={waHref} target="_blank" rel="noopener noreferrer">{c.areasCta}</a>
+            </div>
           </div>
           <div className="cfs-areas">
             {t.home.destinations.map((dest, index) => (
