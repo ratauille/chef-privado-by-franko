@@ -145,6 +145,21 @@
     ],
     "redirects": [
       {
+        "regex": "^/chef-privado-punta-mita(/|\\.html)?$",
+        "destination": "/es/chef-privado-punta-mita/",
+        "type": 301
+      },
+      {
+        "regex": "^/chef-privado-nuevo-nayarit(/|\\.html)?$",
+        "destination": "/es/chef-privado-nuevo-nayarit/",
+        "type": 301
+      },
+      {
+        "regex": "^/chef-privado-puerto-vallarta(/|\\.html)?$",
+        "destination": "/es/chef-privado-puerto-vallarta/",
+        "type": 301
+      },
+      {
         "regex": "^/chef-franko(\\.html)?$",
         "destination": "/chef-franko/",
         "type": 301

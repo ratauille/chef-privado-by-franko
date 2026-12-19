@@ -62,10 +62,13 @@ const copy = {
     chefLink: 'Meet Chef Franko',
     reviewsEyebrow: 'Guest reviews',
     reviewsTitle: 'What our guests say.',
-    reviewsSummary: '5.0 · verified Airbnb reviews',
+    reviewsSummary: '5.0 · guest reviews',
     reviewsStarsLabel: '5 out of 5 stars',
     reviewsSource: 'Airbnb review',
     reviewsLink: 'See all reviews on Airbnb →',
+    featuredQuote: 'We hired Chef Franko Salgado of Chef4You for a private birthday dinner at our condo in Puerto Vallarta, and he gave us the best meal of our trip. He had a last-minute scheduling issue with his sous chef and ended up cooking the entire dinner solo, including cleanup. He handled it without missing a beat. Course after course came out beautifully plated, the kind of presentation you would expect from a fine dining restaurant, not a home kitchen. We started with a bright, fresh ceviche, then tuna tataki with a beet-mango gazpacho. A shrimp taco on blue corn with fried local queso was a standout. The main course, grilled sea bass with shrimp in a rich champagne butter sauce, was cooked perfectly. He finished with a homemade tres leches birthday cake with fresh berries, made from scratch. Talented chef, beautiful food, and someone who clearly cares about the people he is cooking for. We would book him again without hesitation and recommend him to anyone looking for a private chef in Puerto Vallarta.',
+    featuredMeta: 'Birthday dinner in Puerto Vallarta · December 2026',
+    featuredSource: 'Direct booking',
     faqEyebrow: 'Questions',
     ctaEyebrow: 'Reservations',
     ctaTitle: 'Book the evening',
@@ -131,10 +134,13 @@ const copy = {
     chefLink: 'Conocer al Chef Franko',
     reviewsEyebrow: 'Reseñas',
     reviewsTitle: 'Lo que dicen nuestros invitados.',
-    reviewsSummary: '5.0 · reseñas verificadas de Airbnb',
+    reviewsSummary: '5.0 · reseñas de invitados',
     reviewsStarsLabel: '5 de 5 estrellas',
     reviewsSource: 'Reseña de Airbnb · traducción de Airbnb del inglés',
     reviewsLink: 'Ver todas las reseñas en Airbnb →',
+    featuredQuote: 'Contratamos al Chef Franko Salgado de Chef4You para una cena privada de cumpleaños en nuestro condominio en Puerto Vallarta, y nos dio la mejor comida de nuestro viaje. Tuvo un imprevisto de último minuto con su sous chef y terminó cocinando toda la cena solo, incluida la limpieza. Lo manejó sin perder el ritmo. Tiempo tras tiempo, los platos salieron bellamente emplatados, con la presentación que esperarías de un restaurante de alta cocina, no de una cocina de casa. Empezamos con un ceviche fresco y brillante, luego tataki de atún con gazpacho de betabel y mango. Un taco de camarón en tortilla de maíz azul con queso local frito fue lo más destacado. El plato fuerte, robalo a la parrilla con camarones en una rica salsa de mantequilla al champaña, estaba perfectamente cocinado. Cerró con un pastel de tres leches de cumpleaños hecho en casa con frutos rojos frescos, preparado desde cero. Un chef talentoso, comida hermosa y alguien a quien claramente le importan las personas para quienes cocina. Lo volveríamos a contratar sin dudarlo y lo recomendamos a cualquiera que busque un chef privado en Puerto Vallarta.',
+    featuredMeta: 'Cena de cumpleaños en Puerto Vallarta · diciembre de 2026',
+    featuredSource: 'Reserva directa · traducción del inglés',
     faqEyebrow: 'Preguntas',
     ctaEyebrow: 'Reservaciones',
     ctaTitle: 'Reserva la noche',
@@ -554,6 +560,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
             </p>
           </div>
           <div className="cfs-reviews-grid">
+            <figure className="cfs-review cfs-review-featured" data-reveal>
+              <span className="cfs-stars" role="img" aria-label={c.reviewsStarsLabel}>★★★★★</span>
+              <blockquote>“{c.featuredQuote}”</blockquote>
+              <figcaption>
+                <b>Charles</b>
+                <span>{c.featuredMeta}</span>
+                <span className="cfs-review-src">{c.featuredSource}</span>
+              </figcaption>
+            </figure>
             {[
               [t.home.testimonialQuote3, t.home.testimonialAuthor3, t.home.testimonialOrigin3, t.home.testimonialDate3],
               [t.home.testimonialQuote2, t.home.testimonialAuthor2, t.home.testimonialOrigin2, t.home.testimonialDate2],

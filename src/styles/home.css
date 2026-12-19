@@ -148,6 +148,8 @@
 .cfs-review figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--cfs-muted); border-top: 1px solid var(--cfs-line); padding-top: 14px; }
 .cfs-review figcaption b { color: var(--cfs-ink); font-size: 16px; }
 .cfs-review-src { font-size: 12px; }
+.cfs-review-featured { grid-column: 1 / -1; padding: 40px; }
+.cfs-review-featured blockquote { font-size: 23px; max-width: 64em; }
 .cfs-reviews-link { margin: 28px 0 0; }
 .cfs-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 80px; padding-bottom: 120px; }
 .cfs-faq details { border-bottom: 1px solid var(--cfs-line); padding: 22px 0; }
@@ -232,6 +234,8 @@ html.js .cfs:not(.cfs-ready) [data-reveal] { animation: cfsReveal .6s ease 3s fo
   .cfs-areas-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .cfs-areas-head p { font-size: 17px; }
   .cfs-reviews-grid { grid-template-columns: minmax(0, 1fr); }
+  .cfs-review-featured { padding: 30px; }
+  .cfs-review-featured blockquote { font-size: 21px; }
   .cfs-chef, .cfs-faq { padding-bottom: 80px; }
   .cfs-cta { margin: 0 10px 10px; padding: 100px 0; border-radius: 22px; }
   .cfs-float nav { display: none; }
