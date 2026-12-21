@@ -142,7 +142,7 @@ function AppContent({ initialPath }: AppProps) {
 
   const navigateTo = (path: string) => {
     const normalizedPath = normalizePathname(path);
-    window.history.pushState({}, '', normalizedPath);
+    window.history.pushState({}, '', normalizedPath === '/' ? '/' : `${normalizedPath}/`);
     setPathname(normalizedPath);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onNavigate) {
       onNavigate(path);
     } else {
-      window.history.pushState({}, '', path);
+      window.history.pushState({}, '', path === '/' ? '/' : `${path}/`);
       window.dispatchEvent(new Event('popstate'));
     }
   };
