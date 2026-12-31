@@ -69,6 +69,10 @@ const copy = {
     featuredQuote: 'We hired Chef Franko Salgado of Chef4You for a private birthday dinner at our condo in Puerto Vallarta, and he gave us the best meal of our trip. He had a last-minute scheduling issue with his sous chef and ended up cooking the entire dinner solo, including cleanup. He handled it without missing a beat. Course after course came out beautifully plated, the kind of presentation you would expect from a fine dining restaurant, not a home kitchen. We started with a bright, fresh ceviche, then tuna tataki with a beet-mango gazpacho. A shrimp taco on blue corn with fried local queso was a standout. The main course, grilled sea bass with shrimp in a rich champagne butter sauce, was cooked perfectly. He finished with a homemade tres leches birthday cake with fresh berries, made from scratch. Talented chef, beautiful food, and someone who clearly cares about the people he is cooking for. We would book him again without hesitation and recommend him to anyone looking for a private chef in Puerto Vallarta.',
     featuredMeta: 'Birthday dinner in Puerto Vallarta · December 2026',
     featuredSource: 'Direct booking',
+    googleQuote: 'Chef Franko went above and beyond for my group and I while we were visiting Sayulita, Mexico for my 30th birthday this past November. His sous chef and him travelled to our Villa to set up a four course meal, with drinks, that had so much thought, expertise, and beautiful plating in every aspect of the dinner. Thank you so much Chef Franko for an amazing private dinner experience that we will not soon forget. If you are looking for a special culinary experience for your group in the Jalisco region, look no further.',
+    googleOrigin: '30th birthday in Sayulita',
+    googleDate: 'November 2026',
+    googleSource: 'Google review',
     faqEyebrow: 'Questions',
     ctaEyebrow: 'Reservations',
     ctaTitle: 'Book the evening',
@@ -141,6 +145,10 @@ const copy = {
     featuredQuote: 'Contratamos al Chef Franko Salgado de Chef4You para una cena privada de cumpleaños en nuestro condominio en Puerto Vallarta, y nos dio la mejor comida de nuestro viaje. Tuvo un imprevisto de último minuto con su sous chef y terminó cocinando toda la cena solo, incluida la limpieza. Lo manejó sin perder el ritmo. Tiempo tras tiempo, los platos salieron bellamente emplatados, con la presentación que esperarías de un restaurante de alta cocina, no de una cocina de casa. Empezamos con un ceviche fresco y brillante, luego tataki de atún con gazpacho de betabel y mango. Un taco de camarón en tortilla de maíz azul con queso local frito fue lo más destacado. El plato fuerte, robalo a la parrilla con camarones en una rica salsa de mantequilla al champaña, estaba perfectamente cocinado. Cerró con un pastel de tres leches de cumpleaños hecho en casa con frutos rojos frescos, preparado desde cero. Un chef talentoso, comida hermosa y alguien a quien claramente le importan las personas para quienes cocina. Lo volveríamos a contratar sin dudarlo y lo recomendamos a cualquiera que busque un chef privado en Puerto Vallarta.',
     featuredMeta: 'Cena de cumpleaños en Puerto Vallarta · diciembre de 2026',
     featuredSource: 'Reserva directa · traducción del inglés',
+    googleQuote: 'El Chef Franko fue mucho más allá de lo esperado para mi grupo y para mí cuando visitamos Sayulita, México, por mi cumpleaños número 30 el pasado noviembre. Él y su sous chef viajaron hasta nuestra villa para montar una cena de cuatro tiempos, con bebidas, con muchísima intención, experiencia y un emplatado precioso en cada detalle de la cena. Muchas gracias, Chef Franko, por una experiencia de cena privada increíble que no olvidaremos pronto. Si buscas una experiencia culinaria especial para tu grupo en la región de Jalisco, no busques más.',
+    googleOrigin: 'Cumpleaños número 30 en Sayulita',
+    googleDate: 'noviembre de 2026',
+    googleSource: 'Reseña de Google · traducción del inglés',
     faqEyebrow: 'Preguntas',
     ctaEyebrow: 'Reservaciones',
     ctaTitle: 'Reserva la noche',
@@ -570,17 +578,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               </figcaption>
             </figure>
             {[
-              [t.home.testimonialQuote3, t.home.testimonialAuthor3, t.home.testimonialOrigin3, t.home.testimonialDate3],
-              [t.home.testimonialQuote2, t.home.testimonialAuthor2, t.home.testimonialOrigin2, t.home.testimonialDate2],
-              [t.home.testimonialQuote, t.home.testimonialAuthor, t.home.testimonialOrigin, t.home.testimonialDate],
-            ].map(([quote, author, origin, date], index) => (
+              [`“${c.googleQuote}”`, 'Mona M.', c.googleOrigin, c.googleDate, c.googleSource],
+              [t.home.testimonialQuote3, t.home.testimonialAuthor3, t.home.testimonialOrigin3, t.home.testimonialDate3, c.reviewsSource],
+              [t.home.testimonialQuote2, t.home.testimonialAuthor2, t.home.testimonialOrigin2, t.home.testimonialDate2, c.reviewsSource],
+              [t.home.testimonialQuote, t.home.testimonialAuthor, t.home.testimonialOrigin, t.home.testimonialDate, c.reviewsSource],
+            ].map(([quote, author, origin, date, source], index) => (
               <figure key={author} className="cfs-review" data-reveal style={{ '--d': `${index * 0.1}s` } as React.CSSProperties}>
                 <span className="cfs-stars" role="img" aria-label={c.reviewsStarsLabel}>★★★★★</span>
                 <blockquote>{quote}</blockquote>
                 <figcaption>
                   <b>{author}</b>
                   <span>{origin} · {date}</span>
-                  <span className="cfs-review-src">{c.reviewsSource}</span>
+                  <span className="cfs-review-src">{source}</span>
                 </figcaption>
               </figure>
             ))}
