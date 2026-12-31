@@ -14,7 +14,7 @@ const SMS_REMINDER_SCRIPT_ID = 'smsreminder-inline-button-script';
 
 export const ReservationPage: React.FC = () => {
   const { t, lang } = useLanguage();
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('en-CA');
   const submittingRef = useRef(false);
 
   const [formData, setFormData] = useState(() => {
@@ -39,10 +39,23 @@ export const ReservationPage: React.FC = () => {
       phone: '',
       date: '',
       guests: 6,
-      serviceName: 'Cena Degustación de Autor 5 Tiempos',
+      serviceName: t.forms.servicesList[0],
       notes: '',
     };
   });
+
+  // Keep the chosen experience in the visitor's language (same position in the list).
+  const servicesRef = useRef(t.forms.servicesList);
+  useEffect(() => {
+    const previous = servicesRef.current;
+    const current = t.forms.servicesList;
+    servicesRef.current = current;
+    setFormData((prev: typeof formData) =>
+      current.includes(prev.serviceName)
+        ? prev
+        : { ...prev, serviceName: current[Math.max(0, previous.indexOf(prev.serviceName))] }
+    );
+  }, [t]);
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -259,7 +272,7 @@ export const ReservationPage: React.FC = () => {
                       phone: '',
                       date: '',
                       guests: 6,
-                      serviceName: 'Cena Degustación de Autor 5 Tiempos',
+                      serviceName: t.forms.servicesList[0],
                       notes: '',
                     });
                   }}
@@ -407,8 +420,8 @@ export const ReservationPage: React.FC = () => {
                       min={1}
                       max={100}
                       required
-                      value={formData.guests}
-                      onChange={e => handleChange('guests', parseInt(e.target.value, 10) || 1)}
+                      value={Number.isFinite(formData.guests) ? formData.guests : ''}
+                      onChange={e => handleChange('guests', parseInt(e.target.value, 10))}
                       onBlur={() => handleBlur('guests')}
                       ref={el => { fieldRefs.current.guests = el; }}
                       aria-invalid={Boolean(touched.guests && errors.guests)}

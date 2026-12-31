@@ -13,6 +13,13 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
 }: UseFocusTrapOptions) {
   const containerRef = useRef<T>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  // Keep the latest onClose without restarting the effect: callers pass a new
+  // function on every render, and restarting moved focus to the close button
+  // after each keystroke.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,7 +67,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -115,7 +122,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>({
         });
       }
     };
-  }, [isOpen, onClose, initialFocusRef]);
+  }, [isOpen, initialFocusRef]);
 
   return containerRef;
 }

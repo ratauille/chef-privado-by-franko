@@ -17,7 +17,7 @@ const DRAFT_KEY = 'chef4you_quote_modal_draft';
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
   const { t, lang } = useLanguage();
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date().toLocaleDateString('en-CA');
   const submittingRef = useRef(false);
 
   const [formData, setFormData] = useState(() => {
@@ -40,10 +40,23 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
       phone: '',
       date: '',
       guests: 6,
-      serviceName: 'Cena Degustación de Autor 5 Tiempos',
+      serviceName: t.forms.servicesList[0],
       notes: '',
     };
   });
+
+  // Keep the chosen experience in the visitor's language (same position in the list).
+  const servicesRef = useRef(t.forms.servicesList);
+  useEffect(() => {
+    const previous = servicesRef.current;
+    const current = t.forms.servicesList;
+    servicesRef.current = current;
+    setFormData((prev: typeof formData) =>
+      current.includes(prev.serviceName)
+        ? prev
+        : { ...prev, serviceName: current[Math.max(0, previous.indexOf(prev.serviceName))] }
+    );
+  }, [t]);
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -76,7 +89,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
         phone: '',
         date: '',
         guests: 6,
-        serviceName: 'Cena Degustación de Autor 5 Tiempos',
+        serviceName: t.forms.servicesList[0],
         notes: '',
       });
     } catch (e) {}
@@ -190,7 +203,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f3537] border border-[#e2c48f]/40 text-[#ebd6ac] text-[11px] font-semibold uppercase tracking-widest mb-2">
             <Sparkles className="w-3.5 h-3.5 text-[#e2c48f]" />
-            <span>Cotización Directa</span>
+            <span>{lang === 'en' ? 'Direct Quote' : 'Cotización Directa'}</span>
           </div>
 
           <h3 id="modal-title" className="font-serif text-2xl sm:text-3xl font-light text-white">
@@ -372,8 +385,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose }) => {
                       min={1}
                       max={100}
                       required
-                      value={formData.guests}
-                      onChange={e => setFormData({ ...formData, guests: parseInt(e.target.value, 10) || 1 })}
+                      value={Number.isFinite(formData.guests) ? formData.guests : ''}
+                      onChange={e => setFormData({ ...formData, guests: parseInt(e.target.value, 10) })}
                       onBlur={() => handleBlur('guests')}
                       ref={el => { fieldRefs.current.guests = el; }}
                       aria-invalid={Boolean(touched.guests && errors.guests)}
