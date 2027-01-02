@@ -73,6 +73,10 @@ const copy = {
     googleOrigin: '30th birthday in Sayulita',
     googleDate: 'November 2026',
     googleSource: 'Google review',
+    // Lisa (Airbnb, 31 dic 2026): "[…]" marca el corte de sus comentarios sobre las comisiones de Airbnb y la propina.
+    lisaQuote: 'Franko had everything ready to go when he arrived (even though traffic caused a two hour drive to us!) and served a delicious meal to all 13 of us. He had options for allergies, the children, and also those who didn\'t like spicy food. After soup, enchiladas, beans, rice, many salsa choices and toppings, ceviche, special drinks, plus dessert, we were stuffed! Everything was beyond delicious. […] Franko is a top notch chef, courteous, and I highly recommend a meal (or two) with him!',
+    lisaOrigin: 'New Year’s Eve dinner in Riviera Nayarit',
+    lisaDate: 'December 2026',
     gabyQuote: 'What an experience! It was absolutely delicious. Highly recommend Jorge and team. The food was absolutely fantastic. The service was top notch. We had a full 4-course dinner with a dessert at the end celebrating a birthday and they made the whole experience unforgettable and delicious. Highly recommended.',
     gabyOrigin: 'Birthday dinner',
     gabyDate: 'December 2026',
@@ -158,6 +162,9 @@ const copy = {
     googleOrigin: 'Cumpleaños número 30 en Sayulita',
     googleDate: 'noviembre de 2026',
     googleSource: 'Reseña de Google · traducción del inglés',
+    lisaQuote: 'Franko tenía todo listo cuando llegó (¡aunque el tráfico hizo que tardara dos horas en llegar hasta nosotros!) y nos sirvió una comida deliciosa a los 13. Tenía opciones para personas con alergias, para los niños y también para quienes no les gusta la comida picante. Después de la sopa, las enchiladas, los frijoles, el arroz, muchas opciones de salsas y aderezos, el ceviche, las bebidas especiales y el postre, ¡estábamos llenos! Todo estaba riquísimo. […] Franko es un chef de primera categoría y muy atento. ¡Recomiendo ampliamente disfrutar de una comida (o dos) con él!',
+    lisaOrigin: 'Cena de fin de año en Riviera Nayarit',
+    lisaDate: 'diciembre de 2026',
     gabyQuote: '¡Qué experiencia! Estuvo absolutamente delicioso. Recomiendo ampliamente a Jorge y su equipo. La comida estuvo absolutamente fantástica. El servicio fue de primera. Tuvimos una cena completa de 4 tiempos con un postre al final para celebrar un cumpleaños, e hicieron que toda la experiencia fuera inolvidable y deliciosa. Muy recomendado.',
     gabyOrigin: 'Cena de cumpleaños',
     gabyDate: 'diciembre de 2026',
@@ -596,8 +603,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onOpenAI, onNav
               </figcaption>
             </figure>
             {[
-              [`“${c.gabyQuote}”`, 'Gaby V.', c.gabyOrigin, c.gabyDate, c.googleSource],
+              [`“${c.lisaQuote}”`, 'Lisa', c.lisaOrigin, c.lisaDate, c.reviewsSource],
               [`“${c.googleQuote}”`, 'Mona M.', c.googleOrigin, c.googleDate, c.googleSource],
+              [`“${c.gabyQuote}”`, 'Gaby V.', c.gabyOrigin, c.gabyDate, c.googleSource],
               [`“${c.emiQuote}”`, 'Emi', c.emiOrigin, c.emiDate, c.reviewsSource],
               [`“${c.seanQuote}”`, 'Sean', c.seanOrigin, c.seanDate, c.reviewsSource],
               [t.home.testimonialQuote3, t.home.testimonialAuthor3, t.home.testimonialOrigin3, t.home.testimonialDate3, c.reviewsSource],
